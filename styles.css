@@ -145,6 +145,35 @@ main { overflow-x: clip; }
   .domain svg { width: 24px; height: 24px; stroke-width: 1.75; }
 }
 
+/* Find a setup like yours (setups.yml). Two rows of six; one panel open at a time (assets/setups.js).
+   Without the script every panel shows and no card is marked open; the script adds .setups-live. */
+.setups { max-width: var(--content); margin: 0 auto; padding: var(--space-8) var(--space-5) 0; }
+.setup-row + .setup-row { margin-top: var(--space-6); }
+.setup-row .eyebrow { margin-bottom: var(--space-3); }
+.setup-row { scroll-margin-top: var(--space-5); }
+.setup-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); }
+.setup-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--space-4) var(--space-2); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md);
+  font: 600 var(--step--1)/1.25 var(--font-display); color: var(--ink); text-align: center; text-wrap: balance; cursor: pointer;
+  transition: border-color .15s ease;
+}
+.setup-card svg { color: var(--muted); }
+.setup-card:hover { border-color: var(--line-strong); }
+.setup-card:focus-visible { outline: var(--focus); outline-offset: var(--focus-offset); }
+.setups-live .setup-card[aria-expanded="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.setups-live .setup-card[aria-expanded="true"] svg { color: var(--accent); }
+.setup-panel { margin-top: var(--space-3); padding: var(--space-5); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.setup-panel[hidden] { display: none; }
+.setup-panel h3 { font: 700 var(--step-1)/1.25 var(--font-display); margin: 0 0 var(--space-1); }
+.setup-summary { margin: 0 0 var(--space-3); color: var(--muted); }
+.setup-panel ul { margin: 0 0 var(--space-4); padding-left: 1.2em; }
+.setup-panel li { margin: var(--space-1) 0; }
+.setup-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin: 0; font-size: var(--step--1); color: var(--muted); }
+.setup-links a { color: var(--accent); font-weight: 500; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .setup-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .setups { padding-top: var(--space-7); } .setup-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .nowrap { white-space: nowrap; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
