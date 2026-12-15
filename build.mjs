@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { icon as tablerIcon } from './tools/tokens/icons.mjs';
+import { validateSetups, renderSetups, contextFrom } from './tools/setups/render.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 // Tokens first: a contrast failure in tokens.json stops the build here.
@@ -435,10 +436,18 @@ const EXITS = `<section class="exits" aria-label="Next steps">
     });
   })();
   </script>`;
+// "Find a setup like yours" (setups.yml): fail the build on a broken link, kit or icon.
+const SETUPS_DATA = yaml.load(fs.readFileSync(path.join(root, 'setups.yml'), 'utf8'));
+const setupsCtx = contextFrom(root);
+const setupsErrors = validateSetups(SETUPS_DATA, setupsCtx);
+// (Not fail(): that helper prefixes every message with "kits.yml:".)
+if (setupsErrors.length) { console.error('setups.yml:\n  ' + setupsErrors.join('\n  ')); process.exit(1); }
+const SETUPS = renderSetups(SETUPS_DATA, setupsCtx);
 for (const f of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
   const file = path.join(out, f);
   const html = fs.readFileSync(file, 'utf8');
   const next = html.replace('<!-- social -->', () => social).replace('<!-- exits -->', () => EXITS)
+    .replace('<!-- setups -->', () => SETUPS)
     .replace(/<i data-icon="([a-z0-9-]+)" data-size="(\d+)"(?: class="([^"]*)")?(?: data-label="([^"]*)")?><\/i>/g,
       (_, n, sz, c = '', l) => tabler(n, c, Number(sz), l));
   if (next !== html) fs.writeFileSync(file, next);
