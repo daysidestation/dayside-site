@@ -15,7 +15,8 @@ svg { flex: none; }
 /* Nav */
 .nav {
   position: relative; display: flex; justify-content: space-between; align-items: center;
-  max-width: var(--content); margin: 0 auto; padding: var(--space-5) var(--space-5);
+  padding: var(--space-4) var(--space-6);
+  background: var(--panel); border-bottom: 1px solid var(--line-strong);
 }
 .brand { display: flex; align-items: center; text-decoration: none; }
 .brand img { height: 32px; width: auto; }
@@ -35,6 +36,7 @@ svg { flex: none; }
 
 /* Hero: two lines, break after "life", both lines the same width (design 3.3). */
 .hero { max-width: var(--content); margin: 0 auto; padding: var(--space-6) var(--space-5) 0; text-align: center; }
+.eyebrow { margin: 0 0 var(--space-4); font: 700 var(--step--1)/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .hero h1 { font-weight: 800; letter-spacing: -0.025em; margin: 0 0 var(--space-5); }
 .hero h1 .l1, .hero h1 .l2 { display: block; white-space: nowrap; }
 .hero h1 .l1 { font-size: calc(var(--hero-w) / var(--hero-l1)); line-height: 1.0; }
@@ -118,12 +120,19 @@ section h2 { font: 800 var(--step-4)/1.1 var(--font-display); letter-spacing: -0
   text-decoration: none; font: 600 var(--step--1)/1.2 var(--font-display); color: var(--ink);
   transition: transform .15s ease, border-color .15s ease;
 }
-.domain svg { color: var(--accent); }
-.domain:hover { transform: translateY(-2px); border-color: var(--accent); }
+.domain { position: relative; overflow: hidden; border-top-width: 0; padding-top: calc(var(--space-4) + 4px); }
+/* Brand accent bar per tile, in the email sunrise strip's order: red, yellow, sky, green. */
+.domain::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--bar); }
+.domain:nth-child(4n+1) { --bar: var(--brand-sun-red); --ic: var(--red-700); }
+.domain:nth-child(4n+2) { --bar: var(--brand-sun-yellow); --ic: var(--yellow-700); }
+.domain:nth-child(4n+3) { --bar: var(--brand-sky-blue); --ic: var(--sky-800); }
+.domain:nth-child(4n+4) { --bar: var(--brand-field-green); --ic: var(--green-700); }
+.domain svg { color: var(--ic); }
+.domain:hover { transform: translateY(-2px); border-color: var(--bar); }
 @media (max-width: 900px) { .domains { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 420px) {
   .domains { gap: var(--space-2); }
-  .domain { padding: var(--space-3) 2px; font-size: var(--step--2); }
+  .domain { padding: calc(var(--space-3) + 4px) 2px var(--space-3); font-size: var(--step--2); }
   /* The one CSS size change for an icon: 32 -> 24 on small phones, with that size's stroke (design 3.8). */
   .domain svg { width: 24px; height: 24px; stroke-width: 1.75; }
 }
@@ -240,7 +249,7 @@ section h2 { font: 800 var(--step-4)/1.1 var(--font-display); letter-spacing: -0
   .hw-why { min-height: 0; }
   .hw-egs { margin-top: 6px; padding-top: 6px; }
 }
-.hw-page .nav, .hw-page .foot { max-width: var(--wide); }
+.hw-page .foot { max-width: var(--wide); }
 .hw-pick { margin: 10px 0 -4px; font: 700 var(--step--2)/1.3 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
 /* Phones: the affiliate disclosure stays on one line. */

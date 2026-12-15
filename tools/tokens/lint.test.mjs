@@ -22,7 +22,7 @@ test('font sizes come from --step-*', () => {
   assert.deepEqual(offenders(/font:\s*[^;]*\b\d+(\.\d+)?px/), []);
 });
 test('no old faces', () => {
-  assert.deepEqual(offenders(/Iowan|Palatino|Roboto Condensed|--serif|--brand\b/), []);
+  assert.deepEqual(offenders(/Iowan|Palatino|Roboto Condensed|--serif|--brand(?![-\w])/), []);
 });
 test('no shadows except the float token', () => {
   assert.deepEqual(offenders(/box-shadow:(?!\s*(?:var\(--shadow-float\)|0 0 0 \d+px var\(--|inset 0 0 0 1px var\(--|none))/), []);
