@@ -1,0 +1,125 @@
+# "Find a setup like yours" on the homepage. Rendered by tools/setups/render.mjs.
+# Rules (design doc section 4): the first bullet works with only a phone, tablet or browser;
+# family wording only in the families and homeschoolers cards; areas are ids on index.html;
+# kits are ids in kits.yml; icons are Tabler outline names.
+heading: Find a setup like yours
+rows:
+  - id: home
+    label: Your home
+    cards:
+      - id: solo
+        name: Solo and small apartments
+        icon: user
+        summary: One person, one server, and the parts of the day you care about.
+        bullets:
+          - Log meals, workouts and journal entries from your phone, in one place you own.
+          - Your films, music, photos and books, from your own library, on any screen.
+          - A morning paper printed with your calendar and the news you follow.
+        areas: [personal, media, news]
+        kits: [morning-paper, tv-setup]
+      - id: housemates
+        name: Couples and housemates
+        icon: users
+        summary: A shared home without a shared account at a tech company.
+        bullets:
+          - A shared calendar, lists and a household budget everyone can see from their phone.
+          - Each person keeps their own logs, media history and settings on the same server.
+        areas: [personal, finance, household]
+        kits: [kitchen-screen, zigbee]
+      - id: families
+        name: Families with kids
+        icon: users-group
+        summary: House rules the house itself can keep.
+        bullets:
+          - Schoolwork, practice and chores tracked per child, from a phone or tablet.
+          - Screen time earned and spent by your own rules, unlocked by a parent's approval.
+          - Stories, music and shows on the TV or a bedside speaker, from your own library.
+        areas: [learning, play, media]
+        kits: [school-desk, fingerprint-unlock, dial-a-story]
+      - id: homeschoolers
+        name: Homeschoolers
+        icon: backpack
+        summary: A school day that runs, grades and records itself.
+        bullets:
+          - Flashcards, language practice and assignments on any tablet or laptop.
+          - Paper bubble-sheet quizzes graded the moment they're scanned.
+          - Students tap a card to sign in, and each finished task prints a slip.
+        areas: [learning]
+        kits: [school-desk, quizzes, tap-in, slips]
+      - id: learners
+        name: Students and self-learners
+        icon: books
+        summary: Steady practice, with the record kept for you.
+        bullets:
+          - Flashcards and spaced language practice from your phone or browser.
+          - Piano lessons and sheet music that hear what you play over MIDI.
+        areas: [learning]
+        kits: [piano-kiosk, midi-link]
+      - id: selfhosters
+        name: Already running a home server
+        icon: server-2
+        summary: Connect what you've already set up.
+        bullets:
+          - Plex, Immich, Audiobookshelf, Komga, FreshRSS and Home Assistant become one system with shared rules.
+          - Runs in Docker next to your current stack; your data stays in plain files.
+        areas: [how]
+        links:
+          - { label: Source on GitHub, href: "https://github.com/daysidestation/dayside-station" }
+        kits: []
+  - id: interests
+    label: Your interests
+    cards:
+      - id: lifeloggers
+        name: Lifeloggers and the quantified self
+        icon: timeline-event
+        summary: A record of your days that stays in your own files.
+        bullets:
+          - Journal entries, voice memos, calendar and where you went, on one timeline.
+          - Meals, workouts, weight and sleep in the same place, ready to query.
+        areas: [personal, wellness]
+        kits: [food-logging, car-log]
+      - id: fitness
+        name: Health and fitness
+        icon: run
+        summary: Training data that does something during the workout.
+        bullets:
+          - Workouts from your watch or Strava, logged alongside meals and weight.
+          - Live heart-rate zones on a gym screen; your show pauses when you drop out of zone.
+        areas: [wellness]
+        kits: [gym-screen, hr-zones, cycle-game]
+      - id: media
+        name: Media and library self-hosters
+        icon: movie
+        summary: Your library, playing where it makes sense.
+        bullets:
+          - Plex, photos, audiobooks and comics behind one front end on any screen.
+          - Framed art on the TV when nobody's watching; tap a tagged book to hear it read.
+        areas: [media]
+        kits: [tv-setup, tap-to-listen, eink]
+      - id: music
+        name: Music and piano learners
+        icon: piano
+        summary: Practice that listens.
+        bullets:
+          - Sheet music, lessons and games that follow what you play on a MIDI keyboard.
+          - Practice history and progress kept from day one.
+        areas: [learning]
+        kits: [piano-kiosk, midi-link, quiet-practice]
+      - id: automation
+        name: Home-automation tinkerers
+        icon: bulb
+        summary: Your Home Assistant, with a household around it.
+        bullets:
+          - "Rules that span devices and data: workout effort drives the fan, a doorbell pauses the show."
+          - Energy, cameras and e-paper dashboards next to everything else.
+        areas: [household]
+        kits: [zigbee, energy, cameras, eink]
+      - id: gamers
+        name: Gamers and retro collectors
+        icon: device-gamepad-2
+        summary: Console classics and party games on your own screens.
+        bullets:
+          - Retro games on the TV or a tablet, with saves kept on your server.
+          - Party games where phones are the controllers and the TV is the board.
+        areas: [play]
+        kits: [retro-games, party-games]
