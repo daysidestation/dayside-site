@@ -83,15 +83,16 @@ test('banned words and em dashes are rejected', () => {
 });
 
 test('page: title, canonical, switcher and carousel', () => {
-  const html = render(ref());
+  const page = ref(), n = page.features.length, nn = String(n).padStart(2, '0');
+  const html = render(page);
   assert.match(html, /<title>Dayside Station for homeschoolers<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/x\.test\/for\/homeschoolers\/">/);
   assert.match(html, /<a href="\/for\/homeschoolers\/" aria-current="page">/);
-  assert.equal((html.match(/role="tab"/g) || []).length, 5);
-  assert.equal((html.match(/role="tabpanel"/g) || []).length, 5);
-  assert.equal((html.match(/role="tabpanel"[^>]* hidden>/g) || []).length, 4);
+  assert.equal((html.match(/role="tab"/g) || []).length, n);
+  assert.equal((html.match(/role="tabpanel"/g) || []).length, n);
+  assert.equal((html.match(/role="tabpanel"[^>]* hidden>/g) || []).length, n - 1);
   assert.match(html, /aria-selected="true"/);
-  assert.match(html, /01 \/ 05/);
+  assert.match(html, new RegExp(`01 / ${nn}`));
   assert.match(html, /href="\/hardware\/#quizzes"/);
   assert.match(html, /<details><summary>Who sets it up\?<\/summary>/);
 });
@@ -122,4 +123,40 @@ test('rail menu links every card and marks the current page', () => {
   assert.equal((html.match(/class="who-link"/g) || []).length, 12);
   assert.match(html, /href="\/for\/music\/" aria-current="page"/);
   assert.equal(pageUrl('solo'), '/for/solo/');
+});
+
+test('connects and instead: optional, checked, and rendered', () => {
+  const a = ref();
+  delete a.connects; delete a.instead;
+  let html = render(a);
+  assert.doesNotMatch(html, /lp-connects|lp-instead/);
+  a.connects = [{ name: 'Plex', does: 'Plays your films and marks them watched' }];
+  a.instead = [{ name: 'Some Planner', kind: 'planner apps', keep: 'A daily agenda per learner', changes: 'You write the courses yourself' }];
+  assert.equal(errs(a), '');
+  html = render(a);
+  assert.match(html, /<ul class="lp-connects"><li><b>Plex<\/b><span>Plays your films and marks them watched<\/span><\/li><\/ul>/);
+  assert.match(html, /<h2>Use it instead of<\/h2>/);
+  assert.match(html, /<b>Some Planner<\/b><small>planner apps<\/small>/);
+  assert.ok(html.indexOf('lp-instead') < html.indexOf('id="how-it-works"'));
+  assert.ok(html.indexOf('lp-connects') > html.indexOf('lp-diagram'));
+  a.connects[0].logo = 'plex.svg';
+  a.connects.push({ name: 'X', does: 'y'.repeat(49) });
+  a.instead[0].keep = 'An app for it';
+  a.instead.push({ name: 'Z' });
+  const e = errs(a);
+  assert.match(e, /connects\[0\]: unknown key "logo"/);
+  assert.match(e, /connects\[1\]\.does: 49 chars/);
+  assert.match(e, /banned word "app"/);
+  assert.match(e, /instead\[1\]: no kind/);
+});
+
+test('vendor rules: Strava wording, no logo icons', () => {
+  const a = ref();
+  a.faq[0].a += ' Rides go to Strava.';
+  assert.match(errs(a), /must list it with note: Compatible with Strava/);
+  a.connects = [{ name: 'Strava', does: 'Imports activities', note: 'Compatible with Strava' }];
+  a.features[0].icon = 'brand-strava';
+  const e = errs(a);
+  assert.doesNotMatch(e, /Compatible with Strava/);
+  assert.match(e, /brand-strava is another company's logo/);
 });

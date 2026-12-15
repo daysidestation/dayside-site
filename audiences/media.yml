@@ -9,8 +9,8 @@ art: media
 features:
   - icon: search
     heading: One search, every library
-    summary: Plex, Audiobookshelf, Komga and Immich, searched together.
-    body: Media searches Plex films, shows and music, Audiobookshelf audiobooks, Komga comics and Immich photos at once, along with local folders and YouTube. Plays are marked watched in Plex, and audiobook positions sync both ways with Audiobookshelf.
+    summary: Plex, Audiobookshelf and Immich searched together; Komga browsed.
+    body: Media searches Plex films, shows and music, Audiobookshelf audiobooks and Immich photos at once, along with local folders, and lets you browse Komga comics beside them. Plays are marked watched in Plex, and audiobook positions sync both ways with Audiobookshelf.
     see: One result list across your sources, playing in the browser.
     need: The libraries you already run.
     lives: Your media stays on your servers; resume points on this one.
@@ -50,6 +50,16 @@ features:
     need: The tap-to-listen kit.
     lives: Tag pairings in a file on your server.
 
+connects:
+  - name: Plex
+    does: Plays films and shows, and marks them watched
+  - name: Audiobookshelf
+    does: Plays audiobooks and syncs your position
+  - name: Komga
+    does: Opens comics and manga from your library
+  - name: Immich
+    does: Shows albums as slideshows and idle-TV art
+
 steps:
   - title: Run the server
     body: Install Dayside Station with Docker on a computer that stays on, next to your current stack.
@@ -86,7 +96,7 @@ faq:
   - q: What do I need to start?
     a: A computer that stays on to run the server, the media servers you already have, and a browser. It runs as a Docker container beside your current stack, so someone comfortable with Docker sets it up; day-to-day use happens in the browser.
   - q: Which media servers does it work with?
-    a: Plex for films, shows, music and playlists, Audiobookshelf for audiobooks, Komga for comics and Immich for photos, plus local folders and YouTube. Jellyfin is recognized in configuration, but its playback adapter is not built yet.
+    a: Plex for films, shows, music and playlists, Audiobookshelf for audiobooks, Komga for comics and Immich for photos, plus local folders. Jellyfin is recognized in configuration, but its playback adapter is not built yet.
   - q: Does it replace Plex?
     a: No. Plex keeps your library and does any transcoding, and Dayside Station plays from it. Plays are reported back to Plex as watched.
   - q: Where does my data live?

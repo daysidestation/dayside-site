@@ -46,6 +46,13 @@ features:
     see: Nothing to look at. Just a speaker, or a phone.
     need: The audio hub kit. The phone kit is optional.
     lives: Playlists in your Plex library; phone numbers on your server.
+  - icon: shield-check
+    heading: Films with the rough parts out
+    summary: Words muted or bleeped, scenes skipped or blurred, by your rules.
+    body: The content filter plays your own films with a cue list applied as they play. Words are muted or bleeped, and scenes are skipped, blurred or blacked out, by the rules you set for each category. A parent can review a film while it plays, and a film plays filtered by default once its cues pass the check. The file itself is never changed.
+    see: A small shield on screen that lights while a cut is active.
+    need: Your films in Plex, and cue lists made from subtitles or imported.
+    lives: Cue lists, your rules and each review, in files on your server.
 
 steps:
   - title: Run the server

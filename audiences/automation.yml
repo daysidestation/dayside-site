@@ -50,6 +50,14 @@ features:
     need: The e-ink dashboard kit.
     lives: Panel layouts in the screen config, battery reports on your server.
 
+connects:
+  - name: Home Assistant
+    does: Reads states and history, and calls services
+  - name: Reolink
+    does: Shows camera snapshots, live views and clips
+  - name: Zigbee2MQTT
+    does: Listens for button presses and vibration
+
 steps:
   - title: Run the server
     body: Install Dayside Station with Docker on a computer that stays on, next to Home Assistant.

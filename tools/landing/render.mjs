@@ -13,7 +13,7 @@ const FAMILY_WORDS = /\b(kids?|child(ren)?|parents?|daughters?|family|families|t
 const BANNED = /\b(app|apps|saas|genuine(ly)?|honest(ly)?|seamless(ly)?|empower\w*|unlock(s|ed|ing)?|leverag\w+|effortless(ly)?|game-?chang\w+|revolutionar\w+)\b/i;
 const SLOTS = { records: 1, content: 1 };
 const NODE_KEYS = new Set(['title', 'sub', 'img', 'icon', 'tag', 'optional', 'arrow', 'label']);
-const TOP_KEYS = new Set(['id', 'for', 'description', 'headline', 'intro', 'art', 'features', 'steps', 'diagram', 'start', 'kits', 'faq']);
+const TOP_KEYS = new Set(['id', 'for', 'description', 'headline', 'intro', 'art', 'features', 'steps', 'diagram', 'start', 'kits', 'faq', 'connects', 'instead']);
 const ARROW_KEYS = new Set(['at', 'dir', 'label', 'below']);
 
 export const pageUrl = id => `/for/${id}/`;
@@ -59,12 +59,39 @@ export function validateAudience(a, card, ctx) {
   if (faq.length < 3 || faq.length > 5) at('faq', `${faq.length} (want 3-5)`);
   faq.forEach((q, i) => { if (!q.q || !q.a) at(`faq[${i}]`, 'needs q and a'); });
   for (const k of a.kits || []) if (!ctx.kits.has(k)) at('kits', `"${k}" is not in kits.yml`);
+  // Connects to: services Dayside Station reads from or writes to, by name only (no logos; see the design doc).
+  const con = a.connects || [];
+  if (!Array.isArray(con) || con.length > 6) at('connects', 'want a list of at most 6');
+  else con.forEach((c, i) => {
+    for (const k of Object.keys(c)) if (!['name', 'does', 'note'].includes(k)) at(`connects[${i}]`, `unknown key "${k}"`);
+    if (!c.name || !c.does) at(`connects[${i}]`, 'needs name and does');
+    if (c.name && c.name.length > 24) at(`connects[${i}].name`, `${c.name.length} chars (max 24)`);
+    if (c.does && c.does.length > 48) at(`connects[${i}].does`, `${c.does.length} chars (max 48)`);
+    if (c.note && c.note.length > 40) at(`connects[${i}].note`, `${c.note.length} chars (max 40)`);
+  });
+  // Use it instead of: products a visitor may use today; what stays the same and what changes.
+  const ins = a.instead || [];
+  if (!Array.isArray(ins) || ins.length > 4) at('instead', 'want a list of at most 4');
+  else ins.forEach((c, i) => {
+    for (const k of Object.keys(c)) if (!['name', 'kind', 'keep', 'changes'].includes(k)) at(`instead[${i}]`, `unknown key "${k}"`);
+    for (const k of ['name', 'kind', 'keep', 'changes']) if (!c[k]) at(`instead[${i}]`, `no ${k}`);
+    if (c.name && c.name.length > 24) at(`instead[${i}].name`, `${c.name.length} chars (max 24)`);
+    if (c.kind && c.kind.length > 24) at(`instead[${i}].kind`, `${c.kind.length} chars (max 24)`);
+    for (const k of ['keep', 'changes']) if (c[k] && c[k].length > 70) at(`instead[${i}].${k}`, `${c[k].length} chars (max 70)`);
+  });
   e.push(...validateDiagram(a, ctx));
   // Visible copy only: ids, kit ids, image refs and icon names are not words on the page.
   const words = JSON.stringify(a, (k, v) => ['id', 'kits', 'img', 'icon', 'art', 'at', 'dir'].includes(k) ? undefined : v);
   if (!FAMILY_PAGES.has(a.id) && FAMILY_WORDS.test(words)) at('copy', `family wording ("${words.match(FAMILY_WORDS)[0]}") outside the family pages`);
-  const banned = words.match(BANNED);
+  // Other products' names and categories ("piano lesson apps") may use words our own copy may not.
+  const banned = JSON.stringify(a, (k, v) => ['id', 'kits', 'img', 'icon', 'art', 'at', 'dir', 'name', 'kind'].includes(k) ? undefined : v).match(BANNED);
   if (banned) at('copy', `banned word "${banned[0]}"`);
+  // Vendor rules found in due diligence (docs/plans/2026-12-15-audience-pages-design.md, "Other products").
+  const iconsUsed = JSON.stringify(a).match(/"icon":"brand-[a-z0-9-]+"/g);
+  if (iconsUsed) at('icons', `${iconsUsed[0].slice(8, -1)} is another company's logo; use a generic icon`);
+  if (/\bStrava\b/.test(words) && !(a.connects || []).some(c => c.name === 'Strava' && c.note === 'Compatible with Strava'))
+    at('connects', 'a page that names Strava must list it with note: Compatible with Strava (Strava API brand guidelines)');
+  if (/Works with Home Assistant/i.test(words)) at('copy', '"Works with Home Assistant" is a certification badge; say what it does instead');
   if (/—/.test(words)) at('copy', 'em dash (use a comma, colon or full stop)');
   if (card && !card.name) at('card', 'no card in setups.yml');
   return e;
@@ -244,6 +271,13 @@ export function renderWhoMenu(rows, current) {
       </div>`;
 }
 
+// The full mark behind the hero: the sun turns above the horizon, the earth half stays put. Geometry from assets/logo.svg.
+const RAY = 'M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z';
+const HERO_MARK = `<svg class="sunrise lp-mark" viewBox="-26 -26 52 52" aria-hidden="true" focusable="false"><defs><clipPath id="lp-sky"><rect x="-30" y="-30" width="60" height="30"/></clipPath><clipPath id="lp-ground"><rect x="-30" y="1.25" width="60" height="30"/></clipPath></defs>`
+  + `<g clip-path="url(#lp-sky)"><g class="sunrise-rays" fill="#E4481C">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="${RAY}" transform="rotate(${(36.87 + 45 * i).toFixed(2)})"/>`).join('')}</g>`
+  + `<path fill-rule="evenodd" fill="#FFAE1A" d="M-15,0 a15,15 0 1 0 30,0 a15,15 0 1 0 -30,0 Z M-5,0 a5,5 0 1 0 10,0 a5,5 0 1 0 -10,0 Z"/></g>`
+  + `<g clip-path="url(#lp-ground)"><path d="M-25,0 a25,25 0 1 0 50,0 a25,25 0 1 0 -50,0 Z" fill="#8FCDF4"/><path d="M-20,0 a20,20 0 1 0 40,0 a20,20 0 1 0 -40,0 Z" fill="#2F8A4E"/><path d="M-10,0 a10,10 0 1 0 20,0 a10,10 0 1 0 -20,0 Z" fill="#1E6B3A"/></g></svg>`;
+
 export function renderLanding(a, { rows, card, ctx, icon, site, sunrise, nav, footer, exits }) {
   const kit = id => {
     const k = ctx.kits.get(id);
@@ -288,7 +322,7 @@ export function renderLanding(a, { rows, card, ctx, icon, site, sunrise, nav, fo
 <body class="lp-page">
   ${nav}
   <main>
-  <section class="lp-hero">${sunrise}<div class="lp-in${a.art ? '' : ' lp-in-text'}"><div>
+  <section class="lp-hero">${HERO_MARK}<div class="lp-in${a.art ? '' : ' lp-in-text'}"><div>
     ${switcher}
     <h1>${esc(a.headline)}</h1>
     <p class="lp-intro"><b>Dayside Station</b> is an open-source operating system for your household and lifestyle, running on your own server. ${esc(a.intro)}</p>
@@ -306,9 +340,15 @@ export function renderLanding(a, { rows, card, ctx, icon, site, sunrise, nav, fo
       <dl class="lp-facts"><div><dt><i data-icon="eye" data-size="16"></i> What you see</dt><dd>${esc(f.see)}</dd></div><div><dt><i data-icon="plug" data-size="16"></i> What you need</dt><dd>${esc(f.need)}</dd></div><div><dt><i data-icon="lock" data-size="16"></i> Where it lives</dt><dd>${esc(f.lives)}</dd></div></dl></div>
     </section>`).join('')}</div>
   </div>
+  ${(a.instead || []).length ? `<h2>Use it instead of</h2>
+  <ul class="lp-instead">${a.instead.map(c => `<li><div class="lp-instead-name"><b>${esc(c.name)}</b><small>${esc(c.kind)}</small></div><p><i data-icon="check" data-size="20"></i><span><em>Stays the same</em>${esc(c.keep)}</span></p><p><i data-icon="arrows-exchange" data-size="20"></i><span><em>What changes</em>${esc(c.changes)}</span></p></li>`).join('')}</ul>
+  <p class="lp-note">Product names belong to their owners. Dayside Station is not affiliated with them.</p>` : ''}
   <h2 id="how-it-works">How it works</h2>
   <ol class="lp-steps">${a.steps.map((s, i) => `<li><span class="lp-step-n">${i + 1}</span><b>${esc(s.title)}</b><span>${esc(s.body)}</span></li>`).join('')}</ol>
   <figure class="lp-fig">${renderDiagram(a, ctx, icon)}<figcaption>${esc(a.diagram.caption)}</figcaption></figure>
+  ${(a.connects || []).length ? `<h3 class="lp-h3">Connects to what you already run</h3>
+  <ul class="lp-connects">${a.connects.map(c => `<li><b>${esc(c.name)}</b><span>${esc(c.does)}</span>${c.note ? `<small>${esc(c.note)}</small>` : ''}</li>`).join('')}</ul>
+  <p class="lp-note">Names belong to their owners. Dayside Station is an independent project, not made or endorsed by them.</p>` : ''}
   <h2>Start with what you have</h2>
   <div class="lp-start"><p>${esc(a.start)}</p></div>
   ${(a.kits || []).length ? `<h2>Add hardware when you want it</h2>

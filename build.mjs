@@ -461,6 +461,8 @@ const forOf = new Map(AUDIENCES.map(a => [a.id, a.for]));
 const ROWS = SETUPS_DATA.rows.map(r => ({ ...r, cards: r.cards.filter(c => forOf.has(c.id)).map(c => ({ ...c, for: forOf.get(c.id) })) }));
 const homeSrc = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const SUNRISE = homeSrc.match(/<svg class="sunrise"[\s\S]*?<\/svg>/)[0];
+// Plex asks for this attribution wherever its name is used; the exits box on every page names it.
+const MARKS = '\n    <p class="foot-marks">Plex and Plex Media Server are trademarks of Plex and used under a license. Other product names belong to their owners; Dayside Station is an independent open-source project, not affiliated with them.</p>';
 const FOOTER = homeSrc.slice(homeSrc.indexOf('<footer'), homeSrc.indexOf('</footer>') + '</footer>'.length);
 const NAV = homeSrc.slice(homeSrc.indexOf('<header class="nav">'), homeSrc.indexOf('</header>') + '</header>'.length)
   .replace(/href="#/g, 'href="/#');
@@ -476,7 +478,7 @@ const WHO = renderWhoMenu(ROWS);
 for (const f of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
   const file = path.join(out, f);
   const html = fs.readFileSync(file, 'utf8');
-  const next = html.replace('<!-- social -->', () => social).replace('<!-- exits -->', () => EXITS)
+  const next = html.replace('<!-- social -->', () => social + MARKS).replace('<!-- exits -->', () => EXITS)
     .replace('<!-- setups -->', () => SETUPS).replace('<!-- who -->', () => WHO)
     .replace(/<i data-icon="([a-z0-9-]+)" data-size="(\d+)"(?: class="([^"]*)")?(?: data-label="([^"]*)")?><\/i>/g,
       (_, n, sz, c = '', l) => tabler(n, c, Number(sz), l));

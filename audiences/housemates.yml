@@ -21,14 +21,14 @@ features:
   - icon: wallet
     heading: A budget for the people you pick
     summary: What is left this month, and how many days it has to last.
-    body: Finance reads your transactions from a Buxfer account and charts the month's spending against the budget. Only members whose role includes Finance can open it, so the budget stays between the people who share it.
+    body: Finance reads your transactions from a Buxfer account, updates their tags as it sorts them, and charts the month's spending against the budget. Only members whose role includes Finance can open it, so the budget stays between the people who share it.
     see: The balance, and a chart of the month so far.
     need: A Buxfer account for the shared money.
     lives: Budget and transactions on your server.
   - icon: calendar-week
     heading: The week on a shared screen
     summary: A wall tablet or an e-paper panel shows the calendar and weather.
-    body: Put a tablet on the wall or an e-paper panel by the door. It can show the calendar you connect, the weather, the budget chart or a photo. You choose what each screen shows.
+    body: Put a tablet on the wall or an e-paper panel by the door. It can show your Google Calendar, the weather, the budget chart or a photo. You choose what each screen shows.
     see: The week ahead, without opening anything.
     need: A spare tablet, or the e-ink dashboard kit.
     lives: Screen layouts on your server.
@@ -46,6 +46,30 @@ features:
     see: The same library on every phone and the TV.
     need: A media server, and a TV box for the TV.
     lives: Your files stay in your media server.
+
+instead:
+  - name: YNAB
+    kind: budgeting apps
+    keep: A monthly budget by category, and what is left until month end
+    changes: Transactions come in through a Buxfer account you keep
+  - name: DAKboard
+    kind: wall calendar displays
+    keep: The calendar and weather on a tablet or screen on the wall
+    changes: One of you sets each screen up on the server; e-paper is a kit
+
+connects:
+  - name: Buxfer
+    does: Reads transactions and updates their tags
+  - name: Home Assistant
+    does: Shows power, lights and doors; runs services
+  - name: Google Calendar
+    does: Imports your events into the day log
+  - name: Plex
+    does: Plays films and shows, and marks them watched
+  - name: Audiobookshelf
+    does: Plays audiobooks and syncs your position
+  - name: Immich
+    does: Shows photos and albums in Media
 
 steps:
   - title: Run the server

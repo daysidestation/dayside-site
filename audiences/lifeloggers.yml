@@ -26,11 +26,11 @@ features:
   - icon: map-pin
     heading: Where you went
     summary: Routes and stops from your phone, drawn on the day's map.
-    body: A tracker on your phone, such as OwnTracks, sends your position to GeoPulse running on your own server. Life reads the routes and stops and puts them on the day.
+    body: The Dayside Station phone build sends your position to the server, which keeps it in GeoPulse running beside it. Life reads the routes and stops and puts them on the day.
     see: A map of the day's routes and stops.
-    need: A phone tracker and GeoPulse on your server.
+    need: An Android phone with the Dayside Station build, and GeoPulse on your server.
     lives: GeoPulse on your server, with places named in your data folder.
-  - icon: brand-telegram
+  - icon: send
     heading: A journal you can speak
     summary: Type or speak an entry to your own Telegram bot.
     body: Send a message or a voice note to a journal bot you set up on Telegram. Voice is transcribed, the entry is filed under the day, and the bot can ask a follow-up question.
@@ -40,10 +40,35 @@ features:
   - icon: refresh
     heading: Imports that run on a schedule
     summary: Strava, Withings, Last.fm, GitHub and more, pulled in by scheduled jobs.
-    body: Scheduled jobs pull history from Strava, Withings, Last.fm, Letterboxd, Goodreads, GitHub, Todoist and your calendar. If a source fails three times in a row, it is marked as failing, and the scheduler page shows every run.
+    body: Scheduled jobs pull history from Strava, Withings, Last.fm, GitHub and Google Calendar, among others. If a source fails three times in a row, it is marked as failing, and the scheduler page shows every run.
     see: Each job's last run and result.
-    need: Your own credentials for each account.
+    need: Your own credentials for each account. Last.fm's API needs a Pro account.
     lives: One YAML file per source, per person.
+
+instead:
+  - name: MyFitnessPal
+    kind: calorie trackers
+    keep: Log meals by text, voice, photo or barcode against a budget
+    changes: Reading meals takes your own AI key; no food database of its own
+  - name: Day One
+    kind: journaling apps
+    keep: A daily journal you type or speak, filed under the date
+    changes: Entries go through a Telegram bot you set up; no photo entries
+
+connects:
+  - name: Strava
+    does: Imports activities and writes titles back
+    note: Compatible with Strava
+  - name: Withings
+    does: Imports weight and body measurements
+  - name: Last.fm
+    does: Imports the tracks you scrobbled
+  - name: GitHub
+    does: Imports your commits and activity
+  - name: Telegram
+    does: Files journal entries sent to your own bot
+  - name: GeoPulse
+    does: Stores your routes and stops for the day map
 
 steps:
   - title: Run the server
@@ -59,7 +84,7 @@ diagram:
     label: As the day happens
     nodes:
       - { title: Phone, sub: Tracker and food log, img: "part:phone", arrow: { at: records, label: "places, meals" } }
-      - { title: Telegram journal, sub: Typed or spoken entries, icon: brand-telegram, arrow: { at: records, label: journal } }
+      - { title: Telegram journal, sub: Typed or spoken entries, icon: send, arrow: { at: records, label: journal } }
       - { title: Kitchen scale + scanner, sub: Weighed and scanned food, img: "kit:food-logging", optional: true, arrow: { at: records, label: portions, below: true } }
   right:
     label: Where you read it

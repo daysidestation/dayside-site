@@ -51,6 +51,16 @@ features:
     need: Home Assistant, and a screen you allow to run effects.
     lives: Memory maps beside your game files.
 
+instead:
+  - name: Kahoot!
+    kind: live quiz games
+    keep: A quiz on the big screen, run by a host who keeps the score
+    changes: Teams buzz in on gamepads, and you write every quiz pack
+  - name: Jackbox Games
+    kind: party game packs
+    keep: Party games for a room around one TV, drawing rounds included
+    changes: Players use gamepads and a red lens; only the host needs a phone
+
 steps:
   - title: Run the server
     body: Install Dayside Station with Docker on a computer that stays on.

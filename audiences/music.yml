@@ -49,6 +49,20 @@ features:
     need: Nothing beyond the piano and the tablet.
     lives: Game rules in a config file on your server.
 
+instead:
+  - name: Synthesia
+    kind: piano practice software
+    keep: Waits for the right note, hands apart, from files you load
+    changes: Scores are MusicXML you supply; there is no song store
+  - name: flowkey
+    kind: piano lesson apps
+    keep: Learn mode waits for your note; video lessons loop and slow down
+    changes: You bring the songs and courses; no arrangements are included
+  - name: Simply Piano
+    kind: piano lesson apps
+    keep: Your playing checked note by note, with drills that resume
+    changes: Needs a piano with MIDI out; there is no built-in song library
+
 steps:
   - title: Run the server
     body: Install Dayside Station with Docker on a computer that stays on.

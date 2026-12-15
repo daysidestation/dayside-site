@@ -43,6 +43,16 @@ features:
     need: The same keyboard and screen.
     lives: Exercises and your attempts, on your server.
 
+instead:
+  - name: Anki
+    kind: flashcard programs
+    keep: Spaced reviews, scheduled with the FSRS method
+    changes: Decks are YAML files you write; Anki decks do not import
+  - name: Quizlet
+    kind: flashcard sites
+    keep: Your own cards with images, audio and typed answers
+    changes: Decks stay private; there are no public sets to search
+
 steps:
   - title: Run the server
     body: Install Dayside Station with Docker on a computer that stays on.

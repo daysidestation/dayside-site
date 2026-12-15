@@ -53,6 +53,28 @@ Every claim is checked against the DaylightStation repo; the review notes in
 Never call the product an app or SaaS. Non-technical audiences get plain language; self-hosters
 and tinkerers get specifics. No real names or household details from the repo.
 
+## Other products
+
+Two optional sections name other products, by name only, never with logos.
+
+- **Use it instead of** (`instead:`, up to 4): a product the visitor may use today, what stays the
+  same and what changes. Kept only where Dayside Station does the core job. Pages with no honest
+  match leave it out (families, self-hosters, media, automation). Competitors are never knocked:
+  each line says what Dayside Station does.
+- **Connects to** (`connects:`, up to 6): services it reads from or writes to, each checked against
+  shipped code. Names render no larger than the line beside them.
+
+Vendor rules the build enforces or the site carries, from the due diligence of 2026-12-15
+(research notes are not in the repo):
+
+- Strava: any page naming it lists it with `note: Compatible with Strava`, the wording Strava's
+  API brand guidelines require; its name is never a heading; no Strava logo.
+- Plex: the footer of every page carries Plex's required attribution.
+- Home Assistant: "Works with Home Assistant" is a paid certification; the build rejects it.
+- No `brand-*` icons: they are redrawn company logos.
+- Todoist, if ever named, needs a "not created by, affiliated with, or supported by Todoist" line.
+- YNAB, Peloton and MyFitnessPal have user-terms clauses on their marks; flagged for a legal read.
+
 ## Not done
 
 - Real screenshots for the feature card and the diagram's screenshot slots.

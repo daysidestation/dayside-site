@@ -35,8 +35,8 @@ features:
     see: A heart-rate timeline and summary for each session.
     need: Nothing beyond the gym screen; a microphone for memos.
     lives: One file per session, in a folder for each date.
-  - icon: brand-strava
-    heading: Strava, both directions
+  - icon: activity
+    heading: Rides titled after the session
     summary: Imports your activities and writes the session title back.
     body: Register your own Strava API application and the server imports activities on a schedule. After a home session it writes a title and description back to the Strava activity, including what you watched.
     see: Your rides on Strava, titled with what you did at home.
@@ -49,6 +49,25 @@ features:
     see: The light color change as the zone changes.
     need: Home Assistant, Zigbee lights and a smart plug.
     lives: Rules on your server; devices stay in Home Assistant.
+
+instead:
+  - name: Zwift
+    kind: indoor cycling apps
+    keep: Pedal a stationary bike to race and play on the screen
+    changes: Races run on cadence and heart rate; no trainer resistance control
+  - name: Peloton App
+    kind: workout class apps
+    keep: Workout videos on screen, with each person's heart rate live
+    changes: You bring the videos from your own Plex library; no classes
+
+connects:
+  - name: Plex
+    does: Plays workout videos and music playlists
+  - name: Strava
+    does: Imports activities and writes titles back
+    note: Compatible with Strava
+  - name: Home Assistant
+    does: Sets zone lights and switches the fan
 
 steps:
   - title: Run the server
@@ -71,7 +90,7 @@ diagram:
     label: After the workout
     nodes:
       - { title: Session view, sub: "Heart rate, whole workout", img: shot, arrow: { at: records } }
-      - { title: Strava, sub: Title written back, icon: brand-strava, optional: true, arrow: { at: records, label: title } }
+      - { title: Activity sync, sub: Compatible with Strava, icon: activity, optional: true, arrow: { at: records, label: title } }
       - { title: Health day log, sub: Rides beside your meals, img: shot, arrow: { at: records } }
   records: { label: Sessions it records, icon: history, lines: [Heart rate · zones · 5 s, Who took part · what played], note: One file per session }
   content: { label: Media you bring, icon: movie, lines: [Workout videos · shows, Music playlists], note: Kept apart from the records }

@@ -8,7 +8,7 @@ intro: It runs beside the stack you already have, reads from the services you ru
 art: media
 
 features:
-  - icon: brand-docker
+  - icon: box
     heading: One more container
     summary: A Compose service with two volumes and one port.
     body: The server image is on GitHub's container registry for linux/amd64, with a beta channel built nightly. The Compose file mounts a data folder and a media folder and publishes port 3111. Join it to the network your services use and it reaches them by container name.
@@ -50,6 +50,20 @@ features:
     see: Every job, grouped by how often it runs.
     need: Nothing extra.
     lives: jobs.yml, with run state in a file beside it.
+
+connects:
+  - name: Plex
+    does: Plays films and shows, and marks them watched
+  - name: Immich
+    does: Shows albums as slideshows and idle-TV art
+  - name: Audiobookshelf
+    does: Plays audiobooks and syncs your position
+  - name: Home Assistant
+    does: Reads states and history, and calls services
+  - name: FreshRSS
+    does: Reads your feeds and marks items read
+  - name: Infisical
+    does: Supplies credentials from your own project
 
 steps:
   - title: Add the container

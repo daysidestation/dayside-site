@@ -43,6 +43,16 @@ features:
     need: The tap-in card kit.
     lives: The card list on your server.
 
+instead:
+  - name: Homeschool Planet
+    kind: homeschool planners
+    keep: Each student's daily work, grades, report cards and a transcript
+    changes: You write courses as text files; there are no ready lesson plans
+  - name: Google Classroom
+    kind: online classrooms
+    keep: Assign work to each student and review the results in one console
+    changes: Work is done on the school screen or on paper quiz sheets
+
 steps:
   - title: Run the server
     body: Install Dayside Station with Docker on a computer that stays on.
