@@ -13,7 +13,7 @@ const root = path.dirname(new URL(import.meta.url).pathname);
 execFileSync(process.execPath, [path.join(root, 'tools/tokens/build.mjs')], { stdio: 'inherit' });
 const TOKENS = JSON.parse(fs.readFileSync(path.join(root, 'tokens.json'), 'utf8'));
 const out = path.join(root, 'dist');
-const STATIC = ['index.html', 'privacy.html', 'tos.html', 'licenses.html', 'styles.css', 'assets', 'robots.txt'];
+const STATIC = ['index.html', 'privacy.html', 'tos.html', 'licenses.html', 'support.html', 'styles.css', 'assets', 'robots.txt'];
 const SITE = 'https://daysidestation.dev';
 
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -254,7 +254,7 @@ function renderHardware(data) {
 
   <footer class="foot">
     <p>${credits.length ? `Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
-    <p><a href="https://github.com/daysidestation/dayside-station">github.com/daysidestation/dayside-station</a>&nbsp;&middot; <a href="/privacy">Privacy</a>&nbsp;&middot; <a href="/tos">Terms</a>&nbsp;&middot; <a href="/licenses">Licenses</a></p>
+    <p><a href="https://github.com/daysidestation/dayside-station">github.com/daysidestation/dayside-station</a>&nbsp;&middot; <a href="/support">Support</a>&nbsp;&middot; <a href="/privacy">Privacy</a>&nbsp;&middot; <a href="/tos">Terms</a>&nbsp;&middot; <a href="/licenses">Licenses</a></p>
     <!-- social -->
   </footer>
 
@@ -495,7 +495,7 @@ const lastmod = f => {
   } catch {}
   return fs.statSync(path.join(root, f)).mtime.toISOString().slice(0, 10);
 };
-const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ...AUDIENCES.map(a => [pageUrl(a.id), `audiences/${a.id}.yml`]), ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html']];
+const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ...AUDIENCES.map(a => [pageUrl(a.id), `audiences/${a.id}.yml`]), ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html'], ['/support', 'support.html']];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}
