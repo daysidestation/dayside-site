@@ -2,3 +2,5 @@ node_modules/
 dist/
 .DS_Store
 .env
+assets/fonts/*.woff2
+!assets/fonts/roboto-condensed-600.woff2

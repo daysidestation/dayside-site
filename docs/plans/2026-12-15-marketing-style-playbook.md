@@ -44,7 +44,7 @@ Edit `package.json` scripts:
 "scripts": {
   "build": "node build.mjs",
   "tokens": "node tools/tokens/build.mjs",
-  "test": "node --test tools/"
+  "test": "node --test \"tools/**/*.test.mjs\""
 }
 ```
 
