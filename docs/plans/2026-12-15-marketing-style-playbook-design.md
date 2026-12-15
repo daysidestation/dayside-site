@@ -168,7 +168,29 @@ Reference sample: Wellness ("Ride and watch"), recoloured by hand on 2026-12-15:
 | Paused | attention | `#B02C00`, white text (6.6:1) |
 | frame border | sky, light | `#C6DBE9` |
 
-### 3.8 Email
+### 3.8 Icons
+
+Tabler Icons (MIT, `@tabler/icons`), outline set, inlined as SVG at build time. Never an icon font, never a CDN. The build fails on an unknown icon name. The MIT notice is listed in a third-party licences file linked from the footer.
+
+| Size | Paired with | Stroke-width | Examples |
+|---|---|---|---|
+| 16 | 14px captions, meta | 2 | copy-link, external-link arrows |
+| 20 | 17px body, buttons | 2 | button icons, nav, social |
+| 24 | 21px lede/h4, kit rows | 1.75 | filter pills, list markers, domain tiles on phones |
+| 32 | 27–33px card titles | 1.5 | domain tiles, kit headers |
+| 44 | feature and step heads | 1.5 | "How it works" step icons |
+
+Stroke rule ("optical steps", chosen over Tabler's fixed 2 and over a constant rendered line): 2 up to 20px, 1.75 at 21–28px, 1.5 from 29px. Rendered thickness grows with the icon and matches the weight of the Gabarito label beside it. The generator sets it from the size; nobody types a stroke width. Today's 28 and 34px icons move to 32.
+
+- Colour: `currentColor`. Allowed: ink (default), muted (secondary, social), Deep Green (clickable, category icons), decor (decorative only, never the only carrier of meaning). No multicolour icons; Sun Red only on an alert icon.
+- Outline by default. Filled only to show an on or selected state.
+- Every icon has a visible text label except universal ones (menu, close, search, external link, social marks), which carry `aria-label`. Decorative icons get `aria-hidden="true"`. Gap 0.5em; centred on the text's x-height.
+- Brand icons (Tabler brand set) only to link to that service, single colour, under the brand's own trademark rules. Never decorative.
+- Custom icons follow Tabler's drawing rules: 24-unit grid, 2-unit padding, round caps and joins, strokes only. They live in `assets/icons/custom/` and the same build lookup resolves them. The Dayside mark is never an icon in a set.
+- Email: no icons except the mark (clients block SVG). If one is needed, a 2× PNG rendered from Tabler under these rules.
+- No emoji in marketing UI.
+
+### 3.9 Email
 
 Same tokens, fixed px, 16px base. The email shell keeps the owner's earlier choices (white page, Paper card, sunrise strip, footer pyramid of mark, wordmark, tagline). Updates: tagline in the `subtle` step (was `#8f938b`, failing), radius-lg card, Deep Green button, Gabarito fallback stack for headings and buttons. `email/templates.mjs` imports colour, type and radius constants from the generated tokens instead of its own `C` and `F` objects.
 
@@ -192,6 +214,7 @@ Same tokens, fixed px, 16px base. The email shell keeps the owner's earlier choi
   "type": { "base": 17, "ratio": 1.25, "phoneRatio": 1.2, "floor": 12, "emailBase": 16 },
   "hero": { "lines": ["Run your life", "from your own server."], "measure": 600 },
   "radius": { "sm": 6, "md": 10, "lg": 16, "pill": 999 },
+  "icon": { "sizes": [16, 20, 24, 32, 44], "stroke": [[20, 2], [28, 1.75], [999, 1.5]] },
   "space": [4, 8, 12, 16, 24, 32, 48, 64, 96]
 }
 ```
@@ -200,7 +223,7 @@ Generator (`tools/tokens/build.mjs`, run by `build.mjs` on every site build):
 
 1. Resolve recipes to hex (OKLCH → sRGB, gamut-clamped by reducing chroma).
 2. Check every text/surface pair listed in `on` against its contrast target, and every illustration key pair against 3:1. Fail the build on a miss.
-3. Measure the hero lines in Gabarito 800 (headless Chrome, as the brand guide does) and write the `l1`/`l2` divisors.
+3. Measure the hero lines in Gabarito 800 with `fontkit` (MIT; pure JS, because the Amplify build has no browser) and write the `l1`/`l2` divisors. fontkit matches Chrome's layout to four decimals (5.3318 vs 5.3319 em).
 4. Write `assets/tokens.css` (custom properties, fluid `clamp()` type steps), `email/tokens.mjs` (constants), and `tokens.resolved.json`.
 5. Build the playbook: `playbook/index.html`, then PDF through headless Chrome, in the brand guide's page format. The PDF is copied to `DaylightStation/__docs/assets/branding/` next to the brand guide.
 
@@ -217,9 +240,10 @@ Fonts: Gabarito, Roboto (400, 500) and Newsreader Italic as woff2 in `assets/fon
 7. Space and layout
 8. Components: buttons, pills, fields, cards, panels, tags, menus, the email shell
 9. Illustration: the principle, the role table, the greyscale test, the Wellness reference
-10. Email specifics
-11. Do and don't
-12. Where the files are
+10. Icons
+11. Email specifics
+12. Do and don't
+13. Where the files are
 
 ## 6. Migration
 
@@ -227,8 +251,9 @@ Fonts: Gabarito, Roboto (400, 500) and Newsreader Italic as woff2 in `assets/fon
 2. Site type: Gabarito headings, Roboto body, Newsreader taglines, the hero rule, lockup artwork in the nav.
 3. Colour and shape: accent, neutrals, tags, radii, borders, shadows.
 4. Email: `templates.mjs` reads `email/tokens.mjs`; rebuild and upload the three SES templates; preview through `test-render-email-template`.
-5. Illustrations: recolour the eight tile SVGs, the floorplan and the stack diagram by the role table; re-typeset labels in Gabarito; greyscale-test each.
-6. The playbook PDF.
+5. Icons: one build helper inlines every icon (static pages through `<i data-icon>` placeholders, the hardware page through `tabler()`), sized from the icon table with the stroke rule.
+6. Illustrations: recolour the eight tile SVGs, the floorplan and the stack diagram by the role table; re-typeset labels in Gabarito; greyscale-test each.
+7. The playbook PDF.
 
 ## 7. Verification
 
