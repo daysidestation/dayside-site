@@ -60,8 +60,9 @@ svg { flex: none; }
     radial-gradient(45% 30% at 75% 25%, color-mix(in srgb, var(--white) 45%, transparent), transparent 70%),
     linear-gradient(180deg, var(--sky-300), var(--sky-50));
 }
-.screen { position: relative; max-width: 900px; margin: 0 auto; padding: 14px; background: var(--ink); border-radius: var(--r-lg); }
-.screen img { border-radius: var(--r-sm); background: var(--white); width: 100%; }
+/* Device bezel: outer radius (r-lg 16) = screen radius (r-sm 6) + bezel (10), so the corners are concentric. */
+.screen { position: relative; max-width: 900px; margin: 0 auto; padding: 10px; background: var(--ink); border-radius: var(--r-lg); }
+.screen img { border-radius: var(--r-sm); background: var(--white); width: 100%; overflow: hidden; }
 
 /* Sections */
 section h2 { font: 800 var(--step-4)/1.1 var(--font-display); letter-spacing: -0.015em; margin: 0 0 var(--space-6); }
@@ -114,6 +115,13 @@ section h2 { font: 800 var(--step-4)/1.1 var(--font-display); letter-spacing: -0
   display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-3);
   max-width: 1000px; margin: 0 auto 56px;
 }
+.hero { isolation: isolate; }
+/* The logo's sun, centred on the product screen's top edge and passing behind it, the tiles and the hero: 10% opacity, rays turning at 1 rpm. */
+main { overflow-x: clip; }
+.sunrise { position: absolute; z-index: -1; left: 50%; top: 0; width: min(1100px, 130vw); height: auto; transform: translate(-50%, -50%); opacity: .1; pointer-events: none; overflow: visible; }
+.sunrise-rays { transform-origin: 0 0; animation: sunrise-turn 60s linear infinite; }
+@keyframes sunrise-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sunrise-rays { animation: none; } }
 .domain {
   display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
   padding: var(--space-4) var(--space-2); border-radius: var(--r-lg); background: var(--white); border: 1px solid var(--line);
@@ -123,10 +131,10 @@ section h2 { font: 800 var(--step-4)/1.1 var(--font-display); letter-spacing: -0
 .domain { position: relative; overflow: hidden; border-top-width: 0; padding-top: calc(var(--space-4) + 4px); }
 /* Brand accent bar per tile, in the email sunrise strip's order: red, yellow, sky, green. */
 .domain::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--bar); }
-.domain:nth-child(4n+1) { --bar: var(--brand-sun-red); --ic: var(--red-700); }
-.domain:nth-child(4n+2) { --bar: var(--brand-sun-yellow); --ic: var(--yellow-700); }
-.domain:nth-child(4n+3) { --bar: var(--brand-sky-blue); --ic: var(--sky-800); }
-.domain:nth-child(4n+4) { --bar: var(--brand-field-green); --ic: var(--green-700); }
+.domain:nth-of-type(4n+1) { --bar: var(--brand-sun-red); --ic: var(--red-700); }
+.domain:nth-of-type(4n+2) { --bar: var(--brand-sun-yellow); --ic: var(--yellow-700); }
+.domain:nth-of-type(4n+3) { --bar: var(--brand-sky-blue); --ic: var(--sky-800); }
+.domain:nth-of-type(4n+4) { --bar: var(--brand-field-green); --ic: var(--green-700); }
 .domain svg { color: var(--ic); }
 .domain:hover { transform: translateY(-2px); border-color: var(--bar); }
 @media (max-width: 900px) { .domains { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

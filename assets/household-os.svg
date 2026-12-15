@@ -9,7 +9,7 @@
        the intermission (from home) green: hatch/wedge lines green.500, wedge green.100, labels green.700 on white;
        arrows and dashed dividers subtle; pictures (framed art, camping photo) = exact primaries (sky, sun, field, deep green),
        frame ink, tent sunRed + red.800 edge, tent glow yellow.100; reminder card white + ink, book green.500;
-       note bubble (a message) sky.200, spark sunYellow + yellow.700; border sky.200. No dark-mode block: the site always shows this on a white screen. -->
+       note bubble (a message) sky.200, spark sunYellow + yellow.700; no frame of its own: the site shows it inside a device bezel. No dark-mode block: the site always shows this on a white screen. -->
   <defs>
     <pattern id="break" width="8" height="8" patternUnits="userSpaceOnUse">
       <path d="m-1 5 6-6m-4 10 8-8" fill="none" stroke="#2F8A4E" stroke-width="1.3" opacity=".54"/>
@@ -95,5 +95,5 @@
   <text x="621" y="243" class="label">HOUSEHOLD NOTE</text>
   <text x="540" y="294" class="line">Nice work on</text>
   <text x="540" y="319" class="line">your recital!</text>
-  <rect x=".75" y=".75" width="798.5" height="346.5" rx="13" fill="none" stroke="#C6DBE9" stroke-width="1.5"/>
+  
 </svg>
