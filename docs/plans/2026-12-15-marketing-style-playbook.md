@@ -878,17 +878,17 @@ test('no rgb()/rgba() outside tokens', () => {
   assert.deepEqual(offenders(/rgba?\(/), []);
 });
 test('radii come from --r-*', () => {
-  assert.deepEqual(offenders(/border-radius:\s*(?!var\(--r-|0\b|50%)/), []);
+  assert.deepEqual(offenders(/border-radius:(?!\s*(?:var\(--r-|0\b|50%))/), []);
 });
 test('font sizes come from --step-*', () => {
-  assert.deepEqual(offenders(/font-size:\s*(?!var\(--step-|inherit|100%)/), []);
+  assert.deepEqual(offenders(/font-size:(?!\s*(?:var\(--step-|min\(var\(--step-|calc\(var\(--hero-w\)|inherit|100%))/), []);
   assert.deepEqual(offenders(/font:\s*[^;]*\b\d+(\.\d+)?px/), []);
 });
 test('no old faces', () => {
   assert.deepEqual(offenders(/Iowan|Palatino|Roboto Condensed|--serif|--brand\b/), []);
 });
 test('no shadows except the float token', () => {
-  assert.deepEqual(offenders(/box-shadow:\s*(?!var\(--shadow-float\)|0 0 0 \d+px var\(--|inset 0 0 0 1px var\(--|none)/), []);
+  assert.deepEqual(offenders(/box-shadow:(?!\s*(?:var\(--shadow-float\)|0 0 0 \d+px var\(--|inset 0 0 0 1px var\(--|none))/), []);
 });
 test('no filter hovers', () => {
   assert.deepEqual(offenders(/filter:\s*brightness/), []);

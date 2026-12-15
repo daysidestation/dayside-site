@@ -11,7 +11,7 @@ const root = path.dirname(new URL(import.meta.url).pathname);
 execFileSync(process.execPath, [path.join(root, 'tools/tokens/build.mjs')], { stdio: 'inherit' });
 const TOKENS = JSON.parse(fs.readFileSync(path.join(root, 'tokens.json'), 'utf8'));
 const out = path.join(root, 'dist');
-const STATIC = ['index.html', 'privacy.html', 'tos.html', 'styles.css', 'assets', 'robots.txt'];
+const STATIC = ['index.html', 'privacy.html', 'tos.html', 'licenses.html', 'styles.css', 'assets', 'robots.txt'];
 const SITE = 'https://daysidestation.dev';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -186,14 +186,16 @@ function renderHardware(data) {
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/roboto-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/tokens.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/assets/nav.js" defer></script>
 </head>
 <body class="hw-page">
   <header class="nav">
-    <a class="brand" href="/"><img src="/assets/logo.svg" width="32" height="32" alt="">Dayside Station</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="/"><img src="/assets/logo-lockup.svg" width="215" height="32" alt="Dayside Station"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i data-icon="menu-2" data-size="24"></i></button>
     <nav id="site-nav">
       <a href="/#areas">What it does</a>
       <a href="/#how">How it works</a>
@@ -251,7 +253,7 @@ function renderHardware(data) {
 
   <footer class="foot">
     <p>${credits.length ? `Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
-    <p><a href="https://github.com/daysidestation/dayside-station">github.com/daysidestation/dayside-station</a>&nbsp;&middot; <a href="/privacy">Privacy</a>&nbsp;&middot; <a href="/tos">Terms</a></p>
+    <p><a href="https://github.com/daysidestation/dayside-station">github.com/daysidestation/dayside-station</a>&nbsp;&middot; <a href="/privacy">Privacy</a>&nbsp;&middot; <a href="/tos">Terms</a>&nbsp;&middot; <a href="/licenses">Licenses</a></p>
     <!-- social -->
   </footer>
 
@@ -451,7 +453,7 @@ const lastmod = f => {
   } catch {}
   return fs.statSync(path.join(root, f)).mtime.toISOString().slice(0, 10);
 };
-const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ['/privacy', 'privacy.html'], ['/tos', 'tos.html']];
+const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html']];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}
