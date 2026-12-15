@@ -24,7 +24,7 @@ Reviewed with an independent model (Fable), which proposed the headings, the 6 +
 
 - Each row has a small uppercase label in the hero-label style (Gabarito 700, step −1, Deep Green).
 - Cards: white, `line` border, `r-md` radius, 24px Tabler icon over a two- or three-word name in Gabarito 600. No coloured bars (those belong to the hero tiles). Desktop: 6×1 per row. Under 900px: 3×2. Under 560px: 2×3.
-- The open card has a Deep Green border and icon, and `aria-expanded="true"`.
+- The open card has a Deep Green border and icon on a light green fill (distinct from the focus ring), and `aria-expanded="true"`.
 - One shared panel per row, inserted under that row. One panel open at a time across both rows; clicking the open card closes it.
 - Cards are `<button>`s with `aria-controls`; the panel is a `role="region"` labelled by the card name.
 - Each card has an anchor: `#for-<id>`. Loading the page with that hash opens the panel and scrolls the row into view. Opening a card updates the hash with `history.replaceState` (no scroll jump, no history spam).
@@ -69,12 +69,12 @@ Open checks (the owner approved the copy; verify before or soon after shipping):
 ## 6. Build
 
 - `setups.yml` holds the rows and cards (section 5).
-- `build.mjs` renders it into the `<!-- setups -->` placeholder in `index.html`, using the shared `tabler()` icon helper, and fails the build on an unknown area, kit or icon.
-- `assets/setups.js` (small, deferred) adds the open/close behaviour, hash handling and the `js` class that collapses the panels.
+- `tools/setups/render.mjs` validates it (areas against ids in `index.html`, kits against `kits.yml`, icons against Tabler, id and link formats, family wording) and renders it; icons are `<i data-icon>` placeholders that `build.mjs` expands. `build.mjs` replaces the `<!-- setups -->` placeholder and exits with a `setups.yml:` error on any problem.
+- Without JavaScript the panels are visible and the cards read as expanded. An inline script in `<head>` adds a `js` class so the panels start hidden; `assets/setups.js` (deferred) then adds `role="region"`, collapses the cards, adds `.setups-live` (which turns on the open-card style), and handles clicks and `#for-*` links.
 - Styles in `styles.css` use tokens only (the stylesheet lint applies).
 
 ## 7. Testing
 
-- `tools/setups.test.mjs` (node:test): every area anchor exists in `index.html`; every kit id exists in `kits.yml`; every icon exists; ids are unique; each card has a summary and 2–3 bullets; no family wording ("parent", "child", "kid") outside the families and homeschoolers cards.
+- `tools/setups/render.test.mjs` (node:test; error cases use an inline fixture): every area anchor exists in `index.html`; every kit id exists in `kits.yml`; every icon exists; ids are unique; each card has a summary and 2–3 bullets; no family wording ("parent", "child", "kid") outside the families and homeschoolers cards.
 - Screenshots at 1440 and 390: closed, one panel open, opened from `#for-homeschoolers`, and with JavaScript disabled.
 - Keyboard: Tab reaches each card, Enter/Space toggles, focus ring visible.

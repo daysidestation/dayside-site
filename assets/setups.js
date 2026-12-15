@@ -43,8 +43,12 @@
   };
   fromHash();
   // The browser's own fragment scroll lands on the now-visible panel after load, below the row's cards; re-align to the row.
+  // Skipped once the visitor scrolls, so a slow load never pulls them back.
   if (isSetupHash(location.hash) && document.readyState !== 'complete') {
+    let moved = false;
+    for (const t of ['wheel', 'touchstart', 'keydown']) addEventListener(t, () => { moved = true; }, { once: true, passive: true });
     addEventListener('load', () => requestAnimationFrame(() => {
+      if (moved) return;
       const c = cards.find(c => '#' + c.getAttribute('aria-controls') === location.hash);
       if (c) c.closest('.setup-row').scrollIntoView({ block: 'start', behavior: 'instant' });
     }), { once: true });
