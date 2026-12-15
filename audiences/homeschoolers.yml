@@ -42,12 +42,19 @@ features:
     see: Their own agenda, the moment they tap.
     need: The tap-in card kit.
     lives: The card list on your server.
+  - icon: robot
+    heading: Courses from your own material
+    summary: An AI agent drafts lessons and quizzes, and checks them first.
+    body: The project includes a course-authoring skill for AI coding agents such as Claude Code and Codex. Give it a chapter, notes or a syllabus you own, and it drafts the lessons and quizzes, cites a source page for every question, runs the project's own checks, and has a second reader answer each question without the key. Every lesson waits as a draft until you approve it.
+    see: The questions, their sources and the check results, ready to approve.
+    need: An AI coding agent of your own, and material you have the right to use.
+    lives: Drafts and approved courses, as text files on your server.
 
 instead:
   - name: Homeschool Planet
     kind: homeschool planners
     keep: Each student's daily work, grades, report cards and a transcript
-    changes: You write courses as text files; there are no ready lesson plans
+    changes: You or an AI agent write the courses; no ready lesson plans
   - name: Google Classroom
     kind: online classrooms
     keep: Assign work to each student and review the results in one console
@@ -78,7 +85,7 @@ diagram:
       - { title: Tomorrow’s agenda, sub: Built from the course plan, img: shot, arrow: { at: content } }
   records: { label: Records it keeps, icon: history, lines: [Sign-ins · scores, Finished tasks · agendas], note: Written as the day happens }
   content: { label: Content you write, icon: books, lines: [Courses · units · worksheets, Quizzes · flashcard decks], note: Kept apart from the records }
-  source: { title: Lesson authoring, sub: "Plain files, in any text editor", icon: file-pencil, tag: Separate from daily use, label: you write }
+  source: { title: Lesson authoring, sub: "Plain files, or an AI agent", icon: file-pencil, tag: Separate from daily use, label: you write }
   caption: Dashed boxes are optional hardware. Content and records are both plain files on your server; nothing goes through ours.
 
 start: With any tablet or laptop, you get enrollment, daily agendas, flashcards, language practice and the teacher console. The quiz reader, the tap-in cards and the printers add paper to the same record later.
@@ -91,7 +98,7 @@ faq:
   - q: Who sets it up?
     a: Someone comfortable installing software with Docker. It is a home server, so there is no store download. Once it runs, day-to-day use happens in the browser.
   - q: How do I write the courses?
-    a: Courses, quizzes and flashcard decks are plain text files in a folder on your server, written in any text editor. There is no course editor in the browser yet.
+    a: Courses, quizzes and flashcard decks are plain text files in a folder on your server, written in any text editor. There is no course editor in the browser yet. An AI coding agent such as Claude Code or Codex can write a course for you from material you own, using the course-authoring skill in the project, which checks every question before a lesson goes live.
   - q: Where does my children’s work live?
     a: On your server, in your house, in plain files. Nothing is sent to us. A few optional features, such as AI help, use a provider you choose with your own key.
   - q: Can I use it today?
