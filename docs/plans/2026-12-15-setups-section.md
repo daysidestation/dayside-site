@@ -428,7 +428,8 @@ Before the post-pass loop (`for (const f of fs.readdirSync(out, ...`):
 const SETUPS_DATA = yaml.load(fs.readFileSync(path.join(root, 'setups.yml'), 'utf8'));
 const setupsCtx = contextFrom(root);
 const setupsErrors = validateSetups(SETUPS_DATA, setupsCtx);
-if (setupsErrors.length) fail('setups.yml:\n  ' + setupsErrors.join('\n  '));
+// (Not fail(): that helper prefixes every message with "kits.yml:".)
+if (setupsErrors.length) { console.error('setups.yml:\n  ' + setupsErrors.join('\n  ')); process.exit(1); }
 const SETUPS = renderSetups(SETUPS_DATA, setupsCtx);
 ```
 
