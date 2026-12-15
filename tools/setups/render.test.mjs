@@ -149,3 +149,15 @@ test('ids and icons are escaped too', () => {
   assert.match(html, /id="setups-r&quot;w"/);
   assert.doesNotMatch(html, /a"b|i"x|r"w/);
 });
+
+test('the feature card renders once, full width, after the rows, and is validated like a card', () => {
+  const html = renderSetups(data, ctx);
+  assert.equal((html.match(/<a class="setup-feature" href="\/for\/builders\/">/g) || []).length, 1);
+  assert.ok(html.indexOf('setup-feature') > html.lastIndexOf('setup-row'));
+  const bad = structuredClone(data);
+  bad.feature.icon = 'no-such-icon';
+  assert.match(validateSetups(bad, ctx).join('\n'), /builders: unknown icon/);
+  const none = structuredClone(data);
+  delete none.feature;
+  assert.doesNotMatch(renderSetups(none, ctx), /setup-feature/);
+});

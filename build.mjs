@@ -453,7 +453,8 @@ const landingCtx = {
   iconExists: setupsCtx.iconExists,
   fileExists: f => fs.existsSync(path.join(root, f)),
 };
-const CARDS = SETUPS_DATA.rows.flatMap(r => r.cards);
+const FEATURE = SETUPS_DATA.feature || null;
+const CARDS = [...SETUPS_DATA.rows.flatMap(r => r.cards), ...(FEATURE ? [FEATURE] : [])];
 const AUDIENCES = loadAudiences(root, CARDS.map(c => c.id)).filter(a => !(a.missing && process.env.LANDING_ALLOW_MISSING));
 const landingErrors = AUDIENCES.flatMap(a => validateAudience(a, CARDS.find(c => c.id === a.id), landingCtx));
 if (landingErrors.length) { console.error('audiences/:\n  ' + landingErrors.join('\n  ')); process.exit(1); }
@@ -470,12 +471,12 @@ const NAV = homeSrc.slice(homeSrc.indexOf('<header class="nav">'), homeSrc.index
 for (const a of AUDIENCES) {
   const html = renderLanding(a, {
     rows: ROWS, card: CARDS.find(c => c.id === a.id), ctx: landingCtx, site: SITE, sunrise: SUNRISE,
-    icon: (n, sz) => tabler(n, '', sz), nav: NAV.replace('<!-- who -->', () => renderWhoMenu(ROWS, a.id)), footer: FOOTER, exits: EXITS,
+    icon: (n, sz) => tabler(n, '', sz), nav: NAV.replace('<!-- who -->', () => renderWhoMenu(ROWS, a.id, FEATURE)), footer: FOOTER, exits: EXITS,
   });
   fs.mkdirSync(path.join(out, 'for', a.id), { recursive: true });
   fs.writeFileSync(path.join(out, 'for', a.id, 'index.html'), html);
 }
-const WHO = renderWhoMenu(ROWS);
+const WHO = renderWhoMenu(ROWS, undefined, FEATURE);
 for (const f of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
   const file = path.join(out, f);
   const html = fs.readFileSync(file, 'utf8');

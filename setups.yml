@@ -123,3 +123,16 @@ rows:
           - Party games where phones are the controllers and the TV is the board.
         areas: [play]
         kits: [retro-games, party-games]
+# One full-width card under the two rows, for a visitor who builds rather than picks a setup.
+feature:
+  id: builders
+  name: Building your own tools with AI
+  icon: sparkles
+  summary: A home for what you build with AI.
+  bullets:
+    - Build with an AI agent and use the result in any browser in the house.
+    - Your tools share one server, one sign-in, your records and your connections.
+  areas: [how]
+  links:
+    - { label: Source on GitHub, href: "https://github.com/daysidestation/dayside-station" }
+  kits: []

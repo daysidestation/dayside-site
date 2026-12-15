@@ -34,7 +34,8 @@ export function contextFrom(root) {
 export function validateSetups(data, { anchors, kitNames, iconExists }) {
   const errors = [];
   const seen = new Set();
-  for (const row of data.rows) {
+  const rows = data.feature ? [...data.rows, { id: 'feature', label: '', cards: [data.feature] }] : data.rows;
+  for (const row of rows) {
     if (!ID.test(String(row.id))) errors.push(`bad id "${row.id}"`);
     if (FAMILY_WORDS.test(String(row.label))) errors.push(`row ${row.id}: family wording in the row label`);
     for (const c of row.cards) {
@@ -73,7 +74,10 @@ export function renderSetups(data) {
         </div>
       </div>`;
   }).join('');
+  const f = data.feature;
+  const feature = f ? `
+      <a class="setup-feature" href="/for/${esc(f.id)}/"><i data-icon="${esc(f.icon)}" data-size="24"></i><span><b>${esc(f.name)}</b> ${esc(f.summary)}</span><i data-icon="arrow-right" data-size="20"></i></a>` : '';
   return `<section id="setups" class="setups" aria-labelledby="setups-title">
-      <h2 id="setups-title">${esc(data.heading)}</h2>${rows}
+      <h2 id="setups-title">${esc(data.heading)}</h2>${rows}${feature}
     </section>`;
 }

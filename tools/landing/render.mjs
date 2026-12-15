@@ -260,13 +260,14 @@ export function renderDiagram(a, ctx, icon) {
 }
 
 // ---- page ----------------------------------------------------------------------------------
-export function renderWhoMenu(rows, current) {
+export function renderWhoMenu(rows, current, feature = null) {
   return `<div class="who">
         <button type="button" class="who-btn" aria-expanded="false" aria-controls="who-menu">Who it's for <i data-icon="chevron-down" data-size="16"></i></button>
         <div class="who-menu" id="who-menu" hidden>${rows.map(r => `
           <div class="who-col"><p class="who-label">${esc(r.label)}</p>${r.cards.map(c => `
             <a class="who-link" href="${pageUrl(c.id)}"${c.id === current ? ' aria-current="page"' : ''}><i data-icon="${esc(c.icon)}" data-size="20"></i><span><b>${esc(c.name)}</b><small>${esc(c.summary)}</small></span></a>`).join('')}
-          </div>`).join('')}
+          </div>`).join('')}${feature ? `
+          <a class="who-link who-feature" href="${pageUrl(feature.id)}"${feature.id === current ? ' aria-current="page"' : ''}><i data-icon="${esc(feature.icon)}" data-size="20"></i><span><b>${esc(feature.name)}</b><small>${esc(feature.summary)}</small></span></a>` : ''}
         </div>
       </div>`;
 }

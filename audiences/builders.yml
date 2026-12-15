@@ -1,0 +1,104 @@
+# Audience page: /for/builders/ (rendered by tools/landing/render.mjs).
+# For people who build their own tools with AI coding agents. Pitch from the research in
+# ops:docs/marketing/2026-12-15-vibe-coder-home-for-apps-research.md: lead with "one home for
+# what you build", then contracts and connections as the reason it keeps working.
+# Facts checked against the DaylightStation repo (2026-12-15). The plugin loader is NOT built:
+# say "being built" wherever it is mentioned.
+for: builders
+description: A home on your own server for the tools you build with AI, with your data, screens and connections already in place.
+headline: A home for what you build with AI.
+intro: You can build a tool in an afternoon. Then it needs somewhere to run, a sign-in, your data, and a way to reach the rest of your day. Dayside Station is that place, on a server you own.
+
+features:
+  - icon: home
+    heading: One place to run it
+    summary: No new deployment, address or sign-in for each project.
+    body: What you build runs inside Dayside Station, on the server it already uses. It gets the same address, the same household sign-in and the same screens as everything else, so the tenth tool costs as little to run as the first.
+    see: Your tool beside the others, on any screen in the house.
+    need: A computer that stays on, and an AI coding agent.
+    lives: Your code in your copy of the source, on your server.
+  - icon: database
+    heading: Your data is already there
+    summary: Meals, workouts, money, calendar and media history, ready to read.
+    body: Dayside Station already keeps records from the rest of your day. A new tool reads them through each area's published entry points, so it starts with your history instead of an empty database, and what it records is there for the next tool.
+    see: A new view of records you already keep.
+    need: The areas you already use.
+    lives: Plain files in one data folder on your server.
+  - icon: plug-connected
+    heading: Connections written once
+    summary: Plex, Immich, Home Assistant and the rest, behind stable interfaces.
+    body: Each outside service sits behind an interface that the rest of the code uses. Your tool asks for a finance source or a media library, not a vendor, and keeps working when the household switches providers. Adding a provider is one adapter and a manifest.
+    see: Your tool using services you already run.
+    need: Accounts for the services you want it to reach.
+    lives: Credentials in your server's own config folder.
+  - icon: device-tv
+    heading: Screens, printers and devices
+    summary: Kiosks, the TV, receipt printers and phone alerts, already wired.
+    body: Output to a wall tablet, the TV, a receipt printer or a phone notification without writing a driver. Input arrives the same way, from scanners, sensors and MIDI keyboards the house already has connected.
+    see: Your tool's output where the task happens.
+    need: Whatever screens and devices you already have.
+    lives: Device settings in your server's config.
+  - icon: checklist
+    heading: Rules your agent can follow
+    summary: Written contracts, and checks that say when something breaks.
+    body: The source ships instructions for AI agents, shared contracts with schemas and test fixtures, and architecture checks that run on every commit. When your agent crosses a boundary, it hears about it before the change goes in.
+    see: A failing check that names the rule, not a broken page later.
+    need: An agent that can run the project's tests.
+    lives: In the source, alongside the code.
+  - icon: puzzle
+    heading: Plugins from your own repo
+    summary: Being built, so your code can ship without a merge into core.
+    body: Today you add code to your own copy of the source. A plugin manifest is being built so a tool can live in its own repository, declare what it provides and uses, and load into any household's server.
+    see: For now, your tool in your own copy.
+    need: Nothing yet; this part is in progress.
+    lives: Your own repository, once plugins land.
+
+instead:
+  - name: Vercel
+    kind: hosting platforms
+    keep: Ship a project you built and reach it from your phone
+    changes: It runs on your own server; reaching it away from home is up to you
+  - name: Supabase
+    kind: hosted databases
+    keep: A database and sign-in your projects can share
+    changes: Records are plain files on your server, read by every tool
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on. Your AI agent can follow the install guide for you.
+  - title: Point your agent at the source
+    body: Open your copy in Claude Code, Codex or another coding agent. The instructions and the contributor map tell it where things go.
+  - title: Build, and let the checks talk
+    body: Describe what you want. The agent adds it in the right place, and the tests and architecture checks tell it what it broke.
+
+diagram:
+  title: How a tool you build fits into Dayside Station
+  left:
+    label: Already in the house
+    nodes:
+      - { title: Sensors and scanners, sub: "Scales, readers, MIDI", icon: cpu, arrow: { at: records, label: events } }
+      - { title: Screens, sub: "Kiosks, the TV, e-paper", icon: device-tv, arrow: { at: content, dir: out, label: shows, below: true } }
+      - { title: Printers, sub: Receipts and worksheets, icon: printer, optional: true, arrow: { at: content, dir: out, label: prints, below: true } }
+  right:
+    label: Your tools
+    nodes:
+      - { title: Your new tool, sub: Built with an AI agent, icon: sparkles, arrow: { at: records } }
+      - { title: What is already here, sub: "Finance, Life, School", icon: layout-grid, arrow: { at: records } }
+  records: { label: Shared records, icon: database, lines: [Meals · rides · money, School · media history], note: One store every tool reads }
+  content: { label: Connections, icon: plug-connected, lines: [Plex · Immich · Komga, Home Assistant · calendars], note: Written once and shared }
+  source: { title: Your AI agent, sub: "Claude Code, Codex", icon: robot, tag: Works in your copy, label: you build }
+  caption: Your tool runs beside the rest and reads the same records and connections. Everything stays on your server; nothing goes through ours.
+
+start: With a server and an AI coding agent, you can build on the records, connections and screens you already have today. Loading tools from their own repositories comes with the plugin manifest, which is being built.
+
+faq:
+  - q: Do I need to know how to code?
+    a: You need an AI coding agent and the patience to describe what you want. The project ships instructions written for agents, and checks that tell the agent when it breaks a rule, so you are not the only line of defense.
+  - q: Can my tool live in its own repository?
+    a: Not yet. Today you add code to your own copy of the source. A plugin manifest that loads code from its own repository is being built.
+  - q: Where does it run, and who can reach it?
+    a: On a computer in your house, in Docker, beside anything else you run there. Inside the house it works on any screen. Reaching it from outside is your choice of tunnel or VPN.
+  - q: Is the source open?
+    a: Yes. It is on GitHub, and you can read, fork and change all of it.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. The source is public now, or follow the project to hear when it is ready.

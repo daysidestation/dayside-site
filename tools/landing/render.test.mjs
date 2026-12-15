@@ -160,3 +160,11 @@ test('vendor rules: Strava wording, no logo icons', () => {
   assert.doesNotMatch(e, /Compatible with Strava/);
   assert.match(e, /brand-strava is another company's logo/);
 });
+
+test('rail menu ends with the feature card, full width, when there is one', () => {
+  const feature = { id: 'builders', icon: 'sparkles', name: 'Building your own tools with AI', summary: 'A home for what you build with AI.' };
+  const html = renderWhoMenu(rows, 'builders', feature);
+  assert.equal((html.match(/class="who-link/g) || []).length, 13);
+  assert.match(html, /class="who-link who-feature" href="\/for\/builders\/" aria-current="page"/);
+  assert.ok(html.indexOf('who-feature') > html.lastIndexOf('who-col'));
+});
