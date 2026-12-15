@@ -50,4 +50,36 @@ export function validateSetups(data, { anchors, kitNames, iconExists }) {
   return errors;
 }
 
-export function renderSetups() { throw new Error('not yet'); }
+// Panels are visible by default; assets/setups.js hides the closed ones, so without
+// JavaScript nothing is lost. Icons are <i data-icon> placeholders expanded by build.mjs.
+export function renderSetups(data, { kitNames }) {
+  const rows = data.rows.map(row => {
+    const cards = row.cards.map(c => `
+          <button type="button" class="setup-card" id="for-${c.id}-card" aria-expanded="false" aria-controls="for-${c.id}"><i data-icon="${c.icon}" data-size="24"></i><span>${esc(c.name)}</span></button>`).join('');
+    const panels = row.cards.map(c => {
+      const see = [
+        ...(c.areas || []).map(a => `<a href="#${a}">${esc(AREAS[a])}</a>`),
+        ...(c.links || []).map(l => `<a href="${esc(l.href)}">${esc(l.label)}</a>`),
+      ];
+      const kits = (c.kits || []).map(k => `<a href="/hardware/#${k}">${esc(kitNames.get(k))}</a>`);
+      return `
+        <div class="setup-panel" id="for-${c.id}" role="region" aria-labelledby="for-${c.id}-card">
+          <h3>${esc(c.name)}</h3>
+          <p class="setup-summary">${esc(c.summary)}</p>
+          <ul>${c.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+          <p class="setup-links"><span>See ${see.join(', ')}</span><span>${kits.length ? `Optional hardware: ${kits.join(', ')}` : 'No extra hardware needed.'}</span></p>
+        </div>`;
+    }).join('');
+    return `
+      <div class="setup-row">
+        <p class="eyebrow" id="setups-${row.id}">${esc(row.label)}</p>
+        <div class="setup-cards" role="group" aria-labelledby="setups-${row.id}">${cards}
+        </div>
+        <div class="setup-panels">${panels}
+        </div>
+      </div>`;
+  }).join('');
+  return `<section id="setups" class="setups" aria-labelledby="setups-title">
+      <h2 id="setups-title">${esc(data.heading)}</h2>${rows}
+    </section>`;
+}
