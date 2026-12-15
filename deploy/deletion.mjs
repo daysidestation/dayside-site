@@ -3,14 +3,14 @@
 // Run it with: DEPLOY=deletion deploy/run.sh
 //
 // Required env: AWS_REGION, DEPLOY_ROLE_ARN, DELETION_FUNCTION_NAME, DELETION_ROLE_ARN,
-//   SITE_AMPLIFY_APP_ID, STATION_ORIGIN (the main site's https origin)
+//   SITE_AMPLIFY_APP_ID
 // Optional: META_APP_SECRET. Without it the instructions page works and Meta's POST gets a 503.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const REQUIRED = ['AWS_REGION', 'DEPLOY_ROLE_ARN', 'DELETION_FUNCTION_NAME', 'DELETION_ROLE_ARN', 'SITE_AMPLIFY_APP_ID', 'STATION_ORIGIN'];
+const REQUIRED = ['AWS_REGION', 'DEPLOY_ROLE_ARN', 'DELETION_FUNCTION_NAME', 'DELETION_ROLE_ARN', 'SITE_AMPLIFY_APP_ID'];
 const missing = REQUIRED.filter(k => !process.env[k]);
 if (missing.length) { console.error(`missing env: ${missing.join(', ')}`); process.exit(1); }
 const E = process.env;
@@ -37,7 +37,7 @@ try {
   const zip = path.join(dir, 'fn.zip');
   execFileSync('zip', ['-q', '-j', zip, path.join(root, 'api/index.mjs'), path.join(root, 'api/data-deletion.html')]);
   const envFile = path.join(dir, 'env.json');
-  fs.writeFileSync(envFile, JSON.stringify({ Variables: { SITE_ORIGIN: E.STATION_ORIGIN.replace(/\/$/, ''), META_APP_SECRET: E.META_APP_SECRET || '' } }), { mode: 0o600 });
+  fs.writeFileSync(envFile, JSON.stringify({ Variables: { SITE_ORIGIN: 'https://daysidestation.dev', META_APP_SECRET: E.META_APP_SECRET || '' } }), { mode: 0o600 });
   const config = ['--role', E.DELETION_ROLE_ARN, '--environment', `file://${envFile}`, '--timeout', '5', '--memory-size', '128'];
   if (!aws(['lambda', 'get-function', '--function-name', fn], { quiet: true })) {
     aws(['lambda', 'create-function', '--function-name', fn, '--runtime', 'nodejs22.x', '--architectures', 'arm64', '--handler', 'index.handler', '--zip-file', `fileb://${zip}`, ...config]);
