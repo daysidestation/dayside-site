@@ -23,9 +23,9 @@ export const C = {
   "skyBlue": "#8FCDF4"
 };
 export const F = {
-  "display": "'Helvetica Neue', Arial, sans-serif",
+  "display": "Gabarito, 'Helvetica Neue', Helvetica, Arial, sans-serif",
   "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-  "support": "Georgia, 'Times New Roman', serif"
+  "support": "Newsreader, Georgia, 'Times New Roman', serif"
 };
 export const T = {
   "0": 16,
