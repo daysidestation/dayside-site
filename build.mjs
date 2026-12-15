@@ -461,8 +461,9 @@ const forOf = new Map(AUDIENCES.map(a => [a.id, a.for]));
 const ROWS = SETUPS_DATA.rows.map(r => ({ ...r, cards: r.cards.filter(c => forOf.has(c.id)).map(c => ({ ...c, for: forOf.get(c.id) })) }));
 const homeSrc = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const SUNRISE = homeSrc.match(/<svg class="sunrise"[\s\S]*?<\/svg>/)[0];
-// Plex asks for this attribution wherever its name is used; the exits box on every page names it.
-const MARKS = '\n    <p class="foot-marks">Plex and Plex Media Server are trademarks of Plex and used under a license. Other product names belong to their owners; Dayside Station is an independent open-source project, not affiliated with them.</p>';
+// Plex asks for an attribution of its marks wherever its name is used; the exits box on every page names it.
+// Factual only: no licence, partnership or endorsement is claimed.
+const MARKS = '\n    <p class="foot-marks">Plex and Plex Media Server are trademarks of Plex, Inc. Other product names are trademarks of their owners, named here only to describe what Dayside Station works with or compares to; it is an independent open-source project, not affiliated with or endorsed by them.</p>';
 const FOOTER = homeSrc.slice(homeSrc.indexOf('<footer'), homeSrc.indexOf('</footer>') + '</footer>'.length);
 const NAV = homeSrc.slice(homeSrc.indexOf('<header class="nav">'), homeSrc.indexOf('</header>') + '</header>'.length)
   .replace(/href="#/g, 'href="/#');

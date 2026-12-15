@@ -69,11 +69,16 @@ Vendor rules the build enforces or the site carries, from the due diligence of 2
 
 - Strava: any page naming it lists it with `note: Compatible with Strava`, the wording Strava's
   API brand guidelines require; its name is never a heading; no Strava logo.
-- Plex: the footer of every page carries Plex's required attribution.
+- Plex: the footer of every page says Plex's marks are Plex's. It does not use Plex's
+  suggested "used under a license" wording: there is no licence, and naming is factual use.
 - Home Assistant: "Works with Home Assistant" is a paid certification; the build rejects it.
 - No `brand-*` icons: they are redrawn company logos.
 - Todoist, if ever named, needs a "not created by, affiliated with, or supported by Todoist" line.
-- YNAB, Peloton and MyFitnessPal have user-terms clauses on their marks; flagged for a legal read.
+- YNAB, Peloton and MyFitnessPal have user-terms clauses on their marks. The owner's call
+  (2026-12-15): the comparisons are factual and claim no endorsement, licence or partnership, so
+  they stay.
+- Sources whose data the product shows (Open-Meteo, Last.fm) need in-product credits; tracked
+  separately.
 
 ## Not done
 
