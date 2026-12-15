@@ -7,7 +7,7 @@ import yaml from 'js-yaml';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(root, 'dist');
-const STATIC = ['index.html', 'styles.css', 'assets', 'robots.txt'];
+const STATIC = ['index.html', 'privacy.html', 'tos.html', 'styles.css', 'assets', 'robots.txt'];
 const SITE = 'https://daysidestation.dev';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -256,7 +256,7 @@ function renderHardware(data) {
 
   <footer class="foot">
     <p>${credits.length ? `Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
-    <p><a href="https://github.com/daysidestation/dayside-station">github.com/daysidestation/dayside-station</a>&nbsp;&middot; <a href="https://uplink.daysidestation.dev/privacy">Privacy</a></p>
+    <p><a href="https://github.com/daysidestation/dayside-station">github.com/daysidestation/dayside-station</a>&nbsp;&middot; <a href="/privacy">Privacy</a>&nbsp;&middot; <a href="/tos">Terms</a></p>
     <!-- social -->
   </footer>
 
@@ -454,7 +454,7 @@ const lastmod = f => {
   } catch {}
   return fs.statSync(path.join(root, f)).mtime.toISOString().slice(0, 10);
 };
-const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml']];
+const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ['/privacy', 'privacy.html'], ['/tos', 'tos.html']];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}
