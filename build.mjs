@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { icon as tablerIcon } from './tools/tokens/icons.mjs';
-import { validateSetups, renderSetups, contextFrom } from './tools/setups/render.mjs';
+import { validateSetups, renderSetups, contextFrom, esc } from './tools/setups/render.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 // Tokens first: a contrast failure in tokens.json stops the build here.
@@ -14,8 +14,6 @@ const TOKENS = JSON.parse(fs.readFileSync(path.join(root, 'tokens.json'), 'utf8'
 const out = path.join(root, 'dist');
 const STATIC = ['index.html', 'privacy.html', 'tos.html', 'licenses.html', 'styles.css', 'assets', 'robots.txt'];
 const SITE = 'https://daysidestation.dev';
-
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
