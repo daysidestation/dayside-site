@@ -5,7 +5,7 @@
 heading: Find a setup like yours
 rows:
   - id: home
-    label: Your home
+    label: Home
     cards:
       - id: solo
         name: Solo and small apartments
@@ -67,7 +67,7 @@ rows:
           - { label: Source on GitHub, href: "https://github.com/daysidestation/dayside-station" }
         kits: []
   - id: interests
-    label: Your interests
+    label: Lifestyle
     cards:
       - id: lifeloggers
         name: Lifeloggers and the quantified self

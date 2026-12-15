@@ -1,0 +1,94 @@
+# Audience page: /for/music/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo, __docs/reference/piano/ and the piano module (2026-12-15).
+for: piano learners
+description: Sheet music that follows your playing over MIDI, drills with a next step, recorded takes and note-driven games, on a tablet above your keys.
+headline: A screen above the keys that hears every note.
+intro: For a piano learner, it turns a tablet over your digital piano into a practice screen that reads your playing over MIDI and keeps your progress on your own server.
+
+features:
+  - icon: piano
+    heading: A screen above the keys
+    summary: A live keyboard, and one menu for everything else.
+    body: A tablet on an arm above the keys shows a live keyboard as you play. From its home menu you open video courses, sheet music, exercises, Studio and games. Each player picks themselves, and their progress is kept separately.
+    see: The keys lighting up as you play, and the home menu.
+    need: A digital piano with MIDI out and an Android tablet.
+    lives: Each player's progress, in files on your server.
+  - icon: music
+    heading: Scores that follow you
+    summary: MusicXML scores that wait for you, then score your runs.
+    body: The sheet music player engraves MusicXML scores on screen with a cursor that moves as you play. Learn waits for the right note before moving on. Polish scores whole-piece runs on the notes you hit and when you hit them.
+    see: The score, the cursor and how each note landed.
+    need: Your own MusicXML files.
+    lives: Scores in a folder, and attempts and best runs per player.
+  - icon: checklist
+    heading: Drills with a next step
+    summary: Scales, chords and drills that resume where you left off.
+    body: The exercise workspace runs drills you load as files, such as scales, intervals, chords, arpeggios and progressions, each at its own level for free play, metronome or cued runs. Its home screen opens at your next step.
+    see: Your next drill, notated, with a practice and a pass run.
+    need: Nothing beyond the piano and the tablet.
+    lives: Exercise files and each player's results on your server.
+  - icon: video
+    heading: Video courses at the piano
+    summary: Lessons from your own library, with your place saved.
+    body: Courses play piano lessons from a Plex collection you keep. Loop a passage, slow it down, and watch the chord under your hands on a staff beside the video. The player saves your place and marks each lesson done.
+    see: The lesson, with a live staff beside it.
+    need: Video courses in a Plex collection.
+    lives: Your place and finished lessons, per player.
+  - icon: player-record
+    heading: Record and replay a take
+    summary: Studio records notes and pedal as MIDI.
+    body: Studio records what you play, notes and sustain pedal, as a MIDI take saved on your server. Play it back and the piano itself performs it.
+    see: The take on screen while the piano plays it back.
+    need: The tablet setup; recording runs on the tablet.
+    lives: Every take, on your server.
+  - icon: chess
+    heading: Games played with notes
+    summary: Chess, Connect Four and falling blocks, moved from the keys.
+    body: Chess, Checkers, Connect Four, a falling-block game and others take their moves from the keys. Optional rules set a daily game budget or a short played challenge before each match.
+    see: The board on the tablet, moved by what you play.
+    need: Nothing beyond the piano and the tablet.
+    lives: Game rules in a config file on your server.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on.
+  - title: Connect the piano
+    body: Carry MIDI from the piano to the tablet with a Bluetooth MIDI adapter or a MIDI router, and mount the tablet above the keys.
+  - title: Add your music
+    body: Point the piano screen at your MusicXML scores and a Plex collection of video courses, and add each player.
+
+diagram:
+  title: How a practice session flows through Dayside Station
+  left:
+    label: At the piano
+    nodes:
+      - { title: Digital piano, sub: Any piano with MIDI out, img: "part:midi-piano", arrow: { at: records, label: notes } }
+      - { title: MIDI link, sub: Bluetooth adapter or router, img: "kit:midi-link", arrow: { at: records, label: MIDI } }
+      - { title: Piano tablet, sub: On an arm above the keys, img: "kit:piano-kiosk:1", tag: Scores · Drills · Games, arrow: { at: content, dir: out, label: lessons, below: true } }
+      - { title: Headphones, sub: Into the piano's jack, img: "part:piano-headphones", optional: true, arrow: { at: content, dir: out, label: playback, below: true } }
+  right:
+    label: For you
+    nodes:
+      - { title: Studio takes, sub: Played back on the piano, img: shot, arrow: { at: records } }
+      - { title: Your next step, sub: Drills and lessons resume, img: shot, arrow: { at: records } }
+      - { title: Video courses, sub: From your Plex collection, img: shot, arrow: { at: content } }
+  records: { label: Records it keeps, icon: history, lines: [Takes · attempts · best runs, Lessons finished · drills], note: Written as you play }
+  content: { label: Music you bring, icon: file-music, lines: [MusicXML scores · drills, Video courses in Plex], note: Kept apart from the records }
+  source: { title: Your score folder, sub: "MusicXML files in folders", icon: folder, tag: Separate from practice, label: you add }
+  caption: Dashed boxes are optional. The piano makes its own sound; the tablet reads your playing and the server keeps every record as plain files.
+
+start: With a digital piano that has MIDI out, an Android tablet and the server, you get the live keyboard, the score follower, drills, Studio and the games. A MIDI router lets more than one device listen at once, and headphones keep practice to yourself.
+
+kits: [piano-kiosk, midi-link, quiet-practice]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on to run the server, a digital piano or keyboard with MIDI out, an Android tablet near the keys, and a way to carry MIDI to it, such as a Bluetooth MIDI adapter or a MIDI router.
+  - q: Which pianos and MIDI connections work?
+    a: The tablet reads the piano over Bluetooth MIDI, so a USB-to-Bluetooth MIDI adapter or a MIDI router does the carrying. Notes and pedal are standard MIDI. Picking the piano's own voices from the screen is set up for one model so far.
+  - q: Who sets it up?
+    a: Someone comfortable installing software with Docker. The piano screen runs in the Dayside Station Android companion on the tablet, which you build from source for now. Once it runs, practice happens on the tablet.
+  - q: Where does my practice live?
+    a: On your server, in your house, in plain files. Nothing is sent to us. Takes, drill results, lesson progress and best runs are kept per player.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

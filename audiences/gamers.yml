@@ -1,0 +1,96 @@
+# Audience page: /for/gamers/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo, __docs/reference/gaming/, integrations/retroarch.md
+# and __app_modules/games/emulator/browser/player/StandaloneGamePage.jsx (2026-12-15).
+for: retro gamers
+description: A browser arcade with per-player saves on your server, RetroArch on the TV, and quiz-board party games run from a phone.
+headline: Retro nights and quiz nights on your own TV.
+intro: For a game shelf, it runs consoles in the browser and on the TV, keeps browser saves on your server, and hosts party games on the big screen.
+art: games
+
+features:
+  - icon: device-gamepad-2
+    heading: An arcade in the browser
+    summary: Console games full screen on a phone, a TV box or a laptop.
+    body: Each game opens full screen in a browser, framed in its console's bezel art. On a TV, A or Start on a gamepad starts play. A console is a manifest, a core and its bezel, so adding one is a config change.
+    see: The game inside its console's bezel.
+    need: Game files you supply, and a gamepad if you like.
+    lives: Game files, cores and bezels on your server.
+  - icon: device-floppy
+    heading: Saves that stay yours
+    summary: Per-player saves on your server, never overwritten by a snapshot.
+    body: Sign in and the arcade saves to your own slot. It takes a snapshot every 15 seconds and on exit, but a save you made in the game is never overwritten by one. Older copies stay in the history, and Recover progress brings one back.
+    see: Continue your save, or go back to where you stopped.
+    need: A sign-in. Play without one is not saved.
+    lives: Saves and their history on your server.
+  - icon: device-tv
+    heading: RetroArch on the big screen
+    summary: Pick a console and a game from the TV menu, and RetroArch opens.
+    body: On an Android TV box, the TV menu lists your consoles and games, and the server starts RetroArch with the right core. You can opt a game in to resume from its last snapshot. Every session is logged with the title and the time played.
+    see: A console list, a game grid, then the game.
+    need: An Android TV box with RetroArch, its cores and your game files.
+    lives: Game files and saves on the TV box, play history on your server.
+  - icon: confetti
+    heading: Quiz night from a phone
+    summary: The host runs the board from a phone; teams buzz in with gamepads.
+    body: Scan the code on the TV to open the host controls. The host picks clues, reveals answers and judges on the phone while everyone watches the board. In buzz-in rounds each team holds a gamepad, and every buzzer is tested before play starts.
+    see: The board, the clues and the scores on the TV.
+    need: A phone for the host and a gamepad per team.
+    lives: Quiz packs you write in YAML, and each game's journal.
+  - icon: eye
+    heading: Clues only the red lens reads
+    summary: Charades clues hide in shifting color until seen through red glass.
+    body: Draw and Charades rounds run on the same screen. The Charades clue scrolls across the TV in flickering colored segments, and the letters stand out only through a red lens, so whoever holds the lens can read it while the rest of the room cannot.
+    see: A scrambled clue that the lens makes readable.
+    need: The party games kit, one red decoder lens.
+    lives: Clue lists you write, kept on your server.
+  - icon: bulb
+    heading: Games that move the room
+    summary: A game's memory can switch Home Assistant scenes as you play.
+    body: The browser arcade can watch named states in a game's memory, mapped in a small file beside the game. When one turns true, the server runs a Home Assistant effect, and it puts the lights back when the state ends or the game closes.
+    see: The room reacting to the game.
+    need: Home Assistant, and a screen you allow to run effects.
+    lives: Memory maps beside your game files.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on.
+  - title: Add your games
+    body: Copy game files you own into a console folder with its manifest and core. Write a quiz pack if you want one.
+  - title: Set up the screen
+    body: Open a game in any browser, or point a TV box's RetroArch at its cores. Pair your gamepads.
+
+diagram:
+  title: How game night flows through Dayside Station
+  left:
+    label: On the couch
+    nodes:
+      - { title: Browser arcade, sub: "Phone, TV box or laptop", img: "part:laptop", tag: Signed in · saving, arrow: { at: records, label: saves } }
+      - { title: TV box with RetroArch, sub: Launched from the TV menu, img: "kit:tv-setup:1", optional: true, arrow: { at: records, label: play time } }
+      - { title: Gamepads, sub: One per player or team, img: "kit:retro-games", arrow: { at: records, label: buzz-ins } }
+      - { title: Red decoder lens, sub: Reads the hidden clue, img: "kit:party-games", optional: true, arrow: { at: content, dir: out, label: clue on TV, below: true } }
+  right:
+    label: For the host
+    nodes:
+      - { title: Host phone, sub: "Picks, reveals and judges", img: "part:phone", arrow: { at: records, dir: in, label: scores } }
+      - { title: Quiz board on the TV, sub: "Board, clues and scores", img: shot, arrow: { at: content, label: the board } }
+      - { title: Room lights, sub: Via Home Assistant, img: "kit:zone-lights", optional: true, arrow: { at: content, label: effects } }
+  records: { label: Records it keeps, icon: history, lines: [Saves · snapshot history, Play sessions · game journals], note: Written as you play }
+  content: { label: Content you bring, icon: books, lines: [Game files · cores · bezels, Quiz packs · clue lists], note: Kept apart from the records }
+  source: { title: Your files, sub: Game files and quiz packs, icon: file-pencil, tag: Separate from play, label: you add }
+  caption: Dashed boxes are optional. Browser saves live on your server; RetroArch keeps its own saves on the TV box. Nothing goes through ours.
+
+start: With a phone, laptop or TV browser and the server, you get the browser arcade with your own game files and per-player saves, and quiz nights with the phone as the host's controls. Buzz-in rounds need a gamepad per team, and an Android TV box adds RetroArch on the big screen.
+
+kits: [retro-games, party-games, tv-setup]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on to run the server in Docker, a browser to play in, and game files you own. Someone comfortable with Docker sets it up. Gamepads and an Android TV box with RetroArch are optional.
+  - q: Which emulators and controllers does it use?
+    a: The browser arcade runs EmulatorJS with libretro cores you place on the server. On the TV, it launches RetroArch on an Android box. Bluetooth gamepads work in both, and a Controllers screen pairs them.
+  - q: Where do the saves live?
+    a: Browser saves live on your server, one slot per signed-in player, with older copies kept. Play without signing in is not saved. RetroArch keeps its own saves on the TV box.
+  - q: Where do the games come from?
+    a: You supply them. No game files come with Dayside Station; you copy in the ones you own, and quiz packs are YAML files you write.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

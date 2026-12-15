@@ -1,0 +1,87 @@
+# Audience page: /for/learners/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo, __docs/reference/school/ and __docs/reference/piano/ (2026-12-15).
+for: learners
+description: Spaced flashcards, sentence practice for a new language and sheet music that hears your MIDI keyboard, on a server in your own house.
+headline: Daily practice, with the spacing and the record kept for you.
+intro: For someone teaching themselves, it schedules the review, follows your playing at the keyboard and keeps every result in files you own.
+art: learning
+
+features:
+  - icon: cards
+    heading: Flashcards on a schedule
+    summary: Reviews spaced by FSRS, so cards you know come back less often.
+    body: Write a deck as a plain file, with text, pictures, audio or spoken text on each side. Reviews are scheduled with FSRS, and you can set a daily time or review target for each assignment.
+    see: One card at a time, front then back.
+    need: A tablet or laptop.
+    lives: Decks you write, and your review history.
+  - icon: language
+    heading: Vocabulary you sort yourself
+    summary: Sort each word, then a short quiz decides what you have learned.
+    body: Sort each word into Not yet, Familiar or Got it. A quiz at the end of the round decides what counts as learned, and learned words come back at widening gaps. A word list can cover any language, or any two-sided subject.
+    see: A word with its picture and audio, then the quiz.
+    need: A word list, plus pictures and audio if you have them.
+    lives: Your word packages, and your progress per word.
+  - icon: message-language
+    heading: Whole sentences, four ways
+    summary: Each sentence comes back on four study days, in four modes.
+    body: You shadow a sentence, write it from dictation, record yourself saying it and translate it back, each on a different day. Nothing is graded. The spacing is the method.
+    see: The day's sentences, with audio and a recorder.
+    need: Sentences in both languages, with native audio, and a microphone.
+    lives: Your sentence lists, audio and recordings.
+  - icon: piano
+    heading: Sheet music that listens
+    summary: Play from a MusicXML score and watch the notes light up as you hit them.
+    body: Open a MusicXML score and play along on a MIDI keyboard. Listen, Learn, Polish and Perform modes take a piece from first hearing to a full run, and notes light up as you play them.
+    see: The engraved score, with a moving cursor.
+    need: A keyboard with MIDI out, and a tablet or a laptop browser with Web MIDI.
+    lives: Score files in a media folder on your server.
+  - icon: list-numbers
+    heading: Exercises with a next step
+    summary: The Exercises screen opens at the step you need next.
+    body: The exercise bank includes all 30 Hanon exercises as an opt-in program, each with a tempo to reach. The Exercises screen opens at your next required step, and every attempt is saved.
+    see: The exercise in notation, and whether you passed.
+    need: The same keyboard and screen.
+    lives: Exercises and your attempts, on your server.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on.
+  - title: Add your material
+    body: Add yourself as a learner, enroll in the programs you want, and put your decks, sentences and scores in their folders.
+  - title: Study in a browser
+    body: Start on a tablet or laptop. Connect a MIDI keyboard when you want to practice piano.
+
+diagram:
+  title: How a day of practice flows through Dayside Station
+  left:
+    label: Where you study
+    nodes:
+      - { title: Laptop or tablet, sub: "Flashcards, words, sentences", img: "part:laptop", tag: School, arrow: { at: records, label: answers } }
+      - { title: Digital piano, sub: Any keyboard with MIDI out, img: "part:midi-piano", optional: true, arrow: { at: records, label: notes played } }
+      - { title: Piano screen, sub: Above the keys or on a laptop, img: "kit:piano-kiosk:1", optional: true, arrow: { at: content, dir: out, label: "scores, lessons", below: true } }
+  right:
+    label: What you get back
+    nodes:
+      - { title: Progress board, sub: "What you studied, scored", img: shot, arrow: { at: records } }
+      - { title: Today’s agenda, sub: What your plan has due, img: shot, arrow: { at: content } }
+      - { title: Saved takes, sub: Replayed through the piano, icon: player-record, arrow: { at: records, label: piano takes } }
+  records: { label: Records it keeps, icon: history, lines: [Reviews · quiz results, Recordings · piano attempts], note: Written as you study }
+  content: { label: Material you add, icon: books, lines: [Decks · word lists, Sentences · scores · videos], note: Kept apart from the records }
+  source: { title: Your material, sub: "Plain files, MusicXML, Plex", icon: folders, tag: Separate from daily use, label: you add }
+  caption: Dashed boxes are optional hardware. Your material and your records are both plain files on your server; nothing goes through ours.
+
+start: With a tablet or laptop and the server, you get flashcards, vocabulary practice, Sentence Ladder and a daily agenda. Piano practice adds a keyboard with MIDI out; a mounted tablet and headphones can come later.
+
+kits: [piano-kiosk, midi-link, quiet-practice]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on, such as an old laptop or a small desktop, to run the server, and a tablet or laptop to study on. For piano, any keyboard with MIDI out. Phone-sized screens have not been tested yet.
+  - q: Who sets it up?
+    a: Someone comfortable installing software with Docker. It is a home server, so there is no store download. Once it runs, you study in the browser.
+  - q: Where do the decks and sentences come from?
+    a: You bring them. Decks and word lists are plain text files you write in any text editor, Sentence Ladder needs sentences in both languages with native audio, and scores are MusicXML files. Piano video courses come from your own Plex library.
+  - q: Where does my practice live?
+    a: On your server, in your house, in plain files. Your recordings stay there too. Nothing is sent to us.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

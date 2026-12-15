@@ -113,31 +113,18 @@ test('the families card may say family', () => {
   assert.deepEqual(validateSetups(d, fakeCtx), []);
 });
 
-test('renders a button and a labelled panel per card, open by default', () => {
+test('renders one link per card, to its audience page', () => {
   const html = renderSetups(data, ctx);
-  assert.equal((html.match(/<button type="button" class="setup-card"/g) || []).length, 12);
-  assert.equal((html.match(/class="setup-panel"/g) || []).length, 12);
-  assert.doesNotMatch(html, /role="region"/);
-  assert.match(html, /<button[^>]*id="for-homeschoolers-card"[^>]*aria-expanded="true"[^>]*aria-controls="for-homeschoolers"/);
-  assert.match(html, /<div class="setup-panel" id="for-homeschoolers" aria-labelledby="for-homeschoolers-card">/);
+  assert.equal((html.match(/<a class="setup-card" href="\/for\/[a-z0-9-]+\/">/g) || []).length, 12);
+  assert.match(html, /<a class="setup-card" href="\/for\/homeschoolers\/">/);
+  assert.doesNotMatch(html, /<button|setup-panel|aria-expanded/);
 });
 
-test('panels link areas and kits, and say when no hardware is needed', () => {
+test('rows are labelled groups', () => {
   const html = renderSetups(data, ctx);
-  assert.ok(card(data, 'homeschoolers'));
-  assert.match(html, /<a href="#learning">Learning<\/a>/);
-  assert.match(html, /<a href="\/hardware\/#quizzes">Bubble-sheet quizzes<\/a>/);
-  assert.match(html, /No extra hardware needed\./);
-  assert.match(html, /<a href="https:\/\/github.com\/daysidestation\/dayside-station">Source on GitHub<\/a>/);
-});
-
-test('a card with no areas and no links has no "See" line', () => {
-  const d = fixture();
-  d.rows[0].cards[1].links = [];
-  const html = renderSetups(d, fakeCtx);
-  const beta = html.slice(html.indexOf('id="for-beta"'));
-  assert.doesNotMatch(beta, /See/);
-  assert.match(beta, /No extra hardware needed\./);
+  assert.match(html, /<p class="eyebrow" id="setups-home">Home<\/p>/);
+  assert.match(html, /<p class="eyebrow" id="setups-interests">Lifestyle<\/p>/);
+  assert.match(html, /role="group" aria-labelledby="setups-home"/);
 });
 
 test('icons are build placeholders at 24px', () => {
@@ -146,23 +133,19 @@ test('icons are build placeholders at 24px', () => {
 
 test('text is escaped', () => {
   const d = structuredClone(data);
-  card(d, 'solo').summary = '<b>&';
+  card(d, 'solo').name = '<b>&';
   assert.match(renderSetups(d, ctx), /&lt;b&gt;&amp;/);
 });
 
-test('ids, icons, areas and kits are escaped too', () => {
+test('ids and icons are escaped too', () => {
   const d = fixture();
   const c = d.rows[0].cards[0];
   c.id = 'a"b';
   c.icon = 'i"x';
-  c.areas = ['l"a'];
-  c.kits = ['k"q'];
   d.rows[0].id = 'r"w';
-  const html = renderSetups(d, { kitNames: new Map([['k"q', 'Kit']]) });
-  assert.match(html, /id="for-a&quot;b-card"/);
+  const html = renderSetups(d, fakeCtx);
+  assert.match(html, /href="\/for\/a&quot;b\/"/);
   assert.match(html, /data-icon="i&quot;x"/);
-  assert.match(html, /href="#l&quot;a"/);
-  assert.match(html, /href="\/hardware\/#k&quot;q"/);
   assert.match(html, /id="setups-r&quot;w"/);
-  assert.doesNotMatch(html, /a"b|i"x|l"a|k"q|r"w/);
+  assert.doesNotMatch(html, /a"b|i"x|r"w/);
 });

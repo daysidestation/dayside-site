@@ -1,0 +1,94 @@
+# Audience page: /for/automation/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo, __docs/reference/home/, trigger/, eink/,
+# gaming/emulator-game-hooks.md, media/media-app-technical.md and the Home Assistant adapter (2026-12-15).
+for: home automation
+description: Home Assistant states on a household dashboard, triggers that call its services, and screens and e-paper panels your automations can drive.
+headline: Your Home Assistant, wired into the rest of the house.
+intro: For a Home Assistant setup, it reads your states and history, calls your services, and lets your automations put things on screens.
+
+features:
+  - icon: home
+    heading: The house in one sentence
+    summary: A live status line, then the day as lanes.
+    body: Home opens with a sentence about the house, with power draw, lights on, doors open and where the last movement was. Below it, power, doorbell rings and occupancy run as lanes for today, yesterday or the week. You choose which entities appear and which ones get a switch.
+    see: Today, Mosaic, Rooms and Cameras in any browser.
+    need: Home Assistant with your devices already in it.
+    lives: States and history stay in Home Assistant. The layout is a YAML file.
+  - icon: bell-ringing
+    heading: Automations that drive screens
+    summary: A rest_command in Home Assistant can load anything on a screen.
+    body: End an automation with a rest_command that calls a screen's load URL. A doorbell ring can put the camera on the living-room TV for 30 seconds, then the show resumes where it was. Each run is recorded, named for the automation that sent it.
+    see: The camera over the show, then the show again.
+    need: A screen running Dayside Station, and a Reolink camera for the doorbell view.
+    lives: Automations stay in Home Assistant. The run history is on your server.
+  - icon: nfc
+    heading: Triggers that call HA services
+    summary: A tag, a barcode or a voice keyword runs a scene or a service.
+    body: Each trigger is one HTTP GET, so an ESP32 reader, a scanner or Home Assistant itself can fire it. A few lines of YAML say what it does, from playing something on a screen to activating a scene or calling any Home Assistant service. A dry run shows the result without doing it.
+    see: The action, plus an event any screen can show.
+    need: An NFC reader or a barcode scanner, if you want physical triggers.
+    lives: Bindings in YAML. Unknown tags are logged so you can name them.
+  - icon: device-gamepad-2
+    heading: Game memory moves the lights
+    summary: Named states in a game's memory run Home Assistant effects.
+    body: The browser arcade reads states you name from a game's memory, mapped in a small file next to the game. A binding enters an effect when a state turns true and exits when it turns false or the game closes. On enter the server snapshots the lights with scene.create, and it restores them on exit.
+    see: The room changing with the game.
+    need: The browser arcade, on a screen you allow to run effects.
+    lives: Memory maps beside the game files, effects in one YAML registry.
+  - icon: wind
+    heading: Workouts that set the room
+    summary: LED strips follow the heart-rate zone, and a fan switches on.
+    body: During a workout, LED strips change color with the group's heart-rate zone through Home Assistant scenes, rate limited and with a grace period so they do not flicker. A fan on a smart plug switches on when pedaling, heart-rate zone and room temperature are all high enough.
+    see: Lights and fan responding during the ride.
+    need: The workout screen and sensors, plus Zigbee strips and a plug in Home Assistant.
+    lives: Zone and fan settings in the fitness config.
+  - icon: layout-dashboard
+    heading: E-paper that sleeps
+    summary: An ESP32 panel wakes, checks for changes and goes back to sleep.
+    body: An ESP32-S3 e-paper panel wakes on a timer or a button and asks the server whether its picture changed. Only then does it download a new image, so most wakes cost almost no battery. Layout and data, such as calendar, tasks, weather or a photo, are set on the server, so a change never needs a reflash.
+    see: A calendar, the forecast or a photo, in grayscale or color e-paper.
+    need: The e-ink dashboard kit.
+    lives: Panel layouts in the screen config, battery reports on your server.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on, next to Home Assistant.
+  - title: Connect Home Assistant
+    body: Add its address and an access token, then choose which entities Home shows and which can be switched.
+  - title: Wire one rule
+    body: Point an automation's rest_command at a screen, or bind an NFC tag to a scene. Add readers and panels later.
+
+diagram:
+  title: How Dayside Station sits beside Home Assistant
+  left:
+    label: Around the house
+    nodes:
+      - { title: Home Assistant, sub: Automations call in over HTTP, icon: home-cog, tag: States · services, arrow: { at: records, label: routine runs } }
+      - { title: NFC reader, sub: "Tags, cards and stickers", img: "part:nfc-reader", optional: true, arrow: { at: records, label: taps } }
+      - { title: Workout sensors, sub: Heart rate and cadence, img: "kit:hr-zones", optional: true, arrow: { at: records, label: workouts, below: true } }
+  right:
+    label: What it drives
+    nodes:
+      - { title: Lights and plugs, sub: "Scenes and services, via HA", img: "kit:zone-lights", arrow: { at: content, label: service calls } }
+      - { title: Living-room TV, sub: "Camera first, then the show", img: "kit:tv-setup", optional: true, arrow: { at: content, label: show briefly } }
+      - { title: E-paper panel, sub: Draws only when it changed, img: "kit:eink", optional: true, arrow: { at: content, label: image } }
+  records: { label: Records it keeps, icon: history, lines: [Routine runs · what played, Workouts · new tags · panels], note: Written as things happen }
+  content: { label: Rules you write, icon: file-code, lines: [Triggers · effects · gates, Dashboard · panel layouts], note: Kept apart from the records }
+  source: { title: YAML in a folder, sub: Edited in any text editor, icon: file-pencil, tag: Separate from daily use, label: you write }
+  caption: Dashed boxes are optional hardware. Home Assistant keeps the devices; Dayside Station reads their states and calls their services. Rules and records are plain files on your server.
+
+start: With Home Assistant already running and a phone, laptop or TV browser, you get the Home dashboard, triggers that call Home Assistant services, and screens your automations can drive. Readers, cameras and e-paper panels add to it later.
+
+kits: [zigbee, energy, cameras, eink, zone-lights]
+
+faq:
+  - q: Does it replace Home Assistant?
+    a: No. Home Assistant keeps the devices, the integrations and its own automations. Dayside Station reads states and history over its REST API, calls its services with an access token, and takes calls from your automations over HTTP. It can also listen to Zigbee2MQTT topics for buttons and vibration sensors, and it reads Reolink cameras directly.
+  - q: What do I need to start?
+    a: A computer that stays on to run Dayside Station in Docker, and a Home Assistant install it can reach. Someone comfortable with Docker and YAML sets it up; day-to-day use happens in the browser.
+  - q: How are the rules written?
+    a: As YAML files in a folder on your server, in any text editor. Trigger bindings, game effects, gate policies, the dashboard and the panel layouts each have their own file, and some settings also have admin pages that edit the same files.
+  - q: Where does my data live?
+    a: On your server, in plain files, and in Home Assistant as before. Nothing is sent to us. A few optional features, such as AI help, use a provider you choose with your own key.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

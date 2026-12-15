@@ -60,33 +60,16 @@ export function validateSetups(data, { anchors, kitNames, iconExists }) {
   return errors;
 }
 
-// Panels are visible by default (buttons say aria-expanded="true"); assets/setups.js hides the
-// closed ones, sets aria-expanded="false" and adds role="region", so without JavaScript nothing
-// is lost and there are no twelve empty landmarks. Icons are <i data-icon> placeholders expanded by build.mjs.
-export function renderSetups(data, { kitNames }) {
+// Each card links to its audience page (/for/<id>/, tools/landing/render.mjs); the page carries the detail.
+// Icons are <i data-icon> placeholders expanded by build.mjs.
+export function renderSetups(data) {
   const rows = data.rows.map(row => {
     const cards = row.cards.map(c => `
-          <button type="button" class="setup-card" id="for-${esc(c.id)}-card" aria-expanded="true" aria-controls="for-${esc(c.id)}"><i data-icon="${esc(c.icon)}" data-size="24"></i><span>${esc(c.name)}</span></button>`).join('');
-    const panels = row.cards.map(c => {
-      const see = [
-        ...(c.areas || []).map(a => `<a href="#${esc(a)}">${esc(AREAS[a])}</a>`),
-        ...(c.links || []).map(l => `<a href="${esc(l.href)}">${esc(l.label)}</a>`),
-      ];
-      const kits = (c.kits || []).map(k => `<a href="/hardware/#${esc(k)}">${esc(kitNames.get(k))}</a>`);
-      return `
-        <div class="setup-panel" id="for-${esc(c.id)}" aria-labelledby="for-${esc(c.id)}-card">
-          <h3>${esc(c.name)}</h3>
-          <p class="setup-summary">${esc(c.summary)}</p>
-          <ul>${c.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-          <p class="setup-links">${see.length ? `<span>See ${see.join(', ')}</span>` : ''}<span>${kits.length ? `Optional hardware: ${kits.join(', ')}` : 'No extra hardware needed.'}</span></p>
-        </div>`;
-    }).join('');
+          <a class="setup-card" href="/for/${esc(c.id)}/"><i data-icon="${esc(c.icon)}" data-size="24"></i><span>${esc(c.name)}</span></a>`).join('');
     return `
       <div class="setup-row">
         <p class="eyebrow" id="setups-${esc(row.id)}">${esc(row.label)}</p>
         <div class="setup-cards" role="group" aria-labelledby="setups-${esc(row.id)}">${cards}
-        </div>
-        <div class="setup-panels">${panels}
         </div>
       </div>`;
   }).join('');

@@ -1,0 +1,96 @@
+# Audience page: /for/selfhosters/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo: README.md, __docs/runbooks/installation.md,
+# __docs/runbooks/install-integrations.md, tools/docker/compose.yaml, __docs/reference/core/configuration.md (2026-12-15).
+for: self-hosters
+description: One Docker container that connects Plex, Immich, Audiobookshelf, FreshRSS and Home Assistant, with config and history in YAML.
+headline: One more container, and your services start working together.
+intro: It runs beside the stack you already have, reads from the services you run, and keeps its config and history in YAML you can read.
+art: media
+
+features:
+  - icon: brand-docker
+    heading: One more container
+    summary: A Compose service with two volumes and one port.
+    body: The server image is on GitHub's container registry for linux/amd64, with a beta channel built nightly. The Compose file mounts a data folder and a media folder and publishes port 3111. Join it to the network your services use and it reaches them by container name.
+    see: The admin pages at /admin on port 3111.
+    need: Docker Compose v2, 2 GB of free memory and about 1 GB of disk plus your data.
+    lives: ./data and ./media beside the Compose file.
+  - icon: plug-connected
+    heading: Reads what you already run
+    summary: Plex, Audiobookshelf, Immich and Home Assistant connect with a token each.
+    body: Plex, Audiobookshelf, Immich and Home Assistant are supported. FreshRSS feeds the Feed reader, and Komga connects in part, for comic pages and feed items. Jellyfin has no adapter yet.
+    see: Media, Feed and Home in the browser, and on any screen you configure.
+    need: An API token or key from each service.
+    lives: A URL in services.yml and a token in auth/<service>.yml.
+  - icon: file-code
+    heading: Config is YAML
+    summary: Household, users, screens and jobs are files in the data folder.
+    body: The admin pages edit the same files you can open by hand. They are still being finished, so service credentials and some settings still go in files. The server reads service files at boot, so restart after a change.
+    see: Readable YAML, and the admin pages over it.
+    need: A text editor, or the admin pages.
+    lives: data/system, data/household and data/users.
+  - icon: key
+    heading: Secrets kept out of plain text
+    summary: Encrypted values in the same files, or a self-hosted Infisical project.
+    body: Credentials are scoped to the system, the household or one user. Store them as AES-256-GCM encrypted values at the same paths, or in Infisical with nothing on disk. Plain text is for development, and the server logs a warning when it finds it.
+    see: ENC values in the auth files.
+    need: A 32-byte key kept outside the data folder, or an Infisical project.
+    lives: Your data folder or your Infisical.
+  - icon: toggle-right
+    heading: Rules across services
+    summary: One part reports a fact, and another acts on it.
+    body: A finished school day can open a game, and a Home Assistant doorbell trigger can put a Reolink camera on the TV for a moment, then return to the show. Both are set up in YAML on your server, with the trigger itself in Home Assistant.
+    see: The result on the screen it applies to.
+    need: The services and devices the rule uses.
+    lives: YAML in your data folder.
+  - icon: calendar-time
+    heading: Jobs you can see
+    summary: Imports run on a schedule you can read and edit.
+    body: Scheduled jobs pull history from the accounts you connect, even when every screen is idle. The scheduler page lists each job, its last run and its result, and you can trigger one by hand.
+    see: Every job, grouped by how often it runs.
+    need: Nothing extra.
+    lives: jobs.yml, with run state in a file beside it.
+
+steps:
+  - title: Add the container
+    body: Download the Compose file, or copy its service block into your stack. Set DAYLIGHT_CHANNEL=beta in .env until the first stable release.
+  - title: Start from the starter files
+    body: Copy three starter files into data/ for your time zone, household and admin user, then start it and set the admin password once.
+  - title: Connect your services
+    body: Put each service's URL in services.yml and its token in an auth file, restart, and check the integrations list.
+
+diagram:
+  title: Where Dayside Station sits in your Docker stack
+  left:
+    label: Services you run
+    nodes:
+      - { title: Plex, sub: Films and shows, icon: movie, arrow: { at: content, label: library } }
+      - { title: Immich, sub: Albums for art and slideshows, icon: photo, arrow: { at: content, label: albums } }
+      - { title: Audiobookshelf, sub: "Audiobooks, with resume", icon: headphones, arrow: { at: content, label: audiobooks, below: true } }
+      - { title: Home Assistant, sub: Device states and triggers, icon: home, arrow: { at: content, label: states, below: true } }
+  right:
+    label: Where it shows
+    nodes:
+      - { title: Any browser, sub: "Media, Home and /admin", img: shot, arrow: { at: content, label: browse } }
+      - { title: TV, sub: A screen you configure, img: "kit:tv-setup", optional: true, arrow: { at: content, label: plays } }
+      - { title: Scheduler page, sub: Job runs and results, img: shot, arrow: { at: records } }
+  records: { label: Records it writes, icon: history, lines: [Play history · job runs, Imported history · scores], note: YAML in the data folder }
+  content: { label: Sources it reads, icon: plug-connected, lines: [Plex · Immich · Audiobookshelf, Home Assistant · FreshRSS], note: Reached by container name }
+  source: { title: Your config, sub: "YAML, by hand or in /admin", icon: file-code, tag: Mounted volume, label: you edit }
+  caption: Icons are services you already run. Dashed boxes are optional. Everything stays on your network; nothing goes through our servers.
+
+start: With your existing server and a browser, you get the admin pages, Media over Plex, Audiobookshelf and Immich, the Feed reader over FreshRSS and the Home dashboard over Home Assistant. Nothing has to be bought to try it.
+
+kits: []
+
+faq:
+  - q: What do I need to start?
+    a: A machine that stays on and runs Docker Compose v2, with 2 GB of free memory and about 1 GB of disk plus your data. The published image is linux/amd64. On ARM you can build the image from a checkout, but that has not been tested.
+  - q: Who sets it up?
+    a: You, by hand or with an AI coding agent following the installation guide in the repository. It covers the Compose file, the starter config, claiming the admin account and connecting each service with a test you can run.
+  - q: Can I reach it from outside my network?
+    a: Not behind a plain reverse proxy. The server trusts requests from private addresses as an administrator with no sign-in, so a proxy would pass that trust to anyone who reaches it. Keep it on your LAN, or put a VPN or an auth layer such as Tailscale, WireGuard, Cloudflare Access, Authelia or Authentik in front.
+  - q: Where does my data live, and what is the licence?
+    a: Configuration and history are YAML files in the data folder you mount, so backing up that folder backs up the install. Nothing is sent to us. The code is MIT licensed.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. A beta image is built nightly from main, you can try the demo now, or follow the project to hear when it is ready.

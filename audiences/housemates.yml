@@ -1,0 +1,91 @@
+# Audience page: /for/housemates/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo (2026-12-15): __backend/src/3_applications/auth/AuthService.mjs
+# and defaultAuthenticationConfiguration.mjs, frontend/src/modules/Admin/Household/MemberEditor.jsx,
+# __docs/reference/core/configuration.md, __docs/guides/money.md, __docs/reference/finance/day-to-day-rebalance.md,
+# __docs/reference/screen-configs.md, __docs/reference/eink/panel-system.md, __docs/reference/home/README.md,
+# __docs/reference/media/README.md.
+for: couples and housemates
+description: One home server for everyone under the roof. Your own sign-in and records, a budget you choose to share, and the week on a wall.
+headline: A shared home, with nothing shared at a tech company.
+intro: For people who share a home, it gives each person their own sign-in and records, and puts the shared things, like the budget and the week ahead, where the people who need them can see them.
+art: money
+
+features:
+  - icon: user-circle
+    heading: A sign-in for each person
+    summary: Everyone gets a profile, a password and their own records.
+    body: The person who runs the server adds each housemate in the admin pages and sends an invite link, where they set their own password. Food logs, calorie goals, workouts and connected accounts belong to the person, not to the house.
+    see: Your own day when you sign in.
+    need: A phone or laptop each.
+    lives: One folder per person on the server.
+  - icon: wallet
+    heading: A budget for the people you pick
+    summary: What is left this month, and how many days it has to last.
+    body: Finance reads your transactions from a Buxfer account and charts the month's spending against the budget. Only members whose role includes Finance can open it, so the budget stays between the people who share it.
+    see: The balance, and a chart of the month so far.
+    need: A Buxfer account for the shared money.
+    lives: Budget and transactions on your server.
+  - icon: calendar-week
+    heading: The week on a shared screen
+    summary: A wall tablet or an e-paper panel shows the calendar and weather.
+    body: Put a tablet on the wall or an e-paper panel by the door. It can show the calendar you connect, the weather, the budget chart or a photo. You choose what each screen shows.
+    see: The week ahead, without opening anything.
+    need: A spare tablet, or the e-ink dashboard kit.
+    lives: Screen layouts on your server.
+  - icon: home
+    heading: See what the house is doing
+    summary: Power use, lights on and doors open, in one sentence.
+    body: If you run Home Assistant, Home opens with a line about the house, such as the power draw, the lights that are on and the doors left open. Turn off a room's lights from the same page. Set your electricity price and it shows what today's power cost.
+    see: The house today, and every device one tab away.
+    need: Home Assistant, set up with your devices.
+    lives: Devices stay in Home Assistant.
+  - icon: movie
+    heading: One library for the shared TV
+    summary: Everyone picks from the same films, shows and music.
+    body: Media puts the libraries you keep in Plex, Audiobookshelf and Immich behind one search. Anyone can pick a title on their phone, play it on the living-room TV and use the phone as the remote.
+    see: The same library on every phone and the TV.
+    need: A media server, and a TV box for the TV.
+    lives: Your files stay in your media server.
+
+steps:
+  - title: Run the server
+    body: One of you installs Dayside Station with Docker on a computer that stays on.
+  - title: Invite everyone
+    body: Add each person in the admin pages and send them an invite link to set their own password.
+  - title: Share what you share
+    body: Connect the calendar and the budget, give Finance to the people who share the money, and put the week on a screen.
+
+diagram:
+  title: How a shared home flows through Dayside Station
+  left:
+    label: Under one roof
+    nodes:
+      - { title: Each person's phone, sub: One sign-in each, img: "part:phone", tag: Own logs · own goals, arrow: { at: records, label: your logs } }
+      - { title: Home Assistant, sub: "Power, lights and doors", icon: home, optional: true, arrow: { at: records, label: house state } }
+      - { title: Buxfer, sub: Transactions for the budget, icon: wallet, optional: true, arrow: { at: records, label: transactions, below: true } }
+      - { title: Calendars + libraries, sub: The accounts you connect, icon: plug-connected, arrow: { at: content, label: connected, below: true } }
+  right:
+    label: In shared rooms
+    nodes:
+      - { title: Budget view, sub: For the people you choose, img: shot, arrow: { at: records } }
+      - { title: Wall screen, sub: Calendar and weather, img: "part:tablet", optional: true, arrow: { at: content, label: the week } }
+      - { title: E-paper panel, sub: The week on battery power, img: "kit:eink", optional: true, arrow: { at: content, label: calendar } }
+  records: { label: Records it keeps, icon: history, lines: [Each person's logs, Transactions · power use], note: Kept per person or per house }
+  content: { label: What you connect, icon: books, lines: [Calendars · media libraries, Screen layouts · roles], note: Set up once by one of you }
+  caption: Dashed boxes are optional. Each person's records and the shared ones are plain files on your server; nothing goes through ours.
+
+start: With phones and one server, each person gets their own sign-in, food log and day log, and the people you choose can open the budget. Wall screens, e-paper panels and smart-home radios are add-ons.
+
+kits: [eink, zigbee, energy]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on, such as an old laptop or a mini PC, to run the server, and the phones or laptops you already have. Wall screens and smart-home gear are optional.
+  - q: Who sets it up?
+    a: One of you, comfortable installing software with Docker. It is a home server, so there is no store download. Everyone else gets an invite link and uses it in the browser.
+  - q: Who can see the budget?
+    a: Only members whose role includes Finance. The person who runs the server sets each member's roles in the admin pages.
+  - q: Where does everything live?
+    a: On the server in your home, in plain files. Nothing is sent to us. Services you connect, such as Buxfer or a calendar, still keep their own copy of what they hold.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

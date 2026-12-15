@@ -1,0 +1,95 @@
+# Audience page: /for/media/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo, __docs/reference/media/, content/, player/ and _extensions/playback-hub (2026-12-15).
+for: media libraries
+description: One front end over Plex, Audiobookshelf, Komga and Immich. Play on any screen, steer from your phone and program the breaks, on your own server.
+headline: Every library you run, playing on every screen.
+intro: For a media self-hoster, it puts the libraries you already run behind one front end and plays them on the TV, the laptop or a speaker in another room.
+art: media
+
+features:
+  - icon: search
+    heading: One search, every library
+    summary: Plex, Audiobookshelf, Komga and Immich, searched together.
+    body: Media searches Plex films, shows and music, Audiobookshelf audiobooks, Komga comics and Immich photos at once, along with local folders and YouTube. Plays are marked watched in Plex, and audiobook positions sync both ways with Audiobookshelf.
+    see: One result list across your sources, playing in the browser.
+    need: The libraries you already run.
+    lives: Your media stays on your servers; resume points on this one.
+  - icon: cast
+    heading: Send it to the TV
+    summary: Play on any screen, and your phone becomes the remote.
+    body: Play on sends a title to a screen you have set up, such as a TV with an Android TV box, and Move to hands it to another. The remote on your phone covers play, pause, seek, speed, volume and tracks.
+    see: The title on the TV, and the remote on your phone.
+    need: A TV with an Android TV box, or any screen with a browser.
+    lives: Screens and resume points in files on your server.
+  - icon: stack-2
+    heading: Program the breaks
+    summary: Slideshows and title cards between episodes, on your schedule.
+    body: A short YAML sequence on a show can put a break every few episodes or every so many minutes. The break can be anything playable, such as an Immich album as a slideshow or a title card you wrote.
+    see: The break between episodes, then the next one.
+    need: Nothing beyond the screen you watch on.
+    lives: Sequences and lists as YAML files on your server.
+  - icon: photo
+    heading: Art when the TV is idle
+    summary: Framed paintings or an Immich album when nothing is on.
+    body: When the TV sits idle, ArtMode shows a framed painting with a mat and a nameplate. The collection can be your own art folder or an Immich album, favorites or people.
+    see: A framed work on the TV instead of a dark screen.
+    need: A TV setup, and Immich if you want your own photos.
+    lives: The art collection or album you point it at.
+  - icon: headphones
+    heading: Audio in other rooms
+    summary: Send a playlist to a Bluetooth speaker or headphones.
+    body: The playback hub is a small Linux box with a Bluetooth adapter per speaker or headset. Send a Plex playlist to a room from Media, and each device picks up where it left off.
+    see: What is playing in each room, from the Media page.
+    need: The audio hub kit and Bluetooth speakers.
+    lives: Queues and positions on the hub and your server.
+  - icon: nfc
+    heading: Tap a book to hear it
+    summary: A sticker on a book starts its recording.
+    body: Put an NFC sticker on a book and pair it with a recording. Tap the book on the reader and the recording plays on the screen that reader is set up for.
+    see: The recording starting on the TV.
+    need: The tap-to-listen kit.
+    lives: Tag pairings in a file on your server.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on, next to your current stack.
+  - title: Connect your libraries
+    body: Add the addresses and keys for Plex, Audiobookshelf, Komga and Immich, and they show up in Media.
+  - title: Add your screens
+    body: Open Media in any browser, and set up a TV with an Android TV box to play to. Add the audio hub later if you like.
+
+diagram:
+  title: How your libraries flow through Dayside Station
+  left:
+    label: On every screen
+    nodes:
+      - { title: Phone or laptop, sub: Search · play · remote, img: "part:laptop", arrow: { at: records, label: progress } }
+      - { title: TV setup, sub: Android TV box on the TV, img: "kit:tv-setup", tag: Player · ArtMode, arrow: { at: content, dir: out, label: plays } }
+      - { title: Book reader, sub: Tap a tagged book, img: "kit:tap-to-listen:1", optional: true, arrow: { at: records, label: tap } }
+      - { title: E-paper panel, sub: A photo from Immich, img: "part:epaper", optional: true, arrow: { at: content, dir: out, label: photo, below: true } }
+  right:
+    label: Around the house
+    nodes:
+      - { title: Audio hub, sub: Speakers and headsets, img: "kit:room-audio", optional: true, arrow: { at: content, label: playlists } }
+      - { title: Plex, sub: Plays marked watched, icon: movie, arrow: { at: records, label: watched } }
+      - { title: Audiobookshelf, sub: Positions synced both ways, icon: headphones, arrow: { at: records, label: position } }
+  records: { label: Records it keeps, icon: history, lines: [Resume points per screen, Watched marks · positions], note: Written as you watch }
+  content: { label: Libraries you run, icon: books, lines: [Plex · Audiobookshelf, Komga · Immich · folders], note: Left where they are }
+  source: { title: Sequences and lists, sub: YAML files or the admin pages, icon: list-details, tag: Breaks · watchlists, label: you arrange }
+  caption: Dashed boxes are optional hardware. Your media stays on the servers you already run; Dayside Station reads it and keeps its records as plain files on your server.
+
+start: With a browser and the libraries you already run, you get one search and playback across them on a phone, tablet or laptop, with resume points kept on your server. A TV with an Android TV box, the audio hub and the book reader add more screens and rooms.
+
+kits: [tv-setup, room-audio, tap-to-listen, storage, eink]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on to run the server, the media servers you already have, and a browser. It runs as a Docker container beside your current stack, so someone comfortable with Docker sets it up; day-to-day use happens in the browser.
+  - q: Which media servers does it work with?
+    a: Plex for films, shows, music and playlists, Audiobookshelf for audiobooks, Komga for comics and Immich for photos, plus local folders and YouTube. Jellyfin is recognized in configuration, but its playback adapter is not built yet.
+  - q: Does it replace Plex?
+    a: No. Plex keeps your library and does any transcoding, and Dayside Station plays from it. Plays are reported back to Plex as watched.
+  - q: Where does my data live?
+    a: Your media stays on your own servers, and the records Dayside Station keeps are plain files on yours. Nothing is sent to us. Resume points are kept per screen, not per person.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

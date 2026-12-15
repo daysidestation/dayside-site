@@ -1,0 +1,88 @@
+# Audience page: /for/homeschoolers/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo, __docs/reference/school/ (2026-12-15).
+for: homeschoolers
+description: Daily agendas, flashcards, paper quizzes graded on scan and a record of every finished task, on a server in your own house.
+headline: A school day that runs, grades and records itself.
+intro: For a home school, it keeps the agendas, the flashcards, the quizzes and the record of every finished task in one place you own.
+art: learning
+
+features:
+  - icon: school
+    heading: Enroll, assign, review
+    summary: Enroll each student in courses and programs.
+    body: Enroll each student in courses and programs. Their agenda fills with the day's work, and the teacher console shows what was finished and how it went.
+    see: The student's agenda on the kiosk, and the teacher console on yours.
+    need: Any tablet or laptop for each student.
+    lives: Course files and daily records on your server.
+  - icon: cards
+    heading: Flashcards that come back
+    summary: Cards they know come back less often.
+    body: Students sort each card into Not yet, Familiar or Got it. A short quiz checks the round, and the cards they have mastered come back at longer and longer gaps.
+    see: A deck on the kiosk, one card at a time.
+    need: Nothing beyond the kiosk.
+    lives: Decks you write, and each student's progress.
+  - icon: language
+    heading: A language in sentences
+    summary: Four study days for each sentence.
+    body: Sentence Ladder takes a sentence through four study days. Students repeat it aloud, write it from dictation, record themselves and translate it back. You supply the sentences and the audio.
+    see: The day's sentences, with audio and a recorder.
+    need: A kiosk with a microphone and speakers.
+    lives: Your sentence lists, audio and their recordings.
+  - icon: list-check
+    heading: Paper quizzes, graded on scan
+    summary: Bubble sheets go through a reader, and scores land on their own.
+    body: Print a quiz and let them work on paper. They fill in a bubble card, feed it to the reader, and the score goes straight into their record.
+    see: The score on the console, and a printed result if you like.
+    need: The bubble-sheet quiz kit and a printer.
+    lives: Quiz files you write, and the scores.
+  - icon: id-badge-2
+    heading: Tap a card to sign in
+    summary: A tap says who sat down.
+    body: Each student has their own card. A tap at the desk tells the kiosk who sat down, and their agenda opens without a password.
+    see: Their own agenda, the moment they tap.
+    need: The tap-in card kit.
+    lives: The card list on your server.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on.
+  - title: Add students and courses
+    body: Enroll each student, pick their programs, and add your flashcard decks.
+  - title: Set up a kiosk
+    body: Turn any tablet or laptop into a school kiosk where each student signs in. Add the desk kit later if you like.
+
+diagram:
+  title: How a home-school day flows through Dayside Station
+  left:
+    label: In the room
+    nodes:
+      - { title: School kiosk, sub: Mounted tablet, img: "kit:school-desk", tag: Agenda · Flashcards, arrow: { at: records, label: work done } }
+      - { title: Tap-in card, sub: Says who sat down, img: "kit:tap-in:1", optional: true, arrow: { at: records, label: sign-in } }
+      - { title: Bubble sheet + reader, sub: "Paper quizzes, scanned", img: "kit:quizzes", optional: true, arrow: { at: records, label: marks, below: true } }
+      - { title: Laser printer, sub: Worksheets and quiz sheets, img: "part:laser-printer", optional: true, arrow: { at: content, dir: out, label: worksheets, below: true } }
+  right:
+    label: For you
+    nodes:
+      - { title: Teacher console, sub: "What was done, and how", img: shot, arrow: { at: records } }
+      - { title: Slip printer, sub: A slip per finished task, img: "kit:slips", optional: true, arrow: { at: records, label: task finished } }
+      - { title: Tomorrow’s agenda, sub: Built from the course plan, img: shot, arrow: { at: content } }
+  records: { label: Records it keeps, icon: history, lines: [Sign-ins · scores, Finished tasks · agendas], note: Written as the day happens }
+  content: { label: Content you write, icon: books, lines: [Courses · units · worksheets, Quizzes · flashcard decks], note: Kept apart from the records }
+  source: { title: Lesson authoring, sub: "Plain files, in any text editor", icon: file-pencil, tag: Separate from daily use, label: you write }
+  caption: Dashed boxes are optional hardware. Content and records are both plain files on your server; nothing goes through ours.
+
+start: With any tablet or laptop, you get enrollment, daily agendas, flashcards, language practice and the teacher console. The quiz reader, the tap-in cards and the printers add paper to the same record later.
+
+kits: [school-desk, quizzes, tap-in, slips]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on, such as an old laptop or a small desktop, to run the server, and a tablet or laptop for each student. The quiz reader, tap-in cards and slip printer are optional.
+  - q: Who sets it up?
+    a: Someone comfortable installing software with Docker. It is a home server, so there is no store download. Once it runs, day-to-day use happens in the browser.
+  - q: How do I write the courses?
+    a: Courses, quizzes and flashcard decks are plain text files in a folder on your server, written in any text editor. There is no course editor in the browser yet.
+  - q: Where does my children’s work live?
+    a: On your server, in your house, in plain files. Nothing is sent to us. A few optional features, such as AI help, use a provider you choose with your own key.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

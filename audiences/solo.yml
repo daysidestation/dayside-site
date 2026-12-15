@@ -1,0 +1,90 @@
+# Audience page: /for/solo/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo (2026-12-15): __docs/reference/health/README.md,
+# __docs/guides/personal.md, __docs/reference/life/life-domain-architecture.md,
+# __docs/guides/media.md, __docs/reference/media/README.md, __docs/guides/morning-paper.md,
+# __docs/reference/newsreporter/newsreporter-framework.md, __docs/reference/journalist/journalist-domain.md.
+for: one person
+description: Meals, your day, your media library and a morning paper made for you, on a server in your own home. Open source.
+headline: Your day, your library and your news, on a computer you own.
+intro: For one person, it keeps the food log, a record of each day, your media libraries and a morning paper in one place that belongs to you.
+art: personal
+
+features:
+  - icon: salad
+    heading: Log a meal four ways
+    summary: Type it, say it, take a photo or scan the barcode.
+    body: Open Health on your phone and log a meal by typing, speaking, taking a photo or scanning a barcode. Every meal lands in the same day log, next to your calorie budget and your weight. Photo and voice logging use an AI provider you connect with your own key.
+    see: The day's meals against your calorie budget.
+    need: A phone. A kitchen scale and scanner are optional.
+    lives: Your food log, on your server.
+  - icon: timeline
+    heading: Your day in one place
+    summary: Open a date and see what happened, from the accounts you connect.
+    body: Life shows each date as one log. Calendar events, finished tasks, workouts, meals and the music you played sit side by side. Step back to a week, a month or a year.
+    see: One list per date, with a source icon on each line.
+    need: The accounts you want in it, such as a calendar.
+    lives: Imported records, in files on your server.
+  - icon: movie
+    heading: Your library on any screen
+    summary: Plex, Audiobookshelf, Komga and Immich behind one front end.
+    body: Media browses the libraries you already keep, from films and shows to audiobooks, comics and photos. Play a title in the browser, or send it to the TV and use your phone as the remote.
+    see: Your titles, ready to play here or on the TV.
+    need: A media server you already run.
+    lives: Your files stay where they are now.
+  - icon: news
+    heading: A paper made for you
+    summary: The news you follow, your calendar and the forecast, in one edition.
+    body: Pick the outlets and topics you follow. On a schedule, the server writes an edition that can include your calendar and the weather. Read it on screen, or print it on a receipt printer.
+    see: The edition on screen, or on a paper slip.
+    need: An AI provider key. A receipt printer is optional.
+    lives: Editions and your source list, on your server.
+  - icon: microphone
+    heading: A journal that asks back
+    summary: Write or talk to a journal bot, and it files the entry under the day.
+    body: Send a message or a voice note to your journal bot in Telegram. It asks a follow-up question or two, and the entry shows up in Life next to everything else that happened that day.
+    see: Your own words in the day's log.
+    need: A Telegram bot you create, and an AI provider key.
+    lives: Entries on your server. Messages pass through Telegram.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on, such as an old laptop or a mini PC.
+  - title: Connect what you use
+    body: Point it at your media server, then connect your calendar and the accounts you want in your day log.
+  - title: Log your first meal
+    body: Log lunch from your phone in Health, then open today in Life and see it next to the rest of your day.
+
+diagram:
+  title: How one person's day flows through Dayside Station
+  left:
+    label: On the go
+    nodes:
+      - { title: Your phone, sub: Meals and journal notes, img: "part:phone", tag: Health · Journal, arrow: { at: records, label: meals · notes } }
+      - { title: Scale + scanner, sub: Weighed food and barcodes, img: "kit:food-logging", optional: true, arrow: { at: records, label: weighed food } }
+      - { title: Your accounts, sub: "Calendar, tasks, workouts", icon: plug-connected, arrow: { at: records, label: history, below: true } }
+      - { title: Your media server, sub: "Films, music, books, photos", icon: movie, arrow: { at: content, label: libraries, below: true } }
+  right:
+    label: At home
+    nodes:
+      - { title: Day log, sub: Each date in one list, img: shot, arrow: { at: records } }
+      - { title: TV, sub: Your library on the big screen, img: "kit:tv-setup", optional: true, arrow: { at: content, label: shows } }
+      - { title: Receipt printer, sub: The morning paper, img: "kit:morning-paper", optional: true, arrow: { at: content, label: paper } }
+  records: { label: Records it keeps, icon: history, lines: [Meals · weight · journal, Events · tasks · workouts], note: Written as the day happens }
+  content: { label: What you connect, icon: books, lines: [Media libraries, News sources · calendar], note: Read from where it lives }
+  caption: Dashed boxes are optional hardware. Your records are plain files on your server; nothing goes through ours.
+
+start: With a phone or laptop and the server, you get the food log, the day log, your media libraries in a browser and the morning paper on screen. A kitchen scale, a receipt printer or a TV can come later, one at a time.
+
+kits: [food-logging, morning-paper, tv-setup]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on, such as an old laptop or a mini PC, to run the server, and the phone or laptop you already use. The kitchen scale, the receipt printer and the TV box are optional.
+  - q: Who sets it up?
+    a: You, if you are comfortable installing software with Docker. It is a home server, so there is no store download. Once it runs, you use it in the browser on your phone or laptop.
+  - q: Do I have to give up the services I use?
+    a: No. It reads the libraries and accounts you already have, such as Plex, Immich or your calendar, and keeps its own copy of the records it imports.
+  - q: Where does my data live?
+    a: On your server, in your home, in plain files. Nothing is sent to us. Photo and voice logging, the journal bot and the morning paper use an AI provider you choose, with your own key.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

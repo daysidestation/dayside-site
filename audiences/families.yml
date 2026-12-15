@@ -1,0 +1,91 @@
+# Audience page: /for/families/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo (2026-12-15): __docs/guides/for-parents.md,
+# __docs/reference/school/, __docs/reference/economy/economy.md and market.md,
+# __docs/reference/state-gates/README.md, __docs/reference/piano/games-budget-gate.md,
+# __docs/reference/fitness/sunday-game-access.md and fingerprint-unlock.md,
+# _extensions/playback-hub/README.md, __docs/reference/trigger/schema.md (Phone dials).
+for: families
+description: Schoolwork, coins and game time by your rules, and bedtime stories without a screen, on a server in your own house.
+headline: House rules the house itself can keep.
+intro: For a family, it tracks each child's schoolwork and practice, pays coins for it, and keeps games closed until the day's work is done.
+art: games
+
+features:
+  - icon: checklist
+    heading: A daily agenda for each child
+    summary: Each child opens today's work on a tablet or laptop.
+    body: Enroll each child in courses and programs. Their agenda fills with the day's work, and the teacher console shows you what was finished and how it went.
+    see: The agenda on their screen, and the console on yours.
+    need: A tablet or laptop for each child.
+    lives: Course files and daily records on your server.
+  - icon: coin
+    heading: Coins for work done
+    summary: Schoolwork, piano lessons and workouts earn coins, by rules you set.
+    body: Kids earn household coins for graded schoolwork, piano lessons and fitness goals. They spend them on game time. Every coin is a line in a ledger you can read.
+    see: Each child's balance and history, in plain words.
+    need: Your own prices. Spending is confirmed at a fingerprint reader.
+    lives: The coin ledger, on your server.
+  - icon: lock-open
+    heading: Games that check first
+    summary: No finished school day, no game.
+    body: The piano games and the bike games ask School whether today's work is done. If it is not, or the server cannot tell, the game stays closed. On the piano you can also cap daily minutes and ask for a short played exercise before each match.
+    see: A closed game, and a note saying why.
+    need: School set up first, and the piano or bike kit.
+    lives: Your rules, on your server.
+  - icon: fingerprint
+    heading: A fingerprint to spend or play
+    summary: A finger on the reader says who is spending, or who said yes.
+    body: A USB fingerprint reader at the gym screen confirms which child is spending coins. On Sundays, the workout games open only after a parent with admin rights scans a finger.
+    see: A prompt on the gym screen.
+    need: A USB fingerprint reader on the gym screen's PC.
+    lives: Fingerprints stay on the PC the reader is plugged into.
+  - icon: moon
+    heading: Bedtime audio without a screen
+    summary: A speaker plays its own playlist the moment it connects.
+    body: A small audio hub plays a playlist from your library to a Bluetooth speaker or sleep headband in each room, and picks up where it left off. A corded phone can dial a number you assign to start a song or a story.
+    see: Nothing to look at. Just a speaker, or a phone.
+    need: The audio hub kit. The phone kit is optional.
+    lives: Playlists in your Plex library; phone numbers on your server.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on.
+  - title: Add each child
+    body: Add everyone in the admin pages, enroll the kids in School and set the day's work.
+  - title: Turn on one rule
+    body: Start with one, such as no piano games until schoolwork is done. Try the game as your child before you tell them about it.
+
+diagram:
+  title: How a family day flows through Dayside Station
+  left:
+    label: Around the house
+    nodes:
+      - { title: School screen, sub: Today's agenda, img: "kit:school-desk", tag: Agenda · practice, arrow: { at: records, label: work done } }
+      - { title: Piano kiosk, sub: Lessons and practice, img: "kit:piano-kiosk", optional: true, arrow: { at: records, label: lessons } }
+      - { title: Exercise bike, sub: Workouts and bike games, img: "kit:cycle-game", optional: true, arrow: { at: records, label: workouts, below: true } }
+      - { title: Fingerprint reader, sub: Who is spending, img: "part:fingerprint-reader", optional: true, arrow: { at: records, label: who, below: true } }
+  right:
+    label: For parents
+    nodes:
+      - { title: Teacher console, sub: "What was done, and how", img: shot, arrow: { at: records } }
+      - { title: Game screen, sub: Opens once work is done, img: shot, arrow: { at: records, label: game opens } }
+      - { title: Bedside speaker, sub: Bedtime playlist, img: "kit:sleep-audio:1", optional: true, arrow: { at: content, label: playlist } }
+  records: { label: Records it keeps, icon: history, lines: [Finished work · lessons, Coins · game time], note: Written as the day happens }
+  content: { label: What you set, icon: books, lines: [Courses · playlists, Rules · coin prices], note: Kept apart from the records }
+  caption: Dashed boxes are optional hardware. Rules, coins and schoolwork are plain files on your server; nothing goes through ours.
+
+start: With a tablet or laptop for each child and the server, you get School, with a daily agenda per child, practice activities and the teacher console to review results. Coins, game rules, the fingerprint reader and bedtime audio build on that record.
+
+kits: [school-desk, fingerprint-unlock, piano-kiosk, room-audio, sleep-audio, dial-a-story]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on, such as an old laptop or a mini PC, to run the server, and a tablet or laptop for each child. The fingerprint reader, the audio hub and the phone are optional.
+  - q: Who sets it up?
+    a: A parent comfortable installing software with Docker. It is a home server, so there is no store download. Once it runs, kids and parents use it in the browser.
+  - q: Can I set my own rules?
+    a: Yes. What earns coins, what game time costs and when games open are yours to decide. Coin balances and the ledger have admin pages; game rules are written in a settings file on the server.
+  - q: Where does my children's data live?
+    a: On your server, in your house, in plain files. Nothing is sent to us, and fingerprints stay on the computer the reader is plugged into. A few optional features, such as AI help, use a provider you choose with your own key.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

@@ -1,0 +1,89 @@
+# Audience page: /for/lifeloggers/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo: __docs/guides/personal.md, __docs/reference/life/,
+# __docs/reference/health/, __docs/reference/journalist/, __docs/reference/integrations/location.md,
+# __capabilities/lifelog/server/adapters/extractors/, __docs/reference/harvesters/ (2026-12-15).
+for: lifeloggers
+description: Meals, weight, workouts, places, journal entries and the accounts you connect, on one log per date, in plain files on your own server.
+headline: Every day on one page, in files you keep.
+intro: For anyone who keeps a record of their days, it gathers meals, places, workouts, journal entries and connected accounts into one log per date.
+art: personal
+
+features:
+  - icon: timeline
+    heading: One log per date
+    summary: Pick a date and see everything it holds, from every source.
+    body: Open a date in Life. Calendar events, finished tasks, workouts, meals, weight, journal entries, music you played and code you pushed appear together, each from a source you connected.
+    see: One date, with every source in a list you can filter.
+    need: A browser, and the sources you choose.
+    lives: History files per person, per source.
+  - icon: salad
+    heading: Meals four ways
+    summary: Type, speak, photograph or scan a barcode, and it lands in the day.
+    body: Health keeps a food log against a calorie budget, with your weight beside it. Every capture, whether typed, spoken, photographed or scanned, lands in the same day log, and you can correct any portion.
+    see: The day's meals, the budget and a weight trend.
+    need: A phone, and an AI provider key of your own for reading meals.
+    lives: Your food log, as files on your server.
+  - icon: map-pin
+    heading: Where you went
+    summary: Routes and stops from your phone, drawn on the day's map.
+    body: A tracker on your phone, such as OwnTracks, sends your position to GeoPulse running on your own server. Life reads the routes and stops and puts them on the day.
+    see: A map of the day's routes and stops.
+    need: A phone tracker and GeoPulse on your server.
+    lives: GeoPulse on your server, with places named in your data folder.
+  - icon: brand-telegram
+    heading: A journal you can speak
+    summary: Type or speak an entry to your own Telegram bot.
+    body: Send a message or a voice note to a journal bot you set up on Telegram. Voice is transcribed, the entry is filed under the day, and the bot can ask a follow-up question.
+    see: Your words on the date you said them.
+    need: A Telegram bot of your own, and an AI provider key for transcripts.
+    lives: Journal entries in your data folder.
+  - icon: refresh
+    heading: Imports that run on a schedule
+    summary: Strava, Withings, Last.fm, GitHub and more, pulled in by scheduled jobs.
+    body: Scheduled jobs pull history from Strava, Withings, Last.fm, Letterboxd, Goodreads, GitHub, Todoist and your calendar. If a source fails three times in a row, it is marked as failing, and the scheduler page shows every run.
+    see: Each job's last run and result.
+    need: Your own credentials for each account.
+    lives: One YAML file per source, per person.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on.
+  - title: Connect your sources
+    body: Add the accounts you want in the day log. Withings connects from the admin pages; most others take credentials in a file.
+  - title: Log a day
+    body: Log meals from your phone, keep the tracker on, send the journal a note, then open the date in Life.
+
+diagram:
+  title: How a day becomes a record in Dayside Station
+  left:
+    label: As the day happens
+    nodes:
+      - { title: Phone, sub: Tracker and food log, img: "part:phone", arrow: { at: records, label: "places, meals" } }
+      - { title: Telegram journal, sub: Typed or spoken entries, icon: brand-telegram, arrow: { at: records, label: journal } }
+      - { title: Kitchen scale + scanner, sub: Weighed and scanned food, img: "kit:food-logging", optional: true, arrow: { at: records, label: portions, below: true } }
+  right:
+    label: Where you read it
+    nodes:
+      - { title: Life day log, sub: "One date, every source", img: shot, arrow: { at: records } }
+      - { title: Health, sub: Meals against your budget, img: shot, arrow: { at: records } }
+      - { title: Your data folder, sub: YAML per person and source, icon: folder, arrow: { at: records, label: plain files } }
+  records: { label: Records it keeps, icon: history, lines: [Meals · weight · workouts, Journal · places · plays], note: Written as the day happens }
+  content: { label: Accounts you connect, icon: plug-connected, lines: [Strava · Withings · Last.fm, Calendar · tasks · GitHub], note: Imported on a schedule }
+  source: { title: Your accounts, sub: Credentials you supply, icon: key, tag: Scheduled imports, label: imports }
+  caption: Dashed boxes are optional hardware. Every record is a plain file on your server. Imports and the journal bot talk to those services directly; nothing goes through ours.
+
+start: With a phone and the server, you get the food log, the journal and a day log built from the accounts you connect. The map needs a tracker on your phone and GeoPulse on your server, and the kitchen scale is optional.
+
+kits: [food-logging]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on, such as an old laptop or a small desktop, to run the server, and a phone. Reading meals from text, voice or photos and transcribing voice entries use an AI provider you choose, with your own key.
+  - q: Who sets it up?
+    a: Someone comfortable installing software with Docker. Most sources take credentials in a file today; Strava, for example, needs an API application you register yourself. The Telegram journal needs a bot you create and an address Telegram can reach.
+  - q: Where does my data live?
+    a: On your server, in your house, as YAML files per person and per source. Back up the data folder and you have all of it. Nothing is sent to us.
+  - q: Does it track sleep?
+    a: Not yet. There is no sleep source today. Meals, weight, workouts, places, journal entries and the connected accounts above are what it records.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

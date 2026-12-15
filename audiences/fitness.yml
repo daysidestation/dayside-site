@@ -1,0 +1,95 @@
+# Audience page: /for/fitness/ (rendered by tools/landing/render.mjs).
+# Facts checked against the DaylightStation repo, __docs/reference/fitness/ and the fitness module (2026-12-15).
+for: home gyms
+description: Live heart-rate zones from ANT+ and Bluetooth sensors, workout videos that pause out of zone, and every session on file, on your own server.
+headline: Stay in zone, and the show keeps playing.
+intro: In a home gym, it puts everyone's heart rate on one screen, holds the workout video until the room is in zone and keeps every session as a file you own.
+art: wellness
+
+features:
+  - icon: heart-rate-monitor
+    heading: Everyone's heart rate, live
+    summary: ANT+ straps and Bluetooth monitors on one screen.
+    body: A sensor bridge on a Linux computer in the gym reads ANT+ straps through a USB stick and picks up standard Bluetooth heart-rate monitors. The workout screen shows each person's heart rate and zone, from cool to fire. A strap nobody registered still appears, and you can hand it to a guest.
+    see: Each person's avatar, heart rate and zone color.
+    need: The sensor bridge, and a strap or watch per person.
+    lives: Zone thresholds in a config file, with per-person overrides.
+  - icon: player-pause
+    heading: Stay in zone to keep watching
+    summary: Workout videos wait until the room reaches the target zone.
+    body: Choose which Plex labels are governed. A governed video waits behind a lock screen until everyone reaches the target zone. Drop below it during play and a grace countdown starts; when it runs out, the video pauses until you are back.
+    see: A lock screen with each person's zone against the target.
+    need: Heart-rate sensors, and workout videos in Plex.
+    lives: The rules, in a config file on your server.
+  - icon: bike
+    heading: Pedal to play
+    summary: A cadence sensor turns a stationary bike into a controller.
+    body: A cadence sensor reports through the same ANT+ stick. In Skyline Glider, your pedalling sets the glider's height. In the cycle race, up to six riders race on cadence scaled by heart-rate zone, against each other or recorded ghosts.
+    see: The game on the gym screen, with each rider's cadence.
+    need: Any stationary bike and an ANT+ cadence sensor.
+    lives: Game settings and session records on your server.
+  - icon: chart-line
+    heading: Every session on file
+    summary: Heart rate every five seconds, who took part and what played.
+    body: Each session is saved as a YAML file with who took part, what played, and heart rate and zone every five seconds. A session view charts the workout afterwards. Record a voice memo when the video ends and its transcript is kept with the session.
+    see: A heart-rate timeline and summary for each session.
+    need: Nothing beyond the gym screen; a microphone for memos.
+    lives: One file per session, in a folder for each date.
+  - icon: brand-strava
+    heading: Strava, both directions
+    summary: Imports your activities and writes the session title back.
+    body: Register your own Strava API application and the server imports activities on a schedule. After a home session it writes a title and description back to the Strava activity, including what you watched.
+    see: Your rides on Strava, titled with what you did at home.
+    need: A Strava account and your own Strava API application.
+    lives: Strava credentials in files on your server.
+  - icon: wind
+    heading: The room follows the effort
+    summary: Lights show the zone, and a fan switches on when it gets hot.
+    body: Through Home Assistant, lights can follow the room's current zone. A fan on a smart plug switches on when a rider is pedalling hard, in a warm zone, and the room is warm.
+    see: The light color change as the zone changes.
+    need: Home Assistant, Zigbee lights and a smart plug.
+    lives: Rules on your server; devices stay in Home Assistant.
+
+steps:
+  - title: Run the server
+    body: Install Dayside Station with Docker on a computer that stays on.
+  - title: Add the sensor bridge
+    body: Run the sensor bridge on a Linux computer in the gym with an ANT+ USB stick, and give each person their strap and zones.
+  - title: Open the workout screen
+    body: Open the fitness page full screen in a browser on the gym screen, and point it at your workout videos in Plex.
+
+diagram:
+  title: How a home-gym session flows through Dayside Station
+  left:
+    label: In the gym
+    nodes:
+      - { title: Heart-rate strap, sub: ANT+ or Bluetooth, img: "part:hr-monitor", tag: One per person, arrow: { at: records, label: heart rate } }
+      - { title: Cadence sensor, sub: On a stationary bike, img: "part:cadence", optional: true, arrow: { at: records, label: cadence } }
+      - { title: Gym screen, sub: A browser in kiosk mode, img: "kit:gym-screen", tag: Zones · Videos · Games, arrow: { at: content, dir: out, label: videos, below: true } }
+      - { title: Zone lights and fan, sub: Through Home Assistant, img: "part:led-strip", optional: true, arrow: { at: records, dir: out, label: zone } }
+  right:
+    label: After the workout
+    nodes:
+      - { title: Session view, sub: "Heart rate, whole workout", img: shot, arrow: { at: records } }
+      - { title: Strava, sub: Title written back, icon: brand-strava, optional: true, arrow: { at: records, label: title } }
+      - { title: Health day log, sub: Rides beside your meals, img: shot, arrow: { at: records } }
+  records: { label: Sessions it records, icon: history, lines: [Heart rate · zones · 5 s, Who took part · what played], note: One file per session }
+  content: { label: Media you bring, icon: movie, lines: [Workout videos · shows, Music playlists], note: Kept apart from the records }
+  source: { title: Your Plex server, sub: Workout library and playlists, icon: server-2, tag: Already running, label: plays from }
+  caption: Dashed boxes are optional. Sensors reach the server through a sensor bridge in the gym; sessions are plain files on your server, and nothing goes through ours.
+
+start: With a browser on a laptop or TV and the server, you get workout videos and background music from your Plex library, and scheduled Strava imports. Live zones, governed videos and the games need the sensor bridge and a strap or watch per person.
+
+kits: [gym-screen, hr-zones, cycle-game, zone-lights, gym-camera]
+
+faq:
+  - q: What do I need to start?
+    a: A computer that stays on to run the server, a Plex server with your workout videos, and a browser on the screen you work out in front of. For live heart rate, add a Linux computer in the gym with an ANT+ USB stick and a strap per person.
+  - q: Which heart-rate monitors work?
+    a: Any ANT+ heart-rate strap or armband, read through a USB ANT+ stick. Standard Bluetooth heart-rate monitors work too, including watches that broadcast heart rate; an Apple Watch only does this during a workout. Cadence sensors use the same ANT+ stick.
+  - q: Who sets it up?
+    a: Someone comfortable installing software with Docker. The server and the sensor bridge both run as containers, and the zones, users and rules are YAML files. Once it runs, day-to-day use happens in the browser.
+  - q: Where does my workout data live?
+    a: On your server, in your house, in plain files. Nothing is sent to us. Strava sees only what you connect it to, and voice-memo transcripts use a provider you choose with your own key.
+  - q: Can I use it today?
+    a: Dayside Station is in development, with the first release planned for 2027. You can try the demo now, or follow the project to hear when it is ready.

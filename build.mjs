@@ -6,6 +6,7 @@ import path from 'node:path';
 import yaml from 'js-yaml';
 import { icon as tablerIcon } from './tools/tokens/icons.mjs';
 import { validateSetups, renderSetups, contextFrom, esc } from './tools/setups/render.mjs';
+import { loadAudiences, validateAudience, renderLanding, renderWhoMenu, pageUrl } from './tools/landing/render.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 // Tokens first: a contrast failure in tokens.json stops the build here.
@@ -198,6 +199,7 @@ function renderHardware(data) {
     <nav id="site-nav">
       <a href="/#areas">What it does</a>
       <a href="/#how">How it works</a>
+      <!-- who -->
       <a href="/hardware/" aria-current="page">Hardware</a>
       <a href="https://github.com/daysidestation/dayside-station">GitHub</a>
     </nav>
@@ -441,16 +443,46 @@ const setupsErrors = validateSetups(SETUPS_DATA, setupsCtx);
 // (Not fail(): that helper prefixes every message with "kits.yml:".)
 if (setupsErrors.length) { console.error('setups.yml:\n  ' + setupsErrors.join('\n  ')); process.exit(1); }
 const SETUPS = renderSetups(SETUPS_DATA, setupsCtx);
+
+// Audience landing pages (/for/<id>/), one per setups.yml card, from audiences/<id>.yml.
+// LANDING_ALLOW_MISSING=1 skips cards with no file yet (local drafting only; production builds need all).
+const KITS_DATA = yaml.load(fs.readFileSync(path.join(root, 'kits.yml'), 'utf8'));
+const landingCtx = {
+  kits: new Map(KITS_DATA.spaces.flatMap(s => s.kits || []).map(k => [k.id, k])),
+  parts: KITS_DATA.parts || {},
+  iconExists: setupsCtx.iconExists,
+  fileExists: f => fs.existsSync(path.join(root, f)),
+};
+const CARDS = SETUPS_DATA.rows.flatMap(r => r.cards);
+const AUDIENCES = loadAudiences(root, CARDS.map(c => c.id)).filter(a => !(a.missing && process.env.LANDING_ALLOW_MISSING));
+const landingErrors = AUDIENCES.flatMap(a => validateAudience(a, CARDS.find(c => c.id === a.id), landingCtx));
+if (landingErrors.length) { console.error('audiences/:\n  ' + landingErrors.join('\n  ')); process.exit(1); }
+const forOf = new Map(AUDIENCES.map(a => [a.id, a.for]));
+const ROWS = SETUPS_DATA.rows.map(r => ({ ...r, cards: r.cards.filter(c => forOf.has(c.id)).map(c => ({ ...c, for: forOf.get(c.id) })) }));
+const homeSrc = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const SUNRISE = homeSrc.match(/<svg class="sunrise"[\s\S]*?<\/svg>/)[0];
+const FOOTER = homeSrc.slice(homeSrc.indexOf('<footer'), homeSrc.indexOf('</footer>') + '</footer>'.length);
+const NAV = homeSrc.slice(homeSrc.indexOf('<header class="nav">'), homeSrc.indexOf('</header>') + '</header>'.length)
+  .replace(/href="#/g, 'href="/#');
+for (const a of AUDIENCES) {
+  const html = renderLanding(a, {
+    rows: ROWS, card: CARDS.find(c => c.id === a.id), ctx: landingCtx, site: SITE, sunrise: SUNRISE,
+    icon: (n, sz) => tabler(n, '', sz), nav: NAV.replace('<!-- who -->', () => renderWhoMenu(ROWS, a.id)), footer: FOOTER, exits: EXITS,
+  });
+  fs.mkdirSync(path.join(out, 'for', a.id), { recursive: true });
+  fs.writeFileSync(path.join(out, 'for', a.id, 'index.html'), html);
+}
+const WHO = renderWhoMenu(ROWS);
 for (const f of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
   const file = path.join(out, f);
   const html = fs.readFileSync(file, 'utf8');
   const next = html.replace('<!-- social -->', () => social).replace('<!-- exits -->', () => EXITS)
-    .replace('<!-- setups -->', () => SETUPS)
+    .replace('<!-- setups -->', () => SETUPS).replace('<!-- who -->', () => WHO)
     .replace(/<i data-icon="([a-z0-9-]+)" data-size="(\d+)"(?: class="([^"]*)")?(?: data-label="([^"]*)")?><\/i>/g,
       (_, n, sz, c = '', l) => tabler(n, c, Number(sz), l));
   if (next !== html) fs.writeFileSync(file, next);
 }
-console.log(`built dist/ with hardware page: ${page.total} kits, ${page.parts} parts`);
+console.log(`built dist/ with hardware page: ${page.total} kits, ${page.parts} parts; ${AUDIENCES.length} audience pages`);
 
 // Sitemap: every public page, dated by its source file's last change.
 const lastmod = f => {
@@ -460,7 +492,7 @@ const lastmod = f => {
   } catch {}
   return fs.statSync(path.join(root, f)).mtime.toISOString().slice(0, 10);
 };
-const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html']];
+const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ...AUDIENCES.map(a => [pageUrl(a.id), `audiences/${a.id}.yml`]), ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html']];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}
