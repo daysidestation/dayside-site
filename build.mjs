@@ -4,8 +4,12 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import { icon as tablerIcon } from './tools/tokens/icons.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
+// Tokens first: a contrast failure in tokens.json stops the build here.
+execFileSync(process.execPath, [path.join(root, 'tools/tokens/build.mjs')], { stdio: 'inherit' });
+const TOKENS = JSON.parse(fs.readFileSync(path.join(root, 'tokens.json'), 'utf8'));
 const out = path.join(root, 'dist');
 const STATIC = ['index.html', 'privacy.html', 'tos.html', 'styles.css', 'assets', 'robots.txt'];
 const SITE = 'https://daysidestation.dev';
@@ -25,13 +29,10 @@ const inBand = (n, [lo, hi]) => n >= lo && n <= hi;
 function fail(msg) { console.error('kits.yml: ' + msg); process.exit(1); }
 
 // Kit icons: Tabler Icons outline set (MIT), inlined at build time.
-const TABLER = path.join(root, 'node_modules/@tabler/icons/icons/outline');
-function tabler(name, cls) {
-  const f = path.join(TABLER, `${name}.svg`);
-  if (!/^[a-z0-9-]+$/.test(name || '') || !fs.existsSync(f)) fail(`unknown Tabler icon "${name}" (see https://tabler.io/icons)`);
-  const inner = fs.readFileSync(f, 'utf8').replace(/^[\s\S]*?>/, '').replace(/<\/svg>\s*$/, '')
-    .replace(/<path stroke="none"[^>]*\/>/, '').replace(/\s+/g, ' ').trim();
-  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+// Icons: Tabler (MIT) or assets/icons/custom, sized from the icon table (playbook design 3.8).
+function tabler(name, cls, size = 20, label) {
+  try { return tablerIcon(name, { size, cls, label, rule: TOKENS.icon.stroke, sizes: TOKENS.icon.sizes }); }
+  catch (e) { fail(e.message); }
 }
 
 function link(ex, tag) {
@@ -89,17 +90,11 @@ function renderHardware(data) {
 
   const credits = Object.values(parts).flatMap(p => p.examples).filter(e => e.image_credit)
     .map(e => `<a href="${esc(e.image_source)}">${esc(e.image_caption || e.name)}</a> by ${esc(e.image_credit)}`);
-  const ICONS = {
-    'Server': '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
-    'Living room': '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
-    'Gym': '<path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/>',
-    'Study': '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/>',
-    'Piano': '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
-    'Kitchen': '<path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18"/><path d="M17 3c-2 2-3 5-3 8h3v10"/>',
-    'Bedrooms': '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
-    'Around the house': '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  const ROOM_ICONS = {
+    'Server': 'power', 'Living room': 'device-tv', 'Garage gym': 'barbell', 'Study': 'school',
+    'Piano': 'music', 'Kitchen': 'tools-kitchen-2', 'Bedrooms': 'moon', 'Around the house': 'home-2',
   };
-  const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || '<circle cx="12" cy="12" r="8"/>'}</svg>`;
+  const roomIcon = (name, size, cls = '') => ROOM_ICONS[name] ? tabler(ROOM_ICONS[name], cls, size) : fail(`no icon for room "${name}" in ROOM_ICONS`);
   const used = new Set();
   const kitNames = new Map();
   for (const a of areas) for (const k of a.kits || []) {
@@ -156,19 +151,19 @@ function renderHardware(data) {
     const groups = a.kits.map(k => {
       total++;
       return `${k.break ? '<div class="hw-break" aria-hidden="true"></div>' : ''}<section id="${esc(k.id)}" class="hw-kit${k.base ? ' base' : ''}" data-n="${k.parts.length}">
-          <header class="hw-kit-head">${tabler(k.icon, 'hw-kit-icon')}<h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${k.planned ? '<span class="hw-base planned" title="Not built or tested yet; the software is on the roadmap.">Planned<span class="visually-hidden">: </span></span>' : ''}<span class="hw-kit-name">${esc(k.name)}</span></h3><a class="hw-kit-link" href="#${esc(k.id)}" aria-label="Link to ${esc(k.name)}" title="Copy link">${tabler('link', 'hw-kit-link-icon')}</a><p class="hw-get">${esc(k.get)}</p></header>
+          <header class="hw-kit-head">${tabler(k.icon, 'hw-kit-icon', 32)}<h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${k.planned ? '<span class="hw-base planned" title="Not built or tested yet; the software is on the roadmap.">Planned<span class="visually-hidden">: </span></span>' : ''}<span class="hw-kit-name">${esc(k.name)}</span></h3><a class="hw-kit-link" href="#${esc(k.id)}" aria-label="Link to ${esc(k.name)}" title="Copy link">${tabler('link', 'hw-kit-link-icon', 16)}</a><p class="hw-get">${esc(k.get)}</p></header>
           <ul class="hw-list">
             ${k.parts.map(ref => partRow(ref, k)).join('\n            ')}
           </ul>
         </section>`;
     });
     sections.push(`<section id="${aid}" class="hw-space" data-area="${aid}">
-        <header class="hw-space-head"><h2>${icon(a.name)}${esc(a.name)}</h2><p>${esc(a.get)}</p></header>
+        <header class="hw-space-head"><h2>${roomIcon(a.name, 32)}${esc(a.name)}</h2><p>${esc(a.get)}</p></header>
         <div class="hw-groups">
         ${groups.join('\n        ')}
         </div>
       </section>`);
-    side.push(`<a class="hw-pill" href="#${aid}" data-area="${aid}">${icon(a.name)}${esc(a.name)}</a>`);
+    side.push(`<a class="hw-pill" href="#${aid}" data-area="${aid}">${roomIcon(a.name, 16)}${esc(a.name)}</a>`);
   }
   const unused = Object.keys(parts).filter(id => !used.has(id));
   if (unused.length) fail(`parts in no kit: ${unused.join(', ')}`);
@@ -238,7 +233,7 @@ function renderHardware(data) {
 
     <aside class="hw-cables">
       <div class="hw-cables-head">
-        ${tabler('plug-connected', 'hw-cables-icon')}
+        ${tabler('plug-connected', 'hw-cables-icon', 32)}
         <div>
           <h2>Plus a box of cables</h2>
           <p>Every kit above also needs wiring that isn't listed: USB and power cables, Ethernet runs, USB extensions, hubs, splitters and adapters for this and that. Expect a drawer of it. Some of what the test setup uses:</p>
@@ -399,7 +394,7 @@ const SOCIAL = [
   ['Reddit', 'https://www.reddit.com/r/daysidestation', 'brand-reddit'],
 ];
 const social = `<p class="social">${SOCIAL.map(([label, href, icon]) =>
-  `<a href="${href}" rel="me noopener" aria-label="Dayside Station on ${label}" title="${label}">${tabler(icon, 'social-icon')}</a>`).join('')}</p>`;
+  `<a href="${href}" rel="me noopener" aria-label="Dayside Station on ${label}" title="${label}">${tabler(icon, 'social-icon', 20)}</a>`).join('')}</p>`;
 // Next-step exits where a page ends: add it to a stack, or follow the project by email.
 // Without JS the form posts and the uplink Lambda answers with its own page.
 const EXITS = `<section class="exits" aria-label="Next steps">
@@ -441,7 +436,9 @@ const EXITS = `<section class="exits" aria-label="Next steps">
 for (const f of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
   const file = path.join(out, f);
   const html = fs.readFileSync(file, 'utf8');
-  const next = html.replace('<!-- social -->', () => social).replace('<!-- exits -->', () => EXITS);
+  const next = html.replace('<!-- social -->', () => social).replace('<!-- exits -->', () => EXITS)
+    .replace(/<i data-icon="([a-z0-9-]+)" data-size="(\d+)"(?: class="([^"]*)")?(?: data-label="([^"]*)")?><\/i>/g,
+      (_, n, sz, c = '', l) => tabler(n, c, Number(sz), l));
   if (next !== html) fs.writeFileSync(file, next);
 }
 console.log(`built dist/ with hardware page: ${page.total} kits, ${page.parts} parts`);
