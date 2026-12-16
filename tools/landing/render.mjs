@@ -73,8 +73,10 @@ export function validateAudience(a, card, ctx) {
   const ins = a.instead || [];
   if (!Array.isArray(ins) || ins.length > 4) at('instead', 'want a list of at most 4');
   else ins.forEach((c, i) => {
-    for (const k of Object.keys(c)) if (!['name', 'kind', 'keep', 'changes'].includes(k)) at(`instead[${i}]`, `unknown key "${k}"`);
-    for (const k of ['name', 'kind', 'keep', 'changes']) if (!c[k]) at(`instead[${i}]`, `no ${k}`);
+    for (const k of Object.keys(c)) if (!['name', 'kind', 'icon', 'keep', 'changes'].includes(k)) at(`instead[${i}]`, `unknown key "${k}"`);
+    for (const k of ['name', 'kind', 'icon', 'keep', 'changes']) if (!c[k]) at(`instead[${i}]`, `no ${k}`);
+    // A generic icon for the category, never the product's logo (brand-* icons are refused below).
+    if (c.icon && !ctx.iconExists(c.icon)) at(`instead[${i}]`, `unknown icon "${c.icon}"`);
     if (c.name && c.name.length > 24) at(`instead[${i}].name`, `${c.name.length} chars (max 24)`);
     if (c.kind && c.kind.length > 24) at(`instead[${i}].kind`, `${c.kind.length} chars (max 24)`);
     for (const k of ['keep', 'changes']) if (c[k] && c[k].length > 70) at(`instead[${i}].${k}`, `${c[k].length} chars (max 70)`);
@@ -267,7 +269,8 @@ export function renderWhoMenu(rows, current, feature = null) {
           <div class="who-col"><p class="who-label">${esc(r.label)}</p>${r.cards.map(c => `
             <a class="who-link" href="${pageUrl(c.id)}"${c.id === current ? ' aria-current="page"' : ''}><i data-icon="${esc(c.icon)}" data-size="20"></i><span><b>${esc(c.name)}</b><small>${esc(c.summary)}</small></span></a>`).join('')}
           </div>`).join('')}${feature ? `
-          <a class="who-link who-feature" href="${pageUrl(feature.id)}"${feature.id === current ? ' aria-current="page"' : ''}><i data-icon="${esc(feature.icon)}" data-size="20"></i><span><b>${esc(feature.name)}</b><small>${esc(feature.summary)}</small></span></a>` : ''}
+          <div class="who-col who-feature-col">${feature.label ? `<p class="who-label">${esc(feature.label)}</p>` : ''}
+          <a class="who-link who-feature" href="${pageUrl(feature.id)}"${feature.id === current ? ' aria-current="page"' : ''}><i data-icon="${esc(feature.icon)}" data-size="20"></i><span><b>${esc(feature.name)}</b><small>${esc(feature.summary)}</small></span></a></div>` : ''}
         </div>
       </div>`;
 }
@@ -342,7 +345,7 @@ export function renderLanding(a, { rows, card, ctx, icon, site, sunrise, nav, fo
     </section>`).join('')}</div>
   </div>
   ${(a.instead || []).length ? `<h2>Use it instead of</h2>
-  <ul class="lp-instead">${a.instead.map(c => `<li><div class="lp-instead-name"><b>${esc(c.name)}</b><small>${esc(c.kind)}</small></div><p><i data-icon="check" data-size="20"></i><span><em>Stays the same</em>${esc(c.keep)}</span></p><p><i data-icon="arrows-exchange" data-size="20"></i><span><em>What changes</em>${esc(c.changes)}</span></p></li>`).join('')}</ul>
+  <ul class="lp-instead">${a.instead.map(c => `<li><div class="lp-instead-name"><span class="lp-instead-ic"><i data-icon="${esc(c.icon)}" data-size="24"></i></span><b>${esc(c.name)}</b><small>${esc(c.kind)}</small></div><p><i data-icon="check" data-size="20"></i><span><em>Stays the same</em>${esc(c.keep)}</span></p><p><i data-icon="arrows-exchange" data-size="20"></i><span><em>What changes</em>${esc(c.changes)}</span></p></li>`).join('')}</ul>
   <p class="lp-note">Product names belong to their owners. Dayside Station is not affiliated with them.</p>` : ''}
   <h2 id="how-it-works">How it works</h2>
   <ol class="lp-steps">${a.steps.map((s, i) => `<li><span class="lp-step-n">${i + 1}</span><b>${esc(s.title)}</b><span>${esc(s.body)}</span></li>`).join('')}</ol>

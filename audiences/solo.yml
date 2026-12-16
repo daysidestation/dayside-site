@@ -49,14 +49,17 @@ features:
 instead:
   - name: MyFitnessPal
     kind: calorie trackers
+    icon: salad
     keep: Log meals by text, voice, photo or barcode against a budget
     changes: Reading meals takes your own AI key; no food database of its own
   - name: Feedly
     kind: news readers
+    icon: news
     keep: Follow the outlets and topics you choose, and read them in one place
     changes: Subscriptions come from a FreshRSS server you run beside it
   - name: Day One
     kind: journaling apps
+    icon: notebook
     keep: A journal filed by date, next to the rest of your day
     changes: Entries come through a Telegram bot you create; voice needs an AI key
 

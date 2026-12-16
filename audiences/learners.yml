@@ -46,10 +46,12 @@ features:
 instead:
   - name: Anki
     kind: flashcard programs
+    icon: cards
     keep: Spaced reviews, scheduled with the FSRS method
     changes: Decks are YAML files you write; Anki decks do not import
   - name: Quizlet
     kind: flashcard sites
+    icon: cards
     keep: Your own cards with images, audio and typed answers
     changes: Decks stay private; there are no public sets to search
 

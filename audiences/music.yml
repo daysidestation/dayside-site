@@ -52,14 +52,17 @@ features:
 instead:
   - name: Synthesia
     kind: piano practice software
+    icon: piano
     keep: Waits for the right note, hands apart, from files you load
     changes: Scores are MusicXML you supply; there is no song store
   - name: flowkey
     kind: piano lesson apps
+    icon: piano
     keep: Learn mode waits for your note; video lessons loop and slow down
     changes: You bring the songs and courses; no arrangements are included
   - name: Simply Piano
     kind: piano lesson apps
+    icon: piano
     keep: Your playing checked note by note, with drills that resume
     changes: Needs a piano with MIDI out; there is no built-in song library
 

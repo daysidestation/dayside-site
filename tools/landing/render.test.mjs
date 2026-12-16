@@ -131,12 +131,12 @@ test('connects and instead: optional, checked, and rendered', () => {
   let html = render(a);
   assert.doesNotMatch(html, /lp-connects|lp-instead/);
   a.connects = [{ name: 'Plex', does: 'Plays your films and marks them watched' }];
-  a.instead = [{ name: 'Some Planner', kind: 'planner apps', keep: 'A daily agenda per learner', changes: 'You write the courses yourself' }];
+  a.instead = [{ name: 'Some Planner', kind: 'planner apps', icon: 'calendar-event', keep: 'A daily agenda per learner', changes: 'You write the courses yourself' }];
   assert.equal(errs(a), '');
   html = render(a);
   assert.match(html, /<ul class="lp-connects"><li><b>Plex<\/b><span>Plays your films and marks them watched<\/span><\/li><\/ul>/);
   assert.match(html, /<h2>Use it instead of<\/h2>/);
-  assert.match(html, /<b>Some Planner<\/b><small>planner apps<\/small>/);
+  assert.match(html, /<span class="lp-instead-ic"><i data-icon="calendar-event" data-size="24"><\/i><\/span><b>Some Planner<\/b><small>planner apps<\/small>/);
   assert.ok(html.indexOf('lp-instead') < html.indexOf('id="how-it-works"'));
   assert.ok(html.indexOf('lp-connects') > html.indexOf('lp-diagram'));
   a.connects[0].logo = 'plex.svg';
@@ -148,6 +148,7 @@ test('connects and instead: optional, checked, and rendered', () => {
   assert.match(e, /connects\[1\]\.does: 49 chars/);
   assert.match(e, /banned word "app"/);
   assert.match(e, /instead\[1\]: no kind/);
+  assert.match(e, /instead\[1\]: no icon/);
 });
 
 test('vendor rules: Strava wording, no logo icons', () => {
@@ -162,9 +163,17 @@ test('vendor rules: Strava wording, no logo icons', () => {
 });
 
 test('rail menu ends with the feature card, full width, when there is one', () => {
-  const feature = { id: 'builders', icon: 'sparkles', name: 'Building your own tools with AI', summary: 'A home for what you build with AI.' };
+  const feature = { label: 'Development', id: 'builders', icon: 'sparkles', name: 'Building your own tools with AI', summary: 'A home for what you build with AI.' };
   const html = renderWhoMenu(rows, 'builders', feature);
   assert.equal((html.match(/class="who-link/g) || []).length, 13);
   assert.match(html, /class="who-link who-feature" href="\/for\/builders\/" aria-current="page"/);
-  assert.ok(html.indexOf('who-feature') > html.lastIndexOf('who-col'));
+  assert.match(html, /<div class="who-col who-feature-col"><p class="who-label">Development<\/p>/);
+});
+
+test('instead icons are generic: required, real, and never a brand mark', () => {
+  const a = ref();
+  a.instead = [{ name: 'Some Planner', kind: 'planner apps', icon: 'no-such-icon', keep: 'A daily agenda per learner', changes: 'You write the courses yourself' }];
+  assert.match(errs(a), /instead\[0\]: unknown icon "no-such-icon"/);
+  a.instead[0].icon = 'brand-google';
+  assert.match(errs(a), /brand-google is another company's logo/);
 });

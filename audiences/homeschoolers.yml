@@ -53,10 +53,12 @@ features:
 instead:
   - name: Homeschool Planet
     kind: homeschool planners
+    icon: calendar-event
     keep: Each student's daily work, grades, report cards and a transcript
     changes: You or an AI agent write the courses; no ready lesson plans
   - name: Google Classroom
     kind: online classrooms
+    icon: chalkboard
     keep: Assign work to each student and review the results in one console
     changes: Work is done on the school screen or on paper quiz sheets
 

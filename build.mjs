@@ -470,7 +470,7 @@ const NAV = homeSrc.slice(homeSrc.indexOf('<header class="nav">'), homeSrc.index
   .replace(/href="#/g, 'href="/#');
 for (const a of AUDIENCES) {
   const html = renderLanding(a, {
-    rows: ROWS, card: CARDS.find(c => c.id === a.id), ctx: landingCtx, site: SITE, sunrise: SUNRISE,
+    rows: FEATURE ? [...ROWS, { label: FEATURE.label, cards: [{ ...FEATURE, for: forOf.get(FEATURE.id) }] }] : ROWS, card: CARDS.find(c => c.id === a.id), ctx: landingCtx, site: SITE, sunrise: SUNRISE,
     icon: (n, sz) => tabler(n, '', sz), nav: NAV.replace('<!-- who -->', () => renderWhoMenu(ROWS, a.id, FEATURE)), footer: FOOTER, exits: EXITS,
   });
   fs.mkdirSync(path.join(out, 'for', a.id), { recursive: true });

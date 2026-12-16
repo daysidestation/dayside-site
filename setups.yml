@@ -125,6 +125,7 @@ rows:
         kits: [retro-games, party-games]
 # One full-width card under the two rows, for a visitor who builds rather than picks a setup.
 feature:
+  label: Development
   id: builders
   name: Building your own tools with AI
   icon: sparkles

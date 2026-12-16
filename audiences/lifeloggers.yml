@@ -48,10 +48,12 @@ features:
 instead:
   - name: MyFitnessPal
     kind: calorie trackers
+    icon: salad
     keep: Log meals by text, voice, photo or barcode against a budget
     changes: Reading meals takes your own AI key; no food database of its own
   - name: Day One
     kind: journaling apps
+    icon: notebook
     keep: A daily journal you type or speak, filed under the date
     changes: Entries go through a Telegram bot you set up; no photo entries
 

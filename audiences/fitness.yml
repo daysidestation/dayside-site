@@ -53,10 +53,12 @@ features:
 instead:
   - name: Zwift
     kind: indoor cycling apps
+    icon: bike
     keep: Pedal a stationary bike to race and play on the screen
     changes: Races run on cadence and heart rate; no trainer resistance control
   - name: Peloton App
     kind: workout class apps
+    icon: barbell
     keep: Workout videos on screen, with each person's heart rate live
     changes: You bring the videos from your own Plex library; no classes
 

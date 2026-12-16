@@ -50,10 +50,12 @@ features:
 instead:
   - name: YNAB
     kind: budgeting apps
+    icon: pig-money
     keep: A monthly budget by category, and what is left until month end
     changes: Transactions come in through a Buxfer account you keep
   - name: DAKboard
     kind: wall calendar displays
+    icon: calendar
     keep: The calendar and weather on a tablet or screen on the wall
     changes: One of you sets each screen up on the server; e-paper is a kit
 

@@ -56,10 +56,12 @@ features:
 instead:
   - name: Vercel
     kind: hosting platforms
+    icon: cloud-upload
     keep: Ship a project you built and reach it from your phone
     changes: It runs on your own server; reaching it away from home is up to you
   - name: Supabase
     kind: hosted databases
+    icon: database
     keep: A database and sign-in your projects can share
     changes: Records are plain files on your server, read by every tool
 
