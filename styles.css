@@ -522,7 +522,7 @@ html:not(.js) .lp-panel[hidden] > * { opacity: 1; }
 .doc li { margin: 6px 0; }
 .doc a { color: var(--accent); }
 
-/* Why Dayside */
+/* Why it matters */
 .essay { max-width: var(--content); margin: var(--space-8) auto; padding: 0 var(--space-5); }
 .essay a:not(.button) { color: var(--accent); text-underline-offset: 0.18em; }
 .ascent { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-7); }
