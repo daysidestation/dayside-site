@@ -194,23 +194,12 @@ function renderHardware(data) {
   <script src="/assets/nav.js" defer></script>
 </head>
 <body class="hw-page">
-  <header class="nav">
-    <a class="brand" href="/"><img src="/assets/logo-lockup.svg" width="215" height="32" alt="Dayside Station"></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i data-icon="menu-2" data-size="24"></i></button>
-    <nav id="site-nav">
-      <a href="/#areas">What it does</a>
-      <a href="/#how">How it works</a>
-      <!-- who -->
-      <a href="/philosophy/">Why Dayside</a>
-      <a href="/hardware/" aria-current="page">Hardware</a>
-      <a href="https://github.com/daysidestation/dayside-station">GitHub</a>
-    </nav>
-  </header>
+  <!-- site-navigation -->
 
   <main class="hw">
     <header class="hw-head">
-      <h1>Batteries Not Included</h1>
-      <p class="hw-lede">What to get, room by room. Where the exact model matters, the page names the one the test setup runs. Where it doesn’t, it says “Any”. Plenty of it is hardware you may already own or can find used.</p>
+      <h1>Hardware, room by room</h1>
+      <p class="hw-lede">Choose a room to see what goes there. Start with the equipment you already own. We name the model we tested when it matters and say “Any” when it doesn’t.</p>
       <p class="hw-start">New to it? Start with the <a href="#server" data-jump-space="server">Server</a>; everything else is optional.</p>
       <p class="hw-disclosure"><span class="hw-disc-long">As an Amazon Associate, Dayside Station earns from qualifying purchases.</span><span class="hw-disc-short">Dayside Station earns from qualifying Amazon purchases.</span></p>
     </header>
@@ -491,7 +480,9 @@ const WHO = renderWhoMenu(ROWS, undefined, FEATURE);
 for (const f of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
   const file = path.join(out, f);
   const html = fs.readFileSync(file, 'utf8');
-  const next = html.replace('<!-- social -->', () => social + MARKS).replace('<!-- exits -->', () => EXITS)
+  const next = html.replace('<!-- site-navigation -->', () => file === path.join(out, 'hardware/index.html')
+    ? NAV.replace('href="/hardware/"', 'href="/hardware/" aria-current="page"') : NAV)
+    .replace('<!-- social -->', () => social + MARKS).replace('<!-- exits -->', () => EXITS)
     .replace('<!-- setups -->', () => SETUPS).replace('<!-- who -->', () => WHO)
     .replace(/<i data-icon="([a-z0-9-]+)" data-size="(\d+)"(?: class="([^"]*)")?(?: data-label="([^"]*)")?><\/i>/g,
       (_, n, sz, c = '', l) => tabler(n, c, Number(sz), l));
