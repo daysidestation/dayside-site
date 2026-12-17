@@ -1,6 +1,7 @@
 // Build the site into dist/: copy the static files and generate
 // hardware/index.html from kits.yml.
 import { execFileSync } from 'node:child_process';
+import { illustratePyramid, projectStrip } from './tools/illo/pyramid.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
@@ -470,11 +471,11 @@ const FOOTER = homeSrc.slice(homeSrc.indexOf('<footer'), homeSrc.indexOf('</foot
 const NAV = homeSrc.slice(homeSrc.indexOf('<header class="nav">'), homeSrc.indexOf('</header>') + '</header>'.length)
   .replace(/href="#/g, 'href="/#');
 // Use the same drawing for the standalone download and the chapter links.
-const pyramid = fs.readFileSync(path.join(root, 'assets/self-hosting.svg'), 'utf8')
-  .replace(/<g data-tier="([a-z]+)">([\s\S]*?)<\/g>/g, '<a href="#$1" data-tier="$1">$2</a>');
+const pyramid = illustratePyramid(fs.readFileSync(path.join(root, 'assets/self-hosting.svg'), 'utf8'));
 const essay = fs.readFileSync(path.join(root, 'philosophy.html'), 'utf8')
   .replace('<!-- nav -->', () => NAV.replace('href="/philosophy/"', 'href="/philosophy/" aria-current="page"'))
   .replace('<!-- pyramid -->', () => pyramid)
+  .replace('<!-- projects -->', projectStrip)
   .replace('<!-- footer -->', () => FOOTER);
 fs.mkdirSync(path.join(out, 'philosophy'), { recursive: true });
 fs.writeFileSync(path.join(out, 'philosophy/index.html'), essay);

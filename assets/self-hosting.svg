@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 478" width="600" height="478" font-family="Gabarito, Arial, sans-serif" text-anchor="middle" font-size="28" font-weight="700" fill="#1D1F1C">
   <title>The self-hosting hierarchy of needs</title>
   <desc>From the foundation up, independence, sovereignty, agency and purpose. Dayside Station, CC BY 4.0.</desc>
-  <g stroke="#E4481C" stroke-width="5" stroke-linecap="round">
-    <path d="M300 9v13 M263 20l7 11 M337 20l-7 11 M238 48l13 5 M362 48l-13 5"/>
-    <path fill="#FFAE1A" stroke="none" d="M264 69a36 36 0 0 1 72 0Z"/>
-  </g>
-  <g fill="none" stroke="#12425C" stroke-width="3" stroke-linecap="round">
+  <defs><clipPath id="dayside-rays"><rect x="-60" y="-60" width="120" height="60"/></clipPath></defs>
+  <g class="summit">
+    <g transform="translate(300 69) scale(2.45)"><g clip-path="url(#dayside-rays)"><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(36.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(81.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(126.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(171.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(216.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(261.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(306.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(351.87)"/><path fill-rule="evenodd" fill="#FFAE1A" d="M-15,0 a15,15 0 1 0 30,0 a15,15 0 1 0 -30,0 Z M-5,0 a5,5 0 1 0 10,0 a5,5 0 1 0 -10,0 Z"/></g></g>
+    <g fill="none" stroke="#12425C" stroke-width="3" stroke-linecap="round">
     <path d="M106 123q14-5 24 9 6-17 23-16M159 82q9-2 15 6 5-10 14-10M426 156q12-13 27-6 1-17 16-24"/>
   </g>
+  </g>
   <g data-tier="independence">
-    <path fill="#064A22" d="M70 349h460l60 88H10Z"/>
+    <path fill="#1E6B3A" d="M70 349h460l60 88H10Z"/>
     <text x="300" y="388" fill="#FFFFFF">Independence</text>
     <text x="300" y="416" fill="#FFFFFF" font-size="21" font-weight="400">Run your own server</text>
   </g>
   <g data-tier="sovereignty">
-    <path fill="#BDDAC3" d="M134 255h332l60 88H74Z"/>
+    <path fill="#BDDAC3" stroke="#2F8A4E" stroke-width="3" d="M134 255h332l60 88H74Z"/>
     <text x="300" y="294">Sovereignty</text>
     <text x="300" y="322" font-size="21" font-weight="400">Own your data</text>
   </g>
@@ -25,7 +25,8 @@
   </g>
   <g data-tier="purpose">
     <path fill="#FFAE1A" d="M258 73h84l56 82H202Z"/>
-    <text x="300" y="135">Purpose</text>
+    <text x="300" y="117">Purpose</text>
+    <text x="300" y="142" font-size="20" font-weight="400">Design your life</text>
   </g>
   <text x="300" y="465" fill="#55524D" font-size="16" font-weight="400">daysidestation.dev/philosophy/  ·  CC BY 4.0</text>
 </svg>

@@ -26,80 +26,156 @@
         <p class="eyebrow">Why Dayside Station</p>
         <h1>Self-hosting,<br><em>self-actualized.</em></h1>
         <p class="question">You built a server. What kind of life will you build with it?</p>
-        <p>Somewhere on your server there’s a photo of a camping trip. You can tell me how many copies you have, which disks they’re on and when the last backup ran.</p>
-        <p>When was the last time you looked at it together?</p>
+        <p>You’ve spent time getting your photos backed up, your music organized and your devices talking to each other.</p>
+        <p>Now you can decide what deserves your attention when you turn on a screen.</p>
       </header>
       <figure class="pyramid">
-        <!-- pyramid -->
-        <figcaption>Choose a level to read its chapter.<br>
+        <div class="pyramid-stage"><!-- pyramid --></div>
+        <div class="summit-name"><img src="/assets/logo-lockup.svg" alt="Dayside Station" width="215" height="32"></div>
+        <figcaption><span class="tier-tip">Choose a level to read its chapter.<br></span>
           <a href="/assets/self-hosting.svg" download>Download the pyramid (SVG)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
         </figcaption>
+        <nav class="chapter-steps" aria-label="Pyramid chapters">
+          <a href="#independence" aria-label="Independence">I<span> Independence</span></a>
+          <a href="#sovereignty" aria-label="Sovereignty">II<span> Sovereignty</span></a>
+          <a href="#agency" aria-label="Agency">III<span> Agency</span></a>
+          <a href="#purpose" aria-label="Purpose">IV<span> Purpose</span></a>
+        </nav>
       </figure>
       <div class="chapters">
         <h2>A hierarchy of self-hosting needs</h2>
-        <p>Keeping that photo safe took real effort. Getting it in front of the people who were there, at a moment when they have time to tell the story, is a different kind of engineering problem.</p>
+        <p>A home server can keep years of photos safe. It can also bring a few of them back into your day. The difference comes down to what you ask it to do.</p>
         <p>Borrowing the shape of Maslow’s hierarchy of needs, here’s one way to think about why we self-host. You can start anywhere. Plenty of us bought our first server because we already had a purpose in mind.</p>
         <section id="independence">
           <h3>I. Independence</h3>
           <p class="question">Can I run this myself?</p>
-          <p>It starts with an old laptop and an evening you thought you had free. You install Linux, run a container and type a local address into your browser. A page loads. You try it on your phone. It works there, too.</p>
-          <p>That little thrill is hard to explain until you’ve felt it. You’ve made a place where an idea can live. Tomorrow you can try another one.</p>
+          <figure class="moment">
+            <div><span><i data-icon="plug" data-size="44"></i></span><i data-icon="arrow-right" data-size="20"></i><span><i data-icon="device-desktop" data-size="44"></i></span><i data-icon="arrow-right" data-size="20"></i><span><i data-icon="device-mobile" data-size="44"></i></span></div>
+            <figcaption>An old laptop gets a second life.</figcaption>
+          </figure>
+          <p>You install Linux on an old laptop, start a Docker container and type a local address into your browser. A page loads. You try it on your phone. It works there, too.</p>
+          <p>That first page might just say “Hello, world.” You’ve made a place where an idea can live.</p>
         </section>
         <section id="sovereignty">
           <h3>II. Sovereignty</h3>
           <p class="question">Can I keep what matters to me?</p>
-          <p>One day the experiment becomes the family photo archive. You install Immich, import years of pictures and work out how you’d restore them if a disk failed. Other people start counting on that little machine.</p>
+          <figure class="moment">
+            <div><span><i data-icon="device-mobile" data-size="44"></i></span><i data-icon="arrow-right" data-size="20"></i><span><i data-icon="photo" data-size="44"></i></span><i data-icon="arrow-right" data-size="20"></i><span><i data-icon="lock" data-size="44"></i></span></div>
+            <figcaption>Your photos, on your terms.</figcaption>
+          </figure>
+          <p>You bring years of photos together in Immich. Now everyone in the family can find the pictures they remember, even if the phone that took them is long gone.</p>
           <p>You get to decide who can see the photos, where the originals live and how to take them with you when you move on to another tool.</p>
         </section>
         <section id="agency">
           <h3>III. Agency</h3>
           <p class="question">Can I make these things work together?</p>
-          <p>Now the server can reach into the room. Home Assistant knows the TV is playing. A lamp you wired up with ESPHome can dim when the movie starts and brighten when somebody hits pause.</p>
-          <p>Then someone points out that the lights coming on every time they pause to read the subtitles is annoying. You change the rule. The people on the couch get a say in how their home works.</p>
+          <figure class="moment">
+            <div><span><i data-icon="device-tv" data-size="44"></i></span><i data-icon="arrow-right" data-size="20"></i><span><i data-icon="lamp" data-size="44"></i></span><i data-icon="arrow-right" data-size="20"></i><span><i data-icon="armchair" data-size="44"></i></span></div>
+            <figcaption>Movie night, down to the lighting.</figcaption>
+          </figure>
+          <p>With Home Assistant and ESPHome, the lights can dim when a movie starts and brighten when you pause it.</p>
+          <p>You decide which lights change, how bright they get and whether the rule makes sense for everyone in the room.</p>
         </section>
         <section id="purpose">
           <h3>IV. Purpose</h3>
-          <p class="question">What do I want to happen more often?</p>
-          <p>Maybe you miss sitting around telling stories. You’ve already got the photos. And a few evenings a week, everyone ends up in the same room watching a show.</p>
-          <p>So you give the space between episodes a job. Up comes the picture of the tent leaning sideways in the rain. Somebody remembers the night the poles snapped. Somebody else insists it was the next morning. You pause the TV.</p>
-          <p>That’s what self-actualization looks like to us. You get to shape an ordinary evening around something you care about. It’s why we’re building Dayside Station.</p>
+          <p class="question">How can I shape my days around what matters to me?</p>
+          <figure class="moment">
+            <div><span><i data-icon="heart" data-size="44"></i></span><i data-icon="arrow-right" data-size="20"></i><span><i data-icon="calendar" data-size="44"></i></span><i data-icon="arrow-right" data-size="20"></i><span><i data-icon="users" data-size="44"></i></span></div>
+            <figcaption>Give your priorities a place in your day.</figcaption>
+          </figure>
+          <p>We know the kind of people we want to be. We want to stay active, keep learning and be present with the people we love. Then a busy day fills up with other things.</p>
+          <p>Dayside Station lets you choose what comes into view at the moments when you can act on it. A song you’re learning can be waiting at the piano. A family photo can appear when everyone’s together.</p>
+          <p>That’s the promise of self-hosting for an intentional life. You set the priorities, and the technology you own helps you follow through.</p>
         </section>
       </div>
     </div>
-    <section class="essay-copy">
+    <p class="mobile-download"><a href="/assets/self-hosting.svg" download>Download the pyramid (SVG)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <section class="freedoms">
       <h2>Freedom to do what?</h2>
-      <p>Ask a roomful of self-hosters why they started and you’ll hear about subscriptions, disappearing services, ads and the uneasy feeling of handing a stranger the family archive. There’s a lot we want freedom from.</p>
-      <p>The question of what we want freedom <em>to do</em> takes a little longer. It might mean making time for music again, getting stronger after a long winter or giving a child the satisfaction of figuring something out alone.</p>
-      <p>Those answers belong to the people who live in the house. They can change their minds. The software ought to make that easy, too.</p>
+      <p>Ask a self-hoster why they started. Then ask what they do with that freedom now.</p>
+      <div class="freedom-grid">
+        <div><i data-icon="lock-open" data-size="44"></i><h3>Freedom from</h3>
+          <ul><li>A subscription to see your own photos</li><li>An app that decides what plays next</li><li>A service that could disappear tomorrow</li></ul>
+        </div>
+        <div><i data-icon="plant" data-size="44"></i><h3>Freedom to</h3>
+          <ul><li>Share a memory over dinner</li><li>Save a favorite show for your next ride</li><li>Pass a family archive on to your kids</li></ul>
+        </div>
+      </div>
+      <p class="question">The people who live in the house get to decide what matters. They get to change their minds, too.</p>
     </section>
-    <section class="stories">
-      <h2>What does that look like on a Tuesday?</h2>
-      <article>
-        <img src="/assets/areas/wellness.svg" alt="" width="360" height="168" loading="lazy">
-        <div><h3>Another ten minutes on the bike</h3>
-          <p>You’ve been saving the next episode for your ride. On the garage screen, Dayside plays it from your library while a heart-rate strap tracks your effort. If you stay below the target you chose, the show pauses. Back in the zone, the story picks up again.</p>
-          <a href="/for/fitness/">See the home gym setup →</a></div>
-      </article>
-      <article>
-        <img src="/assets/areas/learning.svg" alt="" width="360" height="168" loading="lazy">
-        <div><h3>A child who knows what comes next</h3>
-          <p>Schoolwork is finished. Can I play now? The cycling game can check the learner’s school record and open when the day’s work is complete. The child can find out for themselves, climb onto the bike and start pedaling to fly.</p>
-          <a href="/for/homeschoolers/">Explore a school day →</a></div>
-      </article>
-      <article>
-        <img src="/assets/areas/media.svg" alt="" width="360" height="168" loading="lazy">
-        <div><h3>Room for the camping story</h3>
-          <p>Pick an album in Immich and a show from Plex. Program the break between episodes on the living-room TV. You can put in a photo, a note for someone on the couch, or both. Tonight’s question might be “Who packed the duct tape?”</p>
-          <a href="/for/media/">Program the living room →</a></div>
-      </article>
+    <section class="examples" aria-labelledby="examples-title">
+      <p class="eyebrow">One idea, many uses</p>
+      <h2 id="examples-title">What would help, and when?</h2>
+      <p>One heart-rate reading can keep your workout on track or make the room more comfortable. The difference is the goal you choose.</p>
+      <table aria-labelledby="examples-title">
+        <thead><tr><th scope="col">My goal</th><th scope="col">What I have</th><th scope="col">The right moment</th><th scope="col">What Dayside can do</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="/for/solo/"><i data-icon="news" data-size="32"></i>Start the day informed</a></th>
+            <td data-label="What I have">News feeds, calendar and weather</td>
+            <td data-label="The right moment">Over breakfast</td>
+            <td data-label="What Dayside can do">Bring the day’s plans, headlines and forecast together in a morning paper.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/for/music/"><i data-icon="piano" data-size="32"></i>Practice consistently</a></th>
+            <td data-label="What I have">A MIDI keyboard and sheet music</td>
+            <td data-label="The right moment">When I sit down to play</td>
+            <td data-label="What Dayside can do">Resume my drill and follow the notes I play at my pace.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/for/fitness/"><i data-icon="heart-rate-monitor" data-size="32"></i>Stick with a workout</a></th>
+            <td data-label="What I have">A heart-rate strap and a video library</td>
+            <td data-label="The right moment">When I drop below my target for a while</td>
+            <td data-label="What Dayside can do">Pause the show until I’m back in my chosen zone.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/for/automation/"><i data-icon="wind" data-size="32"></i>Stay comfortable as I train</a></th>
+            <td data-label="What I have">The same heart-rate strap, a fan and Home Assistant</td>
+            <td data-label="The right moment">As my workout intensifies</td>
+            <td data-label="What Dayside can do">Switch on the fan and change the lighting to match my effort.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/for/learners/"><i data-icon="cards" data-size="32"></i>Remember what I study</a></th>
+            <td data-label="What I have">A set of flashcards and my past answers</td>
+            <td data-label="The right moment">At my next study session</td>
+            <td data-label="What Dayside can do">Bring back the cards I find difficult and space out the ones I know.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/for/homeschoolers/"><i data-icon="bike" data-size="32"></i>Help kids manage their day</a></th>
+            <td data-label="What I have">School progress and a cycling game</td>
+            <td data-label="The right moment">When a child wants to play</td>
+            <td data-label="What Dayside can do">Check that learner’s schoolwork and open the game when it’s complete.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/for/media/"><i data-icon="photo" data-size="32"></i>Share family memories</a></th>
+            <td data-label="What I have">Immich albums and a Plex library</td>
+            <td data-label="The right moment">Between episodes on the TV</td>
+            <td data-label="What Dayside can do">Show photos from an album we chose together.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/for/lifeloggers/"><i data-icon="notebook" data-size="32"></i>Make time to reflect</a></th>
+            <td data-label="What I have">Phone location history, workout records and voice notes</td>
+            <td data-label="The right moment">When I look back on a day</td>
+            <td data-label="What Dayside can do">Put the places I went, what I did and my own words on one timeline.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="question">What’s already in your home that could serve a different purpose?</p>
     </section>
     <section class="essay-copy">
       <h2>What we owe to open source</h2>
-      <p>Someone wrote the code that gets a photo off your phone. Someone else made a sensor speak to a server. Other people translated the menus, tested a fix on an obscure device and answered a forum question that got the rest of us through a Sunday afternoon.</p>
-      <p>Every one of those contributions gives us something to build on. When an open-source project already does a job well, we want to connect to it. Let Immich organize the photos. Let Home Assistant talk to the lights. Give Dayside the job of bringing them into the routines you choose.</p>
-      <p>That guides how we write the software, too. We put each connection behind a small, replaceable adapter. We aim to send shared improvements upstream. And the rules about what happens in your home belong with you, on your server.</p>
+      <div class="project-strip"><!-- projects --></div>
+      <p>Someone wrote the code that gets a photo off your phone. Someone else made a sensor speak to a server. Others translated menus, tested fixes on obscure devices and answered the forum question that got you through a Sunday afternoon.</p>
+      <p class="question">Every one of those contributions gives us something to build on.</p>
+      <ul class="principles">
+        <li><i data-icon="plug" data-size="32"></i><div><strong>Connect to what works.</strong> Let Immich organize the photos and Home Assistant talk to the lights. Dayside brings them into the routines you choose.</div></li>
+        <li><i data-icon="code" data-size="32"></i><div><strong>Keep the pieces replaceable.</strong> We put each connection behind a small adapter so you can change tools as your needs change.</div></li>
+        <li><i data-icon="heart" data-size="32"></i><div><strong>Give back.</strong> When a fix could benefit everyone using a project, we aim to send it upstream.</div></li>
+      </ul>
+    </section>
+    <section class="essay-copy invitation">
       <h2>What would you build?</h2>
-      <p>Think about the last week. Pick one moment you’d like to have more often. Who was there? What was happening? What do you already have in the house that could help make it happen again?</p>
+      <p>Think of a goal that keeps getting pushed to tomorrow. When in your day could you take one small step toward it? What could your home put within reach at that moment?</p>
       <p class="question">Start there.</p>
       <div class="actions"><a class="button primary" href="/#areas">Explore Dayside Station</a><a class="button" href="https://demo.daysidestation.dev">Try the demo</a></div>
     </section>
