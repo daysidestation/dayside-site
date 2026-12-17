@@ -689,3 +689,13 @@ html:not(.js) .lp-panel[hidden] > * { opacity: 1; }
   .reading img { width: 100px; }
   .reading :is(blockquote, figcaption) { align-self: center; }
 }
+
+/* Screen time and attention */
+.attention { max-width: 960px; margin: var(--space-8) auto; }
+.attention > :is(h2, p) { max-width: 650px; margin-inline: auto; }
+.attention-uses { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6) var(--space-7); margin: var(--space-7) auto; }
+.attention-uses article { border-top: 2px solid var(--green-100); padding-top: var(--space-5); }
+.attention-uses svg { color: var(--accent); margin-bottom: var(--space-2); }
+.attention-uses p { margin-bottom: 0; }
+.attention-close { border-left: 4px solid var(--brand-sun-yellow); padding-left: var(--space-5); font: 600 var(--step-1)/1.45 var(--font-display); }
+@media (max-width: 660px) { .attention-uses { grid-template-columns: 1fr; } }
