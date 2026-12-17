@@ -200,6 +200,7 @@ function renderHardware(data) {
       <a href="/#areas">What it does</a>
       <a href="/#how">How it works</a>
       <!-- who -->
+      <a href="/philosophy/">Why Dayside</a>
       <a href="/hardware/" aria-current="page">Hardware</a>
       <a href="https://github.com/daysidestation/dayside-station">GitHub</a>
     </nav>
@@ -468,6 +469,15 @@ const MARKS = '\n    <p class="foot-marks">Plex and Plex Media Server are tradem
 const FOOTER = homeSrc.slice(homeSrc.indexOf('<footer'), homeSrc.indexOf('</footer>') + '</footer>'.length);
 const NAV = homeSrc.slice(homeSrc.indexOf('<header class="nav">'), homeSrc.indexOf('</header>') + '</header>'.length)
   .replace(/href="#/g, 'href="/#');
+// Use the same drawing for the standalone download and the chapter links.
+const pyramid = fs.readFileSync(path.join(root, 'assets/self-hosting.svg'), 'utf8')
+  .replace(/<g data-tier="([a-z]+)">([\s\S]*?)<\/g>/g, '<a href="#$1" data-tier="$1">$2</a>');
+const essay = fs.readFileSync(path.join(root, 'philosophy.html'), 'utf8')
+  .replace('<!-- nav -->', () => NAV.replace('href="/philosophy/"', 'href="/philosophy/" aria-current="page"'))
+  .replace('<!-- pyramid -->', () => pyramid)
+  .replace('<!-- footer -->', () => FOOTER);
+fs.mkdirSync(path.join(out, 'philosophy'), { recursive: true });
+fs.writeFileSync(path.join(out, 'philosophy/index.html'), essay);
 for (const a of AUDIENCES) {
   const html = renderLanding(a, {
     rows: FEATURE ? [...ROWS, { label: FEATURE.label, cards: [{ ...FEATURE, for: forOf.get(FEATURE.id) }] }] : ROWS, card: CARDS.find(c => c.id === a.id), ctx: landingCtx, site: SITE, sunrise: SUNRISE,
@@ -496,7 +506,7 @@ const lastmod = f => {
   } catch {}
   return fs.statSync(path.join(root, f)).mtime.toISOString().slice(0, 10);
 };
-const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ...AUDIENCES.map(a => [pageUrl(a.id), `audiences/${a.id}.yml`]), ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html'], ['/support', 'support.html']];
+const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ['/philosophy/', 'philosophy.html'], ...AUDIENCES.map(a => [pageUrl(a.id), `audiences/${a.id}.yml`]), ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html'], ['/support', 'support.html']];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}

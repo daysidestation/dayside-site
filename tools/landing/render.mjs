@@ -330,6 +330,7 @@ export function renderLanding(a, { rows, card, ctx, icon, site, sunrise, nav, fo
     ${switcher}
     <h1>${esc(a.headline)}</h1>
     <p class="lp-intro"><b>Dayside Station</b> is an open-source operating system for your household and lifestyle, running on your own server. ${esc(a.intro)}</p>
+    ${a.id === 'selfhosters' ? '<p><a href="/philosophy/">What comes after self-hosting? →</a></p>' : ''}
     <div class="lp-cta"><a class="button primary" href="#follow">Follow the project</a><a class="button" href="https://demo.daysidestation.dev">Try the demo</a></div>
     <p class="lp-status"><strong>In development.</strong> First release planned for 2027.</p>
   </div>${a.art ? `<div class="lp-art"><img src="/assets/areas/${esc(a.art)}.svg" alt="" width="360" height="168"></div>` : ''}</div></section>
