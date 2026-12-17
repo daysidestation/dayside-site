@@ -531,7 +531,7 @@ html:not(.js) .lp-panel[hidden] > * { opacity: 1; }
 .essay .question { font-size: var(--step-3); line-height: 1.2; margin: var(--space-5) 0; }
 .essay h2 { font-size: var(--step-4); line-height: 1.1; margin: var(--space-8) 0 var(--space-5); }
 .essay h3 { font-size: var(--step-2); line-height: 1.2; margin: 0; }
-.essay p:not(.question, .eyebrow) { line-height: 1.75; color: var(--strong); }
+.essay p:not(.question, .eyebrow, blockquote p) { line-height: 1.75; color: var(--strong); }
 .pyramid { grid-area: 1 / 2 / 3 / 3; align-self: start; position: sticky; top: calc(var(--nav-h) + var(--space-6)); margin: 0; text-align: center; }
 .pyramid svg { display: block; width: 100%; height: auto; max-height: 65vh; }
 .pyramid figcaption { font-size: var(--step--1); color: var(--muted); margin-top: var(--space-3); }
@@ -592,7 +592,6 @@ html:not(.js) .lp-panel[hidden] > * { opacity: 1; }
 .freedom-grid h3 { margin: var(--space-3) 0; }
 .freedom-grid ul, .principles { list-style: none; padding: 0; margin-bottom: 0; }
 .freedom-grid li { padding: var(--space-3) 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
-.freedoms .question { max-width: 680px; margin-inline: auto; }
 .project-strip { display: flex; gap: var(--space-5); justify-content: center; flex-wrap: wrap; padding-block: var(--space-5); }
 .project-strip img { object-fit: contain; height: 38px; }
 .principles li { display: flex; gap: var(--space-4); border-top: 1px solid var(--line-strong); padding-block: var(--space-5); }
@@ -671,4 +670,17 @@ html:not(.js) .lp-panel[hidden] > * { opacity: 1; }
   .previews img { max-width: 280px; max-height: 140px; }
   .guide-head, .previews, .guide-end { margin-top: var(--space-7); }
   .guide-head h1 { font-size: var(--step-4); }
+}
+
+/* Primary sources in the essay */
+.reading { display: grid; grid-template-columns: 132px 1fr; gap: var(--space-3) var(--space-6); align-items: center; text-align: left; max-width: 780px; margin: var(--space-8) auto; padding-block: var(--space-6); border-block: 1px solid var(--line-strong); }
+.reading img { grid-row: span 2; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 25%; border-radius: 50%; }
+.reading blockquote { margin: 0; align-self: end; }
+.reading blockquote p { margin: 0; color: var(--green-900); font: italic var(--step-3)/1.18 var(--font-support); }
+.reading figcaption { align-self: start; font-size: var(--step--1); }
+.reading strong { display: block; font: 600 var(--step-0)/1.5 var(--font-display); }
+@media (max-width: 560px) {
+  .reading { display: flex; flex-direction: column; text-align: center; }
+  .reading img { width: 100px; }
+  .reading :is(blockquote, figcaption) { align-self: center; }
 }
