@@ -294,7 +294,7 @@ export function renderLanding(a, { rows, card, ctx, icon, site, sunrise, nav, fo
   const url = `${site}${pageUrl(a.id)}`;
   const switcher = `<div class="lp-switch"><button type="button" class="lp-brand" aria-expanded="false" aria-controls="lp-switch-menu"><img src="/assets/logo.svg" alt="" width="28" height="28">Dayside Station <span>for ${esc(a.for)}</span><i data-icon="chevron-down" data-size="16" class="lp-brand-chev"></i></button>
       <div class="lp-switch-menu" id="lp-switch-menu" hidden>
-        <a class="lp-switch-home" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24">Dayside Station<small>Everything it does</small></a>
+        <a class="lp-switch-home" href="/what/"><img src="/assets/logo.svg" alt="" width="24" height="24">Dayside Station<small>Everything it does</small></a>
         ${rows.map(r => `<p class="who-label">${esc(r.label)}</p>${r.cards.map(c => `<a href="${pageUrl(c.id)}"${c.id === a.id ? ' aria-current="page"' : ''}><i data-icon="${esc(c.icon)}" data-size="20"></i><span>for ${esc(c.for)}</span>${c.id === a.id ? '<i data-icon="check" data-size="16" class="lp-switch-on"></i>' : ''}</a>`).join('')}`).join('')}
       </div></div>`;
   return `<!doctype html>

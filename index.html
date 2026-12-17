@@ -66,10 +66,10 @@
     <a class="brand" href="/"><img src="/assets/logo-lockup.svg" width="215" height="32" alt="Dayside Station"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i data-icon="menu-2" data-size="24"></i></button>
     <nav id="site-nav" aria-label="Main">
-      <a href="#areas"><strong>What</strong> it does</a>
+      <a href="/what/"><strong>What</strong> it does</a>
       <a href="/philosophy/"><strong>Why</strong> Dayside</a>
       <!-- who -->
-      <a href="#how"><strong>How</strong> it works</a>
+      <a href="/how/"><strong>How</strong> it works</a>
       <a href="/hardware/" title="Hardware, room by room"><strong>Where</strong> it goes</a>
     </nav>
   </header>
@@ -85,14 +85,14 @@
       </div>
       <!-- Icons: Tabler Icons, MIT License, https://tabler.io/icons -->
       <nav class="domains" aria-label="What it does">
-          <a class="domain" href="#media"><i data-icon="movie" data-size="32"></i><span>Media</span></a>
-          <a class="domain" href="#wellness"><i data-icon="heartbeat" data-size="32"></i><span>Wellness</span></a>
-          <a class="domain" href="#learning"><i data-icon="school" data-size="32"></i><span>Learning</span></a>
-          <a class="domain" href="#personal"><i data-icon="notebook" data-size="32"></i><span>Personal</span></a>
-          <a class="domain" href="#household"><i data-icon="home" data-size="32"></i><span>Household</span></a>
-          <a class="domain" href="#finance"><i data-icon="wallet" data-size="32"></i><span>Finance</span></a>
-          <a class="domain" href="#play"><i data-icon="device-gamepad-2" data-size="32"></i><span>Play</span></a>
-          <a class="domain" href="#news"><i data-icon="news" data-size="32"></i><span>News</span></a>
+          <a class="domain" id="media" href="/what/#media"><i data-icon="movie" data-size="32"></i><span>Media</span></a>
+          <a class="domain" id="wellness" href="/what/#wellness"><i data-icon="heartbeat" data-size="32"></i><span>Wellness</span></a>
+          <a class="domain" id="learning" href="/what/#learning"><i data-icon="school" data-size="32"></i><span>Learning</span></a>
+          <a class="domain" id="personal" href="/what/#personal"><i data-icon="notebook" data-size="32"></i><span>Personal</span></a>
+          <a class="domain" id="household" href="/what/#household"><i data-icon="home" data-size="32"></i><span>Household</span></a>
+          <a class="domain" id="finance" href="/what/#finance"><i data-icon="wallet" data-size="32"></i><span>Finance</span></a>
+          <a class="domain" id="play" href="/what/#play"><i data-icon="device-gamepad-2" data-size="32"></i><span>Play</span></a>
+          <a class="domain" id="news" href="/what/#news"><i data-icon="news" data-size="32"></i><span>News</span></a>
       </nav>
       <figure class="stage">
         <!-- The logo's sun, centred on the top edge of the screen and passing behind it (decoration). -->
@@ -105,93 +105,43 @@
       </figure>
     </section>
 
-    <section id="areas" class="areas">
-      <h2>Start anywhere</h2>
-      <div class="bento">
-        <article id="media" class="tile wide">
-          <img src="assets/areas/media.svg" alt="Family photos advance while the same song keeps playing." loading="lazy">
-          <h3>Media</h3>
-          <p>Keep a favorite record playing as you flip through a photo album. Send a show to the TV or a playlist to a speaker.</p>
-        </article>
-        <article id="wellness" class="tile tall">
-          <img src="assets/areas/wellness.svg" alt="A rider watches a TV from an exercise bike. Playback pauses below the heart-rate target." loading="lazy">
-          <h3>Wellness</h3>
-          <p>Watch your show while you ride. If your heart rate drops below the target, playback pauses until you're back in zone.</p>
-        </article>
-        <article id="learning" class="tile">
-          <img src="assets/areas/learning.svg" alt="A paper answer card is read, graded, and a receipt is printed." loading="lazy">
-          <h3>Learning</h3>
-          <p>Feed a marked answer sheet into a reader and get a graded receipt. Practice piano over MIDI.</p>
-        </article>
-        <article id="personal" class="tile">
-          <img src="assets/areas/personal.svg" alt="A daily map with a library stop, a calendar entry and a journal voice memo." loading="lazy">
-          <h3>Personal</h3>
-          <p>See where you went, what was on your calendar, and what you said in a voice memo.</p>
-        </article>
-        <article id="household" class="tile">
-          <img src="assets/areas/household.svg" alt="A phone rings the living-room TV." loading="lazy">
-          <h3>Household</h3>
-          <p>Call the living room from your phone. Someone can answer on the TV.</p>
-        </article>
-        <article id="finance" class="tile">
-          <img src="assets/areas/money.svg" alt="A kiosk budget chart shows what is left this month." loading="lazy">
-          <h3>Finance</h3>
-          <p>Put the monthly budget on a kiosk: what's left, and how many days it has to last.</p>
-        </article>
-        <article id="play" class="tile wide">
-          <img src="assets/areas/games.svg" alt="A host picks a clue on a phone while the board shows on the TV." loading="lazy">
-          <h3>Play</h3>
-          <p>Pick the next clue on your phone while everyone sees the board on TV.</p>
-        </article>
-        <article id="news" class="tile wide">
-          <img src="assets/areas/morning-paper.svg" alt="A thermal printer prints a morning edition." loading="lazy">
-          <h3>News</h3>
-          <p>Print a morning edition from the news you follow and the shape of your day.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- setups -->
-
-    <section id="how" class="how">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li>
-          <div class="step-head"><span class="num">1</span><i data-icon="server-2" data-size="44" class="step-icon"></i></div>
-          <h3>Run it on your own server</h3>
-          <p>Dayside Station runs in Docker on a mini PC or home server. You don't need a cloud account to use it. Your records stay in your house, in plain files you can read, edit and back up.</p>
-        </li>
-        <li>
-          <div class="step-head"><span class="num">2</span><i data-icon="plug-connected" data-size="44" class="step-icon"></i></div>
-          <h3>Connect what you already have</h3>
-          <p>Media servers, photo libraries, calendars, fitness sensors, printers, a MIDI piano. Start in a browser and add screens and devices as you go.</p>
-        </li>
-        <li>
-          <div class="step-head"><span class="num">3</span><i data-icon="calendar-repeat" data-size="44" class="step-icon"></i></div>
-          <h3>Set the household routines</h3>
-          <p>Decide what happens, when, and where. The morning paper prints at 6:30, the TV shows framed art when no one is watching, and your ride shows up in the day's log.</p>
-        </li>
-        <li>
-          <div class="step-head"><span class="num">4</span><i data-icon="compass" data-size="44" class="step-icon"></i></div>
-          <h3>Craft an intentional lifestyle</h3>
-          <p>You write the rules. Playlists, lessons and routines follow settings you chose, toward goals you set, so you can make the most of the one life you get.</p>
-        </li>
-      </ol>
-      <figure class="plan">
-        <img src="assets/household-floorplan.svg" loading="lazy"
-             alt="An example home network: a mini PC running Dayside Station, with TVs, kiosks, a MIDI relay, a kitchen scale and printer, a garage gym, a bedroom speaker bulb and outdoor cameras.">
-        <figcaption>An example installation, room by room.</figcaption>
-      </figure>
-    </section>
-
-    <a class="why-link" href="/philosophy/">
-      <img src="/assets/self-hosting.svg" width="600" height="478" loading="lazy" alt="">
-      <div><p class="eyebrow">Why Dayside</p>
-        <h2>Self-hosting, self-actualized.</h2>
-        <p>You built a server. What kind of life will you build with it?</p>
-        <strong>Explore the self-hosting pyramid →</strong>
-      </div>
-    </a>
+    <nav class="previews" aria-label="Explore Dayside Station">
+      <a id="areas" href="/what/">
+        <img src="/assets/areas/wellness.svg" width="360" height="168" alt="" loading="lazy">
+        <div><p class="eyebrow">What it does</p>
+          <h2>Give everyday routines a little help</h2>
+          <p>Let your workout control a show, follow a score at the piano or print a morning paper.</p>
+          <strong>Explore all eight areas →</strong></div>
+      </a>
+      <a href="/philosophy/">
+        <img src="/assets/self-hosting.svg" width="600" height="534" alt="" loading="lazy">
+        <div><p class="eyebrow">Why Dayside</p>
+          <h2>Self-hosting, self-actualized.</h2>
+          <p>You built a server. What kind of life will you build with it?</p>
+          <strong>Explore the self-hosting pyramid →</strong></div>
+      </a>
+      <a id="setups" href="/for/">
+        <img src="/assets/areas/games.svg" width="360" height="168" alt="" loading="lazy">
+        <div><p class="eyebrow">Who it’s for</p>
+          <h2>Find a setup like yours</h2>
+          <p>See how a solo learner, a family with kids or someone with a home server can get started.</p>
+          <strong>Browse the guides →</strong></div>
+      </a>
+      <a id="how" href="/how/">
+        <img src="/assets/areas/household.svg" width="360" height="168" alt="" loading="lazy">
+        <div><p class="eyebrow">How it works</p>
+          <h2>Connect the pieces you already have</h2>
+          <p>Follow a reading from a sensor through a household rule to the screen in front of you.</p>
+          <strong>Follow a routine →</strong></div>
+      </a>
+      <a href="/hardware/">
+        <img src="/assets/household-floorplan.svg" alt="" loading="lazy">
+        <div><p class="eyebrow">Where it goes</p>
+          <h2>Hardware, room by room</h2>
+          <p>See what goes by the TV, in the kitchen or next to the piano, and what you can leave out.</p>
+          <strong>Browse the hardware →</strong></div>
+      </a>
+    </nav>
 
     <!-- exits -->
   </main>

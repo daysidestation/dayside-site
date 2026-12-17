@@ -24,3 +24,11 @@ test('project marks are local and the shareable drawing stands alone', () => {
     assert.ok(diagram.includes(asset));
   }
 });
+
+test('the stack follows the logo palette with a rotating sun above a fixed earth', () => {
+  const fills = [...svg.matchAll(/data-tier="\w+">\s*<path fill="(#[\dA-F]+)"/g)];
+  assert.deepEqual(fills.map(match => match[1]), ['#8FCDF4', '#2F8A4E', '#1E6B3A', '#FFAE1A']);
+  assert.match(svg, /prefers-reduced-motion: no-preference/);
+  assert.match(svg, /summit-spin 60s linear infinite/);
+  assert.match(svg, /class="sunrise-rays".*<\/g>.*clip-path="url\(#summit-earth\)"/);
+});

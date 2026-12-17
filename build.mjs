@@ -468,6 +468,40 @@ const essay = fs.readFileSync(path.join(root, 'philosophy.html'), 'utf8')
   .replace('<!-- footer -->', () => FOOTER);
 fs.mkdirSync(path.join(out, 'philosophy'), { recursive: true });
 fs.writeFileSync(path.join(out, 'philosophy/index.html'), essay);
+const guides = [
+  ['what', 'What it does', 'Explore eight ways Dayside Station connects media, wellness, learning, personal records, household routines, finance, games and news.'],
+  ['how', 'How it works', 'Follow a heart-rate reading from a bike to a TV and see how a Dayside Station server connects devices and household rules.'],
+  ['for', 'Who it’s for', 'Find a Dayside Station setup for your household, interests and home server.'],
+];
+for (const [slug, title, description] of guides) {
+  const url = `/${slug}/`;
+  const nav = NAV.replace(`href="${url}"`, `href="${url}" aria-current="page"`);
+  const body = fs.readFileSync(path.join(root, slug + '.html'), 'utf8');
+  fs.mkdirSync(path.join(out, slug), { recursive: true });
+  fs.writeFileSync(path.join(out, slug, 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title} · Dayside Station</title>
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="${SITE}${url}">
+  <meta property="og:title" content="${title} · Dayside Station">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${SITE}${url}">
+  <meta property="og:image" content="${SITE}/assets/social/og.png">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/assets/nav.js" defer></script>
+</head>
+<body>
+  ${nav}
+  <main class="guide">${body}</main>
+  ${FOOTER}
+</body>
+</html>`);
+}
 for (const a of AUDIENCES) {
   const html = renderLanding(a, {
     rows: FEATURE ? [...ROWS, { label: FEATURE.label, cards: [{ ...FEATURE, for: forOf.get(FEATURE.id) }] }] : ROWS, card: CARDS.find(c => c.id === a.id), ctx: landingCtx, site: SITE, sunrise: SUNRISE,
@@ -498,7 +532,7 @@ const lastmod = f => {
   } catch {}
   return fs.statSync(path.join(root, f)).mtime.toISOString().slice(0, 10);
 };
-const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml'], ['/philosophy/', 'philosophy.html'], ...AUDIENCES.map(a => [pageUrl(a.id), `audiences/${a.id}.yml`]), ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html'], ['/support', 'support.html']];
+const urls = [['/', 'index.html'], ...guides.map(([slug]) => [`/${slug}/`, slug + '.html']), ['/hardware/', 'kits.yml'], ['/philosophy/', 'philosophy.html'], ...AUDIENCES.map(a => [pageUrl(a.id), `audiences/${a.id}.yml`]), ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html'], ['/support', 'support.html']];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}
