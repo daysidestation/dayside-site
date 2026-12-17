@@ -31,7 +31,8 @@ test('the stack replaces the lower hemisphere and the rays turn at one rpm', () 
   assert.match(svg, /prefers-reduced-motion: no-preference/);
   assert.match(svg, /summit-spin 60s linear infinite/);
   assert.doesNotMatch(svg, /summit-earth/);
-  assert.match(svg, /clip-path="url\(#purpose-horizon\)"/);
+  assert.doesNotMatch(svg, /clip-path|clipPath/);
+  assert.ok(svg.indexOf('class="summit"') < svg.indexOf('data-tier="agency"'));
 });
 
 test('the horizon is the Purpose baseline and the resting ray reaches the projected apex', () => {
@@ -39,7 +40,6 @@ test('the horizon is the Purpose baseline and the resting ray reaches the projec
   const [, x, y, scale] = svg.match(/translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)/).map(Number);
   assert.equal(x, (left + right) / 2);
   assert.equal(y, horizon);
-  assert.equal(Number(svg.match(/<rect[^>]+height="(\d+)"/)[1]), horizon);
   const [, startX, startY, width, dx, dy] = svg.match(/d="M(\d+) (\d+)h(\d+)l(\d+) (\d+)H/).map(Number);
   const apexY = startY - width / 2 * dy / dx;
   assert.equal(x, startX + width / 2);

@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 478" width="600" height="478" font-family="Gabarito, Arial, sans-serif" text-anchor="middle" font-size="28" font-weight="700" fill="#1D1F1C">
   <title>The self-hosting hierarchy of needs</title>
   <desc>From the foundation up, independence, sovereignty, agency and purpose. Dayside Station, CC BY 4.0.</desc>
-  <defs>
-    <clipPath id="purpose-horizon"><rect x="0" y="0" width="600" height="155"/></clipPath>
-  </defs>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .summit .sunrise-rays { transform-origin: 0 0; animation: summit-spin 60s linear infinite; }
@@ -12,7 +9,7 @@
   </style>
   <!-- The base sides rise 88 per 60 across, meeting at (300, 11 2/3).
        Each logo ray reaches 25 units. (155 - 11 2/3) / 25 = 86/15. -->
-  <g class="summit" clip-path="url(#purpose-horizon)" fill="#E4481C">
+  <g class="summit" fill="#E4481C">
     <g transform="translate(300 155) scale(5.7333333333)">
       <g class="sunrise-rays">
         <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(36.869897646)"/>
