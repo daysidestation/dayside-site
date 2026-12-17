@@ -1,18 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -56 600 534" width="600" height="534" font-family="Gabarito, Arial, sans-serif" text-anchor="middle" font-size="28" font-weight="700" fill="#1D1F1C">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 478" width="600" height="478" font-family="Gabarito, Arial, sans-serif" text-anchor="middle" font-size="28" font-weight="700" fill="#1D1F1C">
   <title>The self-hosting hierarchy of needs</title>
   <desc>From the foundation up, independence, sovereignty, agency and purpose. Dayside Station, CC BY 4.0.</desc>
-  <defs><clipPath id="summit-sun"><rect x="-60" y="-60" width="120" height="60"/></clipPath><clipPath id="summit-earth"><rect x="-60" y="1.25" width="120" height="60"/></clipPath></defs>
+  <defs>
+    <clipPath id="purpose-horizon"><rect x="0" y="0" width="600" height="155"/></clipPath>
+  </defs>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .summit .sunrise-rays { transform-origin: 0 0; animation: summit-spin 60s linear infinite; }
       @keyframes summit-spin { to { transform: rotate(360deg); } }
     }
   </style>
-  <g class="summit">
-    <g transform="translate(300 8) scale(2.3)"><g clip-path="url(#summit-sun)"><g class="sunrise-rays"><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(36.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(81.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(126.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(171.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(216.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(261.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(306.87)"/><path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" fill="#E4481C" transform="rotate(351.87)"/></g><path fill-rule="evenodd" fill="#FFAE1A" d="M-15,0 a15,15 0 1 0 30,0 a15,15 0 1 0 -30,0 Z M-5,0 a5,5 0 1 0 10,0 a5,5 0 1 0 -10,0 Z"/></g><g clip-path="url(#summit-earth)"><path d="M-25,0 a25,25 0 1 0 50,0 a25,25 0 1 0 -50,0 Z" fill="#8FCDF4"/><path d="M-20,0 a20,20 0 1 0 40,0 a20,20 0 1 0 -40,0 Z" fill="#2F8A4E"/><path d="M-10,0 a10,10 0 1 0 20,0 a10,10 0 1 0 -20,0 Z" fill="#1E6B3A"/></g></g>
-    <g fill="none" stroke="#12425C" stroke-width="3" stroke-linecap="round">
-    <path d="M106 123q14-5 24 9 6-17 23-16M159 82q9-2 15 6 5-10 14-10M426 156q12-13 27-6 1-17 16-24"/>
-  </g>
+  <!-- The base sides rise 88 per 60 across, meeting at (300, 11 2/3).
+       Each logo ray reaches 25 units. (155 - 11 2/3) / 25 = 86/15. -->
+  <g class="summit" clip-path="url(#purpose-horizon)" fill="#E4481C">
+    <g transform="translate(300 155) scale(5.7333333333)">
+      <g class="sunrise-rays">
+        <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(36.869897646)"/>
+        <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(81.869897646)"/>
+        <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(126.869897646)"/>
+        <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(171.869897646)"/>
+        <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(216.869897646)"/>
+        <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(261.869897646)"/>
+        <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(306.869897646)"/>
+        <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(351.869897646)"/>
+      </g>
+    </g>
   </g>
   <g data-tier="independence">
     <path fill="#8FCDF4" d="M70 349h460l60 88H10Z"/>
@@ -30,9 +42,9 @@
     <text x="300" y="228" fill="#FFFFFF" font-size="21" font-weight="400">Shape your environment</text>
   </g>
   <g data-tier="purpose">
-    <path fill="#FFAE1A" d="M258 73h84l56 82H202Z"/>
-    <text x="300" y="117">Purpose</text>
-    <text x="300" y="142" font-size="20" font-weight="400">Design your life</text>
+    <path fill="#FFAE1A" d="M202 155L229 106A86 86 0 0 1 371 106L398 155Z"/>
+    <text x="300" y="115">Purpose</text>
+    <text x="300" y="141" font-size="20" font-weight="400">Design your life</text>
   </g>
   <text x="300" y="465" fill="#55524D" font-size="16" font-weight="400">daysidestation.dev/philosophy/  ·  CC BY 4.0</text>
 </svg>

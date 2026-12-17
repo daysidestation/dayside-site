@@ -565,12 +565,12 @@ html:not(.js) .lp-panel[hidden] > * { opacity: 1; }
 .pyramid[data-stage="independence"] svg { transform: translateY(-22%); }
 .pyramid[data-stage="sovereignty"] svg { transform: translateY(-12%); }
 .pyramid[data-stage="agency"] svg { transform: translateY(-3%); }
-.summit-name { display: none; }
+.summit-name { display: none; font: 800 var(--step-1)/1 var(--font-display); }
 .pyramid[data-stage="purpose"] .summit-name { display: flex; justify-content: center; margin-top: var(--space-2); }
 .pyramid[data-stage="purpose"] svg > text { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .pyramid svg { transition: transform .32s ease; }
-  .pyramid .shelf, .pyramid [aria-current], .pyramid[data-stage="purpose"] .summit, .summit-name { animation: emerge .32s ease-out; }
+  .pyramid .shelf, .pyramid [aria-current], .summit-name { animation: emerge .32s ease-out; }
   @keyframes emerge { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
 }
 
@@ -614,7 +614,7 @@ html:not(.js) .lp-panel[hidden] > * { opacity: 1; }
   .chapter-steps a[aria-current] span { display: inline; padding-left: var(--space-1); }
   .ascent:has([data-stage]) + .mobile-download { display: block; text-align: center; font-size: var(--step--1); }
   .pyramid[data-stage="purpose"] .summit-name { position: absolute; display: flex; inset: auto 0 44px; margin: 0; }
-  .summit-name img { width: 120px; height: 18px; }
+  .summit-name { font-size: var(--step-0); }
   .pyramid .tier-tip { display: none; }
 
   .chapters section { scroll-margin-top: calc(min(32svh, 72vw) + 54px); }

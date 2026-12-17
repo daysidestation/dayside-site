@@ -25,12 +25,32 @@ test('project marks are local and the shareable drawing stands alone', () => {
   }
 });
 
-test('the stack follows the logo palette with a rotating sun above a fixed earth', () => {
+test('the stack replaces the lower hemisphere and the rays turn at one rpm', () => {
   const fills = [...svg.matchAll(/data-tier="\w+">\s*<path fill="(#[\dA-F]+)"/g)];
   assert.deepEqual(fills.map(match => match[1]), ['#8FCDF4', '#2F8A4E', '#1E6B3A', '#FFAE1A']);
   assert.match(svg, /prefers-reduced-motion: no-preference/);
   assert.match(svg, /summit-spin 60s linear infinite/);
-  assert.match(svg, /class="sunrise-rays".*<\/g>.*clip-path="url\(#summit-earth\)"/);
+  assert.doesNotMatch(svg, /summit-earth/);
+  assert.match(svg, /clip-path="url\(#purpose-horizon\)"/);
+});
+
+test('the horizon is the Purpose baseline and the resting ray reaches the projected apex', () => {
+  const [, left, horizon, right] = svg.match(/data-tier="purpose">\s*<path[^>]+ d="M(\d+) (\d+).*L(\d+) \d+Z"/).map(Number);
+  const [, x, y, scale] = svg.match(/translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)/).map(Number);
+  assert.equal(x, (left + right) / 2);
+  assert.equal(y, horizon);
+  assert.equal(Number(svg.match(/<rect[^>]+height="(\d+)"/)[1]), horizon);
+  const [, startX, startY, width, dx, dy] = svg.match(/d="M(\d+) (\d+)h(\d+)l(\d+) (\d+)H/).map(Number);
+  const apexY = startY - width / 2 * dy / dx;
+  assert.equal(x, startX + width / 2);
+  const tips = [...svg.matchAll(/L(\d+),(\d+) L10,20.*?rotate\(([\d.]+)\)/g)].map(([, a, b, angle]) => {
+    const radians = Number(angle) * Math.PI / 180;
+    return [x + scale * (a * Math.cos(radians) - b * Math.sin(radians)),
+      y + scale * (a * Math.sin(radians) + b * Math.cos(radians))];
+  });
+  assert.equal(tips.length, 8);
+  const [tipX, tipY] = tips.sort((a, b) => a[1] - b[1])[0];
+  assert.ok(Math.abs(tipX - x) < 0.001 && Math.abs(tipY - apexY) < 0.001);
 });
 
 test('self-hosted products and protocols are kept separate from open-source credits', () => {
