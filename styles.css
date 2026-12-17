@@ -592,7 +592,12 @@ html:not(.js) .lp-panel[hidden] > * { opacity: 1; }
 .freedom-grid h3 { margin: var(--space-3) 0; }
 .freedom-grid ul, .principles { list-style: none; padding: 0; margin-bottom: 0; }
 .freedom-grid li { padding: var(--space-3) 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
-.project-strip { display: flex; gap: var(--space-5); justify-content: center; flex-wrap: wrap; padding-block: var(--space-5); }
+.project-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5) var(--space-2); padding-block: var(--space-5); }
+.project-strip a { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; font: 600 var(--step--1)/1.35 var(--font-display); }
+.api-credit > div { display: flex; align-items: center; gap: var(--space-5); }
+.api-credit img { flex: none; }
+.api-credit > div p { margin: 0; }
+@media (max-width: 560px) { .project-strip { grid-template-columns: repeat(2, 1fr); } }
 .project-strip img { object-fit: contain; height: 38px; }
 .principles li { display: flex; gap: var(--space-4); border-top: 1px solid var(--line-strong); padding-block: var(--space-5); }
 .principles svg { color: var(--accent); }

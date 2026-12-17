@@ -32,3 +32,11 @@ test('the stack follows the logo palette with a rotating sun above a fixed earth
   assert.match(svg, /summit-spin 60s linear infinite/);
   assert.match(svg, /class="sunrise-rays".*<\/g>.*clip-path="url\(#summit-earth\)"/);
 });
+
+test('self-hosted products and protocols are kept separate from open-source credits', () => {
+  const credits = projectStrip();
+  assert.match(diagram, /plex\.png/);
+  assert.doesNotMatch(credits, /plex\.png|mqtt\.png/);
+  assert.match(credits, /github.com\/home-assistant\/core/);
+  assert.match(essay, /developer\.plex\.tv\/pms/);
+});

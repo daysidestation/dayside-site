@@ -22,7 +22,20 @@ export function illustratePyramid(svg) {
     .replace('</svg>', shelves + '</svg>');
 }
 
+// A separate, explicit list keeps protocols, products and umbrella brands
+// in the self-hosting diagram from automatically becoming FOSS credits.
+const repositories = [
+  ['linux', 'Linux kernel', 'torvalds/linux'],
+  ['immich', 'Immich', 'immich-app/immich'],
+  ['jellyfin', 'Jellyfin', 'jellyfin/jellyfin'],
+  ['nextcloud', 'Nextcloud Server', 'nextcloud/server'],
+  ['audiobookshelf', 'Audiobookshelf', 'advplyr/audiobookshelf'],
+  ['home-assistant', 'Home Assistant Core', 'home-assistant/core'],
+  ['esphome', 'ESPHome', 'esphome/esphome'],
+  ['node-red', 'Node-RED', 'node-red/node-red'],
+];
+
 export function projectStrip() {
-  return Object.values(projects).flat().map(([file, name]) =>
-    `<img src="/assets/projects/${file}.png" loading="lazy" width="38" height="38" alt="${name}" title="${name}">`).join('');
+  return repositories.map(([file, name, repo]) =>
+    `<a href="https://github.com/${repo}"><img src="/assets/projects/${file}.png" loading="lazy" width="38" height="38" alt="">${name}</a>`).join('');
 }
