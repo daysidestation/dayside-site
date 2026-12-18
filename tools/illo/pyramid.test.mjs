@@ -60,3 +60,9 @@ test('self-hosted products and protocols are kept separate from open-source cred
   assert.match(credits, /github.com\/home-assistant\/core/);
   assert.match(essay, /developer\.plex\.tv\/pms/);
 });
+
+test('paper backs the gaps between the rays and the tiers without masking the outer rays', () => {
+  const back = svg.indexOf('class="stack-backing"');
+  assert.ok(svg.indexOf('class="sunrise-rays"') < back && back < svg.indexOf('data-tier='));
+  assert.match(svg, /class="stack-backing" fill="#FAF8F3" d="M202 155H398L402 161/);
+});

@@ -22,6 +22,8 @@
         <path d="M5,0 L15,0 L15,20 L10,20 A5,5 0 0 1 5,15 Z" transform="rotate(351.869897646)"/>
       </g>
     </g>
+    <!-- Back the stack only. Rays beyond the sloping edges stay visible. -->
+    <path class="stack-backing" fill="#FAF8F3" d="M202 155H398L402 161L462 249L466 255L526 343L530 349L590 437H10L70 349L74 343L134 255L138 249L198 161Z"/>
   </g>
   <g data-tier="independence">
     <path fill="#8FCDF4" d="M70 349h460l60 88H10Z"/>
