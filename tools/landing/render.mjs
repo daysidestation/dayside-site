@@ -1,3 +1,4 @@
+import { relatedReading } from './research.mjs';
 // tools/landing/render.mjs
 // Audience landing pages (/for/<id>/): one YAML file per audience in audiences/, rendered to a
 // cold-start page with features, a how-it-works diagram, kits and questions. Also renders the
@@ -363,6 +364,7 @@ export function renderLanding(a, { rows, card, ctx, icon, site, sunrise, nav, fo
   <div class="lp-faq">${a.faq.map(q => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div>
   <div class="lp-about"><img src="/assets/logo-lockup-stacked.svg" alt="Dayside Station" width="160" height="84"><p><b>Dayside Station</b> runs your household and lifestyle from your own server: media, health, learning, money, the news and the home itself, with rules you write. Open source and self-hosted. <a href="/">See everything it does →</a></p></div>
   </div>
+  ${relatedReading(a.id)}
   <div id="follow">${exits}</div>
   </main>
   ${footer}

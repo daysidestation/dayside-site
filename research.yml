@@ -1,0 +1,133 @@
+- topic: Intentional living
+  question: Where do our priorities show up?
+  works:
+    - id: christensen
+      title: How Will You Measure Your Life?
+      author: Clayton M. Christensen
+      publication: Harvard Business Review · 2010
+      kind: Management essay
+      portrait: research/Clayton_Christensen_World_Economic_Forum_2013.jpg
+      source: https://hbr.org/2010/07/how-will-you-measure-your-life
+      idea: Work often rewards us immediately. Investing time in a relationship can take years to show a return. Christensen asks what our daily allocation of time and energy reveals about the life we are building.
+      design: A calendar tells you what you planned. The Life view can put your calendar beside a record of where you went and a note in your own words. What received your time this week?
+      guide: lifeloggers
+    - id: thoreau
+      title: Walden
+      author: Henry David Thoreau
+      publication: Where I Lived, and What I Lived For · 1854
+      kind: Personal essay
+      portrait: portraits/thoreau.jpg
+      page: Walden_Thoreau.jpg
+      source: https://www.gutenberg.org/files/205/205-h/205-h.htm#chap03
+      idea: Thoreau describes changing his surroundings to discover which parts of daily life were essential to him. His account invites a small experiment. What would you leave out?
+      design: Choose the sources for a printed morning paper. Leave out the subjects that can wait. When the page ends, breakfast can continue without a feed.
+      guide: solo
+- topic: Household culture
+  question: How does a routine become a tradition?
+  works:
+    - id: swidler
+      title: 'Culture in Action: Symbols and Strategies'
+      author: Ann Swidler
+      publication: American Sociological Review · 1986
+      kind: Sociological theory
+      icon: tools
+      source: https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Culture_and_Identity/Swidler-1986.pdf
+      idea: Swidler describes culture as a repertoire of familiar ways to act. Two households can value music equally and have very different ways to make practice part of the day.
+      design: Keep the score at the piano, remember the last drill and let the player pick up where they stopped. Those small details make it easier to get started.
+      guide: music
+    - id: rituals
+      title: 'A Review of 50 Years of Research on Naturally Occurring Family Routines and Rituals: Cause for Celebration?'
+      author: Barbara H. Fiese and colleagues
+      publication: Journal of Family Psychology · 2002
+      kind: Literature review
+      icon: calendar-repeat
+      source: https://pubmed.ncbi.nlm.nih.gov/12561283/
+      idea: A routine coordinates what people do. A ritual carries meaning for the people involved. The authors found links with family functioning, while noting that the studies varied in how they measured these practices.
+      design: A TV can show a family album between episodes. Only the people watching can turn that pause into a tradition of telling stories.
+      guide: families
+    - id: finch
+      title: Displaying Families
+      author: Janet Finch
+      publication: Sociology · 2007
+      kind: Sociological theory
+      icon: photo
+      source: https://doi.org/10.1177/0038038507072284
+      idea: Finch asks how people communicate to one another and to others that a relationship counts as family. Everyday gestures can make those ties visible.
+      design: A note celebrating someone’s accomplishment on the living-room TV is one way to say that their effort matters to the people around them.
+      guide: media
+- topic: Agency and self-mastery
+  question: Can a limit help us keep a promise to ourselves?
+  works:
+    - id: temptation
+      title: 'Holding the Hunger Games Hostage at the Gym: An Evaluation of Temptation Bundling'
+      author: Katherine L. Milkman, Julia A. Minson and Kevin G. Volpp
+      publication: Management Science · 2014
+      kind: Randomized field experiment
+      icon: headphones
+      source: https://pubmed.ncbi.nlm.nih.gov/25843979/
+      idea: Participants who could listen to selected audiobooks only at the gym initially visited 51% more often than the control group. The effect faded over time, especially after Thanksgiving.
+      design: Save a favorite show for a ride and choose whether a heart-rate target controls playback. The study tested audiobook access at a gym. How well a heart-rate rule works at home is a separate question.
+      guide: fitness
+- topic: The digital environment
+  question: How does a device find a place in a home?
+  works:
+    - id: domestication
+      title: 'From Audiences to Consumers: The Household and the Consumption of Communication and Information Technologies'
+      author: Roger Silverstone
+      publication: European Journal of Communication · 1991
+      kind: Sociological theory
+      icon: device-tv
+      source: https://doi.org/10.1177/0267323191006002002
+      idea: Silverstone places television viewing within the household’s routines, relationships and ideas about appropriate use. Where the screen sits and who shares it help explain what it means.
+      design: Give each screen its own role. The same server can put artwork in the living room and a shared agenda in the kitchen.
+      guide: automation
+- topic: Attention and presence
+  question: What deserves the next few minutes?
+  works:
+    - id: attention
+      title: The Principles of Psychology
+      author: William James
+      publication: Volume I · Chapter XI, Attention · 1890
+      kind: Psychology classic
+      portrait: portraits/james.jpg
+      page: james-title.jpg
+      source: https://www.gutenberg.org/files/57628/57628-h/57628-h.htm#Page_402
+      idea: James describes how interest guides selection. A room holds far more sights and sounds than any person can attend to. What we notice shapes our experience of being there.
+      design: A screen above the keys shows the score and waits for the next note. The player can concentrate on a difficult passage without opening a phone.
+      guide: music
+- topic: Stewardship and authority
+  question: Who gets to decide how the house works?
+  works:
+    - id: control
+      title: 'Who’s In Control? Interactions In Multi-User Smart Homes'
+      author: Christine Geeng and Franziska Roesner
+      publication: ACM CHI · 2019
+      kind: Mixed-methods study
+      icon: home
+      source: https://homes.cs.washington.edu/~franzi/pdf/geeng-smarthomes-chi19.pdf
+      idea: In interviews and experience sampling with 18 participants, the researchers found that installers had considerable influence over device selection, control and repairs. The sample leaned toward the people who introduced the technology.
+      design: A parent can answer an approval request on a phone without editing server configuration. A harder design question remains. How can someone who lives with a rule ask for it to change?
+      guide: housemates
+    - id: motivation
+      title: Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being
+      author: Richard M. Ryan and Edward L. Deci
+      publication: American Psychologist · 2000
+      kind: Theory review
+      icon: school
+      source: https://pubmed.ncbi.nlm.nih.gov/11392867/
+      idea: Ryan and Deci examine how autonomy, competence and connection to others support motivation. A person can meet a requirement without adopting the goal behind it.
+      design: A parent can make game access depend on schoolwork. A learner can check progress independently. Whether that child comes to value the work is a question a completion record cannot answer.
+      guide: homeschoolers
+- topic: Human flourishing
+  question: What does owning the tools let us do?
+  works:
+    - id: freedom
+      title: Development as Freedom
+      author: Amartya Sen
+      publication: Alfred A. Knopf · 1999
+      kind: Political economy
+      portrait: research/Amartya_Sen.jpg
+      source: https://www.penguinrandomhouse.com/books/163962/development-as-freedom-by-amartya-sen/
+      idea: Sen evaluates development by the real opportunities people have to live lives they value. His subject is society at large. We borrow his question at the scale of one home.
+      design: A server can hold an entire audiobook collection. Can someone in the household find a book, send it to a speaker and listen without asking the person who runs the server?
+      guide: selfhosters

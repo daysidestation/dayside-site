@@ -1,21 +1,34 @@
-// Small-screen menu: the nav links fold behind a button.
 (() => {
   const head = document.querySelector('header.nav');
-  const btn = head && head.querySelector('.nav-toggle');
-  if (!btn) return;
-  const set = open => { head.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
-  btn.addEventListener('click', () => set(!head.classList.contains('open')));
-  head.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => set(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
-  document.addEventListener('click', e => { if (!head.contains(e.target)) set(false); });
-})();
-
-// "Who it's for" in the top rail: a dropdown on wide screens, a section of the folded menu on small ones.
-(() => {
-  const b = document.querySelector('.who-btn'), m = document.getElementById('who-menu');
-  if (!b || !m) return;
-  const set = o => { b.setAttribute('aria-expanded', String(o)); m.hidden = !o; };
-  b.addEventListener('click', e => { e.stopPropagation(); set(m.hidden); });
-  document.addEventListener('click', e => { if (!m.contains(e.target)) set(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
+  if (!head) return;
+  const toggle = head.querySelector('.nav-toggle');
+  const buttons = [...head.querySelectorAll('.who-btn')];
+  function show(active) {
+    for (const button of buttons) {
+      const open = active === button;
+      button.setAttribute('aria-expanded', String(open));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    }
+  }
+  function fold(open) {
+    show(null);
+    head.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', () => fold(!head.classList.contains('open')));
+  for (const button of buttons) {
+    button.addEventListener('click', () => show(button.getAttribute('aria-expanded') === 'true' ? null : button));
+  }
+  document.addEventListener('click', e => {
+    if (!head.contains(e.target) || e.target.closest('a')) fold(false);
+  });
+  head.addEventListener('focusout', e => {
+    if (e.relatedTarget && !head.contains(e.relatedTarget)) fold(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const active = buttons.find(b => b.getAttribute('aria-expanded') === 'true');
+    if (active) { show(null); active.focus(); }
+    else if (head.classList.contains('open')) { fold(false); toggle.focus(); }
+  });
 })();
