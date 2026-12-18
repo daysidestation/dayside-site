@@ -1,6 +1,6 @@
 // Only the interactive version carries third-party marks. The download stands alone.
 const projects = {
-  independence: [['linux', 'Linux'], ['docker', 'Docker'], ['proxmox', 'Proxmox'], ['truenas', 'TrueNAS']],
+  stewardship: [['linux', 'Linux'], ['docker', 'Docker'], ['proxmox', 'Proxmox'], ['truenas', 'TrueNAS']],
   sovereignty: [['immich', 'Immich'], ['jellyfin', 'Jellyfin'], ['plex', 'Plex'], ['nextcloud', 'Nextcloud'], ['audiobookshelf', 'Audiobookshelf']],
   agency: [['home-assistant', 'Home Assistant'], ['esphome', 'ESPHome'], ['node-red', 'Node-RED'], ['mqtt', 'MQTT']],
 };

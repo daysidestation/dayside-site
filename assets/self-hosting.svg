@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 478" width="600" height="478" font-family="Gabarito, Arial, sans-serif" text-anchor="middle" font-size="28" font-weight="700" fill="#1D1F1C">
   <title>The self-hosting hierarchy of needs</title>
-  <desc>From the foundation up, independence, sovereignty, agency and purpose. Dayside Station, CC BY 4.0.</desc>
+  <desc>From the foundation up, stewardship, sovereignty, agency and purpose. Dayside Station, CC BY 4.0.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .summit .sunrise-rays { transform-origin: 0 0; animation: summit-spin 60s linear infinite; }
@@ -25,9 +25,9 @@
     <!-- Back the stack only. Rays beyond the sloping edges stay visible. -->
     <path class="stack-backing" fill="#FAF8F3" d="M202 155H398L402 161L462 249L466 255L526 343L530 349L590 437H10L70 349L74 343L134 255L138 249L198 161Z"/>
   </g>
-  <g data-tier="independence">
+  <g data-tier="stewardship">
     <path fill="#8FCDF4" d="M70 349h460l60 88H10Z"/>
-    <text x="300" y="388">Independence</text>
+    <text x="300" y="388">Stewardship</text>
     <text x="300" y="416" font-size="21" font-weight="400">Run your own server</text>
   </g>
   <g data-tier="sovereignty">
@@ -43,7 +43,7 @@
   <g data-tier="purpose">
     <path fill="#FFAE1A" d="M202 155L229 106A86 86 0 0 1 371 106L398 155Z"/>
     <text x="300" y="115">Purpose</text>
-    <text x="300" y="141" font-size="20" font-weight="400">Design your life</text>
+    <text x="300" y="141" font-size="18" font-weight="400">Cultivate your life</text>
   </g>
   <text x="300" y="465" fill="#55524D" font-size="16" font-weight="400">daysidestation.dev/philosophy/  ·  CC BY 4.0</text>
 </svg>

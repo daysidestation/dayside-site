@@ -7,7 +7,7 @@ const read = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'
 const svg = read('assets/self-hosting.svg');
 const essay = read('philosophy.html');
 const diagram = illustratePyramid(svg);
-const stages = ['independence', 'sovereignty', 'agency', 'purpose'];
+const stages = ['stewardship', 'sovereignty', 'agency', 'purpose'];
 
 test('chapter buttons, diagram links and chapters follow the same progression', () => {
   const ids = (source, pattern) => [...source.matchAll(pattern)].map(m => m[1]);
