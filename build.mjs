@@ -14,13 +14,17 @@ import { receiveBuild } from './tools/docs/receive.mjs';
 
 // Verify before any writes. Never replace the site with an incomplete preview.
 const docs = receiveBuild(process.env);
-if (docs) throw new Error('Documentation rendering unavailable');
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 // Tokens first: a contrast failure in tokens.json stops the build here.
 execFileSync(process.execPath, [path.join(root, 'tools/tokens/build.mjs')], { stdio: 'inherit' });
 const TOKENS = JSON.parse(fs.readFileSync(path.join(root, 'tokens.json'), 'utf8'));
-const out = path.join(root, 'dist');
+const destination = path.join(root, 'dist');
+const stage = docs && fs.mkdtempSync(path.join(root, '.docs-build-'));
+const out = stage ? path.join(stage,'dist') : destination;
+if (stage) process.on('exit', () => {
+  if (!fs.existsSync(path.join(stage,'previous'))) fs.rmSync(stage,{recursive:true,force:true});
+});
 const STATIC = ['index.html', 'privacy.html', 'tos.html', 'licenses.html', 'support.html', 'styles.css', 'assets', 'robots.txt'];
 const SITE = 'https://daysidestation.dev';
 
@@ -542,9 +546,17 @@ const lastmod = f => {
   return fs.statSync(path.join(root, f)).mtime.toISOString().slice(0, 10);
 };
 const urls = [['/', 'index.html'], ...guides.map(([slug, , , file]) => [`/${slug}/`, file ?? slug + '.html']), ['/hardware/', 'kits.yml'], ['/philosophy/', 'philosophy.html'], ...AUDIENCES.map(a => [pageUrl(a.id), `audiences/${a.id}.yml`]), ['/privacy', 'privacy.html'], ['/tos', 'tos.html'], ['/licenses', 'licenses.html'], ['/support', 'support.html']];
+const docsUrls = [];
+if (docs) {
+  const { renderDocs } = await import('./tools/docs/render.mjs');
+  const paths = await renderDocs({ ...docs.payload, manifest: docs.manifest }, out);
+  for (const file of paths.filter(p => p.endsWith('/index.html'))) {
+    docsUrls.push(`  <url><loc>${SITE}/${file.slice(0,-10)}</loc><lastmod>${docs.manifest.buildUtc.slice(0,10)}</lastmod></url>`);
+  }
+}
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}
+${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</lastmod></url>`).concat(docsUrls).join('\n')}
 </urlset>
 `);
 
@@ -554,10 +566,22 @@ ${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</las
 const { CLICKY_SITE_ID, CLICKY_JS_PATH } = process.env;
 if (CLICKY_SITE_ID && CLICKY_JS_PATH) {
   const tag = `<script async data-id="${esc(CLICKY_SITE_ID)}" src="${esc(CLICKY_JS_PATH)}"></script>`;
-  const pages = fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'));
+  const pages = fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html') && !f.startsWith('docs' + path.sep));
   for (const f of pages) {
     const file = path.join(out, f);
     fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('</head>', `  ${tag}\n</head>`));
   }
   console.log(`analytics tag added to ${pages.length} pages`);
+}
+
+if (stage) {
+  const previous = path.join(stage, 'previous');
+  if (fs.existsSync(destination)) fs.renameSync(destination,previous);
+  try {
+    fs.renameSync(out,destination);
+  } catch (error) {
+    if (fs.existsSync(previous)) fs.renameSync(previous,destination);
+    throw error;
+  }
+  fs.rmSync(previous,{recursive:true,force:true});
 }
