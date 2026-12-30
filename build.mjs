@@ -549,7 +549,13 @@ const urls = [['/', 'index.html'], ...guides.map(([slug, , , file]) => [`/${slug
 const docsUrls = [];
 if (docs) {
   const { renderDocs } = await import('./tools/docs/render.mjs');
-  const paths = await renderDocs({ ...docs.payload, manifest: docs.manifest }, out);
+  // The receiver pins the independently verified descriptor in DOCS_TRUST.
+  // Supplying files alone cannot turn on execution.
+  const worker = process.env.DOCS_WORKER_DIR && {
+    ...JSON.parse(fs.readFileSync(process.env.DOCS_TRUST,'utf8')).worker,
+    directory: process.env.DOCS_WORKER_DIR
+  };
+  const paths = await renderDocs({ ...docs.payload, manifest: docs.manifest }, out, worker);
   for (const file of paths.filter(p => p.endsWith('/index.html'))) {
     docsUrls.push(`  <url><loc>${SITE}/${file.slice(0,-10)}</loc><lastmod>${docs.manifest.buildUtc.slice(0,10)}</lastmod></url>`);
   }

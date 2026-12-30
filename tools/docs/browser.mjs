@@ -126,3 +126,70 @@ for (const button of all('[data-copy]')) {
 const explorer = one('[data-explorer]');
 if (explorer) bindExplorer(explorer,one('[data-playground]').dataset.operation);
 document.documentElement.classList.add('enhanced');
+
+// Fetch once, check against the page's release pins and execute those very
+// bytes. No redirect, foreign origin, second fetch or application credentials.
+async function checkedModule(name,pins,signal) {
+  const reply = await fetch(new URL('./'+name,import.meta.url),{
+    credentials:'omit',mode:'same-origin',redirect:'error',signal
+  });
+  if (!reply.ok) throw Error('Missing module');
+  const bytes = await reply.arrayBuffer();
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  if (Array.from(hash,b => b.toString(16).padStart(2,'0')).join('') !== pins[name]) throw Error('Wrong module');
+  return new Blob([bytes],{type:'text/javascript'});
+}
+
+const open = one('[data-open]');
+if (open && typeof Worker === 'function' && crypto.subtle) {
+  const root = one('[data-playground]');
+  const {revision,workerVersion,operation,support} = root.dataset;
+  root.querySelector('[data-fallback]').hidden = true;
+  const original = root.innerHTML;
+  open.hidden = false;
+  open.onclick = async () => {
+    open.disabled = true;
+    const controller = new AbortController();
+    const urls = [];
+    let worker,port,detach;
+    function close() {
+      if (controller.signal.aborted) return;
+      controller.abort();
+      window.removeEventListener('pagehide',close);
+      detach?.();
+      port?.close();
+      worker?.terminate();
+      urls.forEach(url => URL.revokeObjectURL(url));
+      root.innerHTML = original;
+      root.querySelector('[data-open]').replaceWith(open);
+      open.disabled = false;
+    }
+    function unavailable() {
+      if (controller.signal.aborted) return;
+      close();
+      open.textContent = 'Playground unavailable · Retry';
+      open.focus();
+    }
+    window.addEventListener('pagehide',close);
+    try {
+      const {canRun,mountPlayground} = await import('./playground.mjs');
+      if (!canRun(support,workerVersion,revision)) return unavailable();
+      const pins = JSON.parse(root.dataset.pins);
+      const blobs = await Promise.all(['docs-port.mjs','docs-worker.mjs'].map(name =>
+        checkedModule(name,pins,controller.signal)));
+      if (controller.signal.aborted) return;
+      for (const blob of blobs) urls.push(URL.createObjectURL(blob));
+      const {docsRevision,openDocsPort} = await import(urls[0]);
+      if (controller.signal.aborted) return;
+      if (docsRevision !== revision) return unavailable();
+      worker = new Worker(urls[1],{type:'module'});
+      worker.onerror = unavailable;
+      port = openDocsPort(worker,revision);
+      detach = mountPlayground(root,port,operation);
+      const exit = document.createElement('button');
+      exit.textContent = 'Close playground';
+      exit.onclick = () => { close(); open.focus(); };
+      root.append(exit);
+    } catch { unavailable(); }
+  };
+}

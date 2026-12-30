@@ -1,5 +1,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { canRun } from './playground.mjs';
 import MarkdownIt from 'markdown-it';
 import hljs from 'highlight.js';
 import { searchIndex } from './search.mjs';
@@ -114,7 +116,7 @@ print(response.text)`,'python');
   return result;
 }
 
-function samples(op, examples, manifest) {
+function samples(op, examples, manifest, runtime) {
   const requests = examples.filter(e => e.location === 'request');
   const responses = examples.filter(e => e.location !== 'request');
   const select = (name, options) => `<select aria-label="${name}" hidden>${list(options,x => `<option>${esc(x)}</option>`)}</select>`;
@@ -129,9 +131,14 @@ function samples(op, examples, manifest) {
     <div data-tabs hidden>${list(responses,e=>`<button>${esc(e.location)}${e.name === 'sample' ? '' : ' · '+esc(e.name)}</button>`)}</div>
     ${list(responses,e=>`<div data-result><b>${esc(e.location)} · ${esc(e.name)}</b>${
       e.mediaType === 'application/json' ? block(pretty(e.value)) : block(String(e.value),'plaintext')}</div>`)}` : '';
+  const enabled = runtime?.requests.some(sample => sample.id === op.id);
+  const controls = enabled ? `data-revision="${esc(runtime.revision)}" data-pins="${esc(JSON.stringify(runtime.pins))}"
+    data-requests="${esc(JSON.stringify(runtime.requests))}"` : '';
   return `<aside id="examples"><div class="samples">${request}${results}
-    <div class="note" data-playground data-operation="${esc(op.id)}" data-support="${esc(op.sandbox.support)}" data-worker-version="${esc(manifest.workerVersion ?? '')}">
-    <strong>${esc(op.sandbox.support)} · Synthetic data</strong><br>${esc(op.sandbox.reason ?? 'Execution is unavailable in this preview.')}</div></div>
+    <div class="note" data-playground ${controls} data-operation="${esc(op.id)}" data-support="${esc(op.sandbox.support)}" data-worker-version="${esc(manifest.workerVersion ?? '')}">
+    <strong>${esc(op.sandbox.support)} · Synthetic data</strong><br>${enabled
+      ? '<span data-fallback>Execution needs a compatible browser and worker.</span><button type="button" hidden data-open>Open playground</button>'
+      : esc(op.sandbox.reason ?? '')+' Execution is unavailable in this preview.'}</div></div>
     ${request ? '<p class="hint">Run examples only on a disposable station. Set STATION locally. JavaScript uses the station origin.</p>' : ''}
     ${request && op.http?.security?.some(rule => Object.hasOwn(rule,'session')) ? '<p class="hint">Use a local TOKEN environment variable or a local token variable in JavaScript.</p>' : ''}
     <details data-explorer hidden><summary>Open local Explorer</summary>
@@ -140,13 +147,48 @@ function samples(op, examples, manifest) {
     <a hidden target="_blank" rel="noreferrer noopener">Continue to Explorer</a></details></aside>`;
 }
 
+// Only the trusted receiver may supply a verified worker descriptor. The
+// worker directory itself is untrusted. Stage the exact bytes checked here.
+async function stageWorker(files, manifest, payload, worker) {
+  const { descriptor, directory } = worker ?? {};
+  if (!directory || !descriptor || descriptor.sourceSha !== manifest.sourceSha) return;
+  const { revision } = descriptor;
+  const requests = [];
+  for (const {id, sandbox, documentation} of payload.operations) {
+    if (!canRun(sandbox.support,manifest.workerVersion,revision)) continue;
+    for (const sample of payload.examples) {
+      if (sample.id !== id || sample.location !== 'request' || sample.mediaType !== 'application/json') continue;
+      requests.push({id,support:sandbox.support,title:documentation.title,name:sample.name,
+        value:sample.value,resource:payload.iam.byOperation[id]?.resource});
+    }
+  }
+  // Shipping even an unused adapter can reveal an excluded sibling. Require
+  // the trusted inventory for the entire worker to match this projection.
+  const allowed = new Set(requests.map(sample => sample.id));
+  if (!allowed.size || !Array.isArray(worker.operations) || worker.operations.length !== allowed.size
+    || !worker.operations.every(id => allowed.delete(id))) return;
+  const pins = {};
+  const staged = new Map();
+  for (const name of ['docs-port.mjs','docs-worker.mjs']) {
+    const hash = descriptor.files?.[name];
+    if (typeof hash !== 'string' || !/^[a-f0-9]{64}$/.test(hash)) return;
+    const bytes = await readFile(join(directory,name)).catch(() => null);
+    if (!bytes || createHash('sha256').update(bytes).digest('hex') !== hash) return;
+    pins[name] = hash;
+    staged.set('docs/'+name,bytes);
+  }
+  for (const [name,bytes] of staged) files.set(name,bytes);
+  return {revision,requests,pins};
+}
+
 // The caller supplies the verified payload and its manifest together.
 // Never infer a revision from the site checkout or the local clock.
-export async function renderDocs({ manifest, ...payload }, outDir) {
+export async function renderDocs({ manifest, ...payload }, outDir, worker) {
   const { operations, iam, guides, extensions, changes } = payload;
   if (operations.some(op => op.publication.visibility !== 'published') ||
       guides.some(guide => guide.publication !== 'published')) throw new Error('Refusing non-public documentation');
   const files = new Map();
+  const runtime = await stageWorker(files,manifest,payload,worker);
   const entries = [];
   const lookup = new Map();
   const add = (type,id,title,path,content,summary='') => {
@@ -187,7 +229,7 @@ export async function renderDocs({ manifest, ...payload }, outDir) {
         ${section('Related operations',links(d.related ?? []))}
         ${section('Extensions',rows(entries.filter(e => extensions.some(x => x.operationId === id && e.href === '/docs/extensions/'+x.id+'/'))))}
         ${section('Changes',changesFor(changes.filter(c => c.id === id)))}</section>
-        ${samples(op,payload.examples.filter(e => e.id === id),manifest)}</div>`;
+        ${samples(op,payload.examples.filter(e => e.id === id),manifest,runtime)}</div>`;
     },d.summary);
     item.group = d.group;
     item.resource = d.resource;
@@ -223,7 +265,7 @@ export async function renderDocs({ manifest, ...payload }, outDir) {
   add('Overview','reference','API reference','',() => '<p class="lead">Choose a resource or start with a step-by-step guide.</p>'
     +section('Guides',index('Guides')()) + list([...Object.values(channels),'Extensions'],type => section(type,index(type)())));
   files.set('docs/search.json',JSON.stringify(searchIndex(entries,payload)));
-  for (const script of ['browser','search','handoff']) files.set('docs/'+script+'.mjs',await readFile(new URL('./'+script+'.mjs',import.meta.url)));
+  for (const script of ['browser','search','handoff',...(runtime ? ['playground','inspector'] : [])]) files.set('docs/'+script+'.mjs',await readFile(new URL('./'+script+'.mjs',import.meta.url)));
   for (const item of entries) {
     const file = item.href.slice(1)+'index.html';
     if (files.has(file)) throw new Error('Duplicate documentation path');
