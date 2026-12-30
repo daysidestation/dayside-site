@@ -6,7 +6,8 @@ frontend:
         - npm ci
     build:
       commands:
-        - node build.mjs
+        # The isolated preview workflow owns release verification.
+        - unset DOCS_ARCHIVE DOCS_TRUST && node build.mjs
   artifacts:
     baseDirectory: dist
     files:

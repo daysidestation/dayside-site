@@ -171,7 +171,9 @@ export function receive({ manifest, digest, files }, trust) {
   check(manifest.format === 1, 'unsupported format');
   const { sourceSha, docsSha, buildUtc, softwareTag, workerVersion } = manifest;
   check(text(sourceSha) && /^[a-f0-9]{40}$/.test(sourceSha) && sourceSha === trust.sourceSha
-    && docsSha === sourceSha && version(softwareTag) && version(workerVersion)
+    && text(docsSha) && /^[a-f0-9]{40}$/.test(docsSha)
+    && docsSha === (softwareTag && trust.docsSha !== undefined ? trust.docsSha : sourceSha)
+    && version(softwareTag) && version(workerVersion)
     && text(buildUtc) && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(buildUtc)
     && Number.isFinite(Date.parse(buildUtc))
     && new Date(buildUtc).toISOString() === buildUtc.replace(/(:\d\d)Z$/, '$1.000Z'), 'invalid stamp');

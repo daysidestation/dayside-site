@@ -1,3 +1,4 @@
+import { bindExplorer } from './handoff.mjs';
 import { matches } from './search.mjs';
 
 const one = selector => document.querySelector(selector);
@@ -50,7 +51,7 @@ search.onclick = async () => {
   input.focus();
   if (!index) {
     try {
-      index = await (await fetch('/docs/search.json')).json();
+      index = await (await fetch(new URL('./search.json',import.meta.url))).json();
       for (const type of new Set(index.map(item=>item.type))) filter.add(new Option(type));
     } catch {
       results.textContent = 'Search is unavailable. Browse the documentation menu.';
@@ -123,21 +124,5 @@ for (const button of all('[data-copy]')) {
   };
 }
 const explorer = one('[data-explorer]');
-if (explorer) {
-  explorer.hidden = false;
-  const origin = explorer.querySelector('input');
-  const link = explorer.querySelector('a');
-  const id = one('[data-playground]').dataset.operation;
-  origin.oninput = () => {
-    link.removeAttribute('href');
-    link.hidden = true;
-    origin.setCustomValidity('Enter an HTTP or HTTPS origin without credentials, path or query.');
-    const value = origin.value.trim();
-    if (!/^https?:\/\/[^/?#@\\\s]+\/?$/i.test(value) || !URL.canParse(value)) return;
-    const base = new URL(value);
-    origin.setCustomValidity('');
-    link.href = base.origin+'/admin/developer/api-explorer?operation='+encodeURIComponent(id);
-    link.hidden = false;
-  };
-}
+if (explorer) bindExplorer(explorer,one('[data-playground]').dataset.operation);
 document.documentElement.classList.add('enhanced');

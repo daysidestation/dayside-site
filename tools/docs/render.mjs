@@ -223,7 +223,7 @@ export async function renderDocs({ manifest, ...payload }, outDir) {
   add('Overview','reference','API reference','',() => '<p class="lead">Choose a resource or start with a step-by-step guide.</p>'
     +section('Guides',index('Guides')()) + list([...Object.values(channels),'Extensions'],type => section(type,index(type)())));
   files.set('docs/search.json',JSON.stringify(searchIndex(entries,payload)));
-  for (const script of ['browser','search']) files.set('docs/'+script+'.mjs',await readFile(new URL('./'+script+'.mjs',import.meta.url)));
+  for (const script of ['browser','search','handoff']) files.set('docs/'+script+'.mjs',await readFile(new URL('./'+script+'.mjs',import.meta.url)));
   for (const item of entries) {
     const file = item.href.slice(1)+'index.html';
     if (files.has(file)) throw new Error('Duplicate documentation path');

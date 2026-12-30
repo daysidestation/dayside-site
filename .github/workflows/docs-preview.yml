@@ -1,0 +1,88 @@
+name: Verify documentation preview
+on:
+  repository_dispatch:
+    types: [docs-preview]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: >-
+      github.repository == 'daysidestation/dayside-site' &&
+      github.ref == 'refs/heads/main' &&
+      vars.DOCS_PREVIEW_ENABLED == '1'
+    runs-on: ubuntu-latest
+    environment: docs-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --ignore-scripts
+      # Protected, independently reviewed receiver record. The dispatch
+      # carries no authority over release sequence, withdrawal or site SHA.
+      - name: Bind sender, release and exact reviewed manifest
+        env:
+          PIN: ${{ vars.DOCS_PREVIEW_RECORD }}
+          MANIFEST: ${{ vars.DOCS_PREVIEW_MANIFEST }}
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {checkDispatch} from './tools/docs/promote.mjs';
+          const {GITHUB_EVENT_PATH,GITHUB_SHA,PIN,MANIFEST,RUNNER_TEMP} = process.env;
+          const {client_payload,sender} = JSON.parse(fs.readFileSync(GITHUB_EVENT_PATH));
+          const pin = JSON.parse(PIN);
+          checkDispatch(client_payload,pin,sender.login,GITHUB_SHA);
+          fs.writeFileSync(RUNNER_TEMP+'/manifest.json',MANIFEST);
+          fs.writeFileSync(RUNNER_TEMP+'/trust.json',JSON.stringify(pin));
+          JS
+      - name: Verify Station run, provenance and immutable archive identity before unpacking
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_STATION_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          repo=daysidestation/dayside-station
+          api="repos/$repo/actions"
+          run=$(jq -r .runId trust.json)
+          artifact=$(jq -r .artifactId trust.json)
+          sha=$(jq -r .sourceSha trust.json)
+          digest=$(jq -r .digest trust.json)
+          archive=$(jq -r .archiveSha trust.json)
+          echo "$digest  manifest.json" | sha256sum -c -
+          # Station dispatches from its last step, just before run completion.
+          for _ in {1..30}; do
+            gh api "$api/runs/$run" > run.json
+            if jq -e '.status == "completed"' run.json; then break; fi
+            sleep 5
+          done
+          jq -e --arg repo "$repo" --arg sha "$sha" --arg run "$run" '
+            (.id|tostring) == $run and .head_repository.full_name == $repo and
+            .path == ".github/workflows/docs-artifact.yml" and .event == "workflow_run" and
+            .head_branch == "main" and .head_sha == $sha and .conclusion == "success"
+          ' run.json
+          gh attestation verify manifest.json --repo "$repo" --deny-self-hosted-runners \
+            --cert-identity "https://github.com/$repo/.github/workflows/docs-artifact.yml@refs/heads/main" \
+            --source-ref refs/heads/main --source-digest "$sha" --format json |
+            jq -e --arg run "https://github.com/$repo/actions/runs/$run/attempts/$(jq -r .run_attempt run.json)" '
+              any(.[]; .verificationResult.statement.predicate.runDetails.metadata.invocationId == $run)'
+          gh api "$api/artifacts/$artifact" | jq -e --arg run "$run" --arg sha "$sha" \
+            --arg digest "$digest" --arg archive "$archive" --arg id "$artifact" '
+              (.id|tostring) == $id and .expired == false and .name == ("docs-"+$digest) and
+              .digest == ("sha256:"+$archive) and .size_in_bytes <= 41943040 and
+              (.workflow_run.id|tostring) == $run and .workflow_run.head_sha == $sha'
+          gh api "$api/artifacts/$artifact/zip" > preview.zip
+          echo "$archive  preview.zip" | sha256sum -c -
+      - name: Render and verify privately on the disposable runner
+        env:
+          DOCS_ARCHIVE: ${{ runner.temp }}/preview.zip
+          DOCS_TRUST: ${{ runner.temp }}/trust.json
+        run: |
+          set -euo pipefail
+          node build.mjs
+          node --input-type=module <<'JS'
+          import {receiveBuild} from './tools/docs/receive.mjs';
+          import {validatePreview} from './tools/docs/promote.mjs';
+          validatePreview('dist/docs',receiveBuild(process.env));
+          JS
