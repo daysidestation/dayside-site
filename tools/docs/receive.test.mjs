@@ -134,3 +134,12 @@ test('an incomplete docs request stops the site build before replacing dist', t 
   assert.match(child.stderr, /incomplete/i);
   assert.equal(fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8'), 'current');
 });
+
+for (const softwareTag of ['next', 'v2.0.0-rc.1']) {
+  test('rejects a separately pinned documentation revision on ' + softwareTag, () => {
+    const docsSha = 'f'.repeat(40);
+    const manifest = { ...bundle.manifest, softwareTag, docsSha };
+    const digest = hash(JSON.stringify(manifest));
+    assert.throws(() => receive({ ...bundle, manifest, digest }, { ...trust, docsSha, digest }), /stamp/);
+  });
+}

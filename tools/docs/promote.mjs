@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { receive } from './receive.mjs';
+import { receive, isStableTag } from './receive.mjs';
 import { renderDocs } from './render.mjs';
 
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
@@ -152,7 +152,7 @@ export async function deliver(root,candidate,{bundle,trust,mode='promote',author
       const payload = receive(bundle,trust);
       const {manifest} = bundle;
       const tag = manifest.softwareTag;
-      requireThat(tag ? /^v\d+\.\d+\.\d+$/.test(tag) && [tag,'latest'].includes(channel)
+      requireThat(tag ? isStableTag(tag) && [tag,'latest'].includes(channel)
         : ['', 'next'].includes(channel),'invalid release channel');
       requireThat(!tag || !current?.history.some(p=>p.tag===tag && p.sourceSha!==pair.sourceSha),'software pin changed');
       validatePilot(payload);

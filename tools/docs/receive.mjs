@@ -9,6 +9,7 @@ const names = components.map(key => key + '.json');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const record = value => value && Object.getPrototypeOf(value) === Object.prototype;
 const text = value => typeof value === 'string' && value.trim().length > 0;
+export const isStableTag = value => text(value) && /^v\d+\.\d+\.\d+$/.test(value);
 const version = value => value === null || (text(value) && /^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,127}$/.test(value));
 
 function check(ok, reason) {
@@ -172,7 +173,8 @@ export function receive({ manifest, digest, files }, trust) {
   const { sourceSha, docsSha, buildUtc, softwareTag, workerVersion } = manifest;
   check(text(sourceSha) && /^[a-f0-9]{40}$/.test(sourceSha) && sourceSha === trust.sourceSha
     && text(docsSha) && /^[a-f0-9]{40}$/.test(docsSha)
-    && docsSha === (softwareTag && trust.docsSha !== undefined ? trust.docsSha : sourceSha)
+    && docsSha === (trust.docsSha === undefined ? sourceSha : trust.docsSha)
+    && (docsSha === sourceSha || isStableTag(softwareTag))
     && version(softwareTag) && version(workerVersion)
     && text(buildUtc) && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(buildUtc)
     && Number.isFinite(Date.parse(buildUtc))
