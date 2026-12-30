@@ -10,6 +10,12 @@ import { icon as tablerIcon } from './tools/tokens/icons.mjs';
 import { validateSetups, renderSetups, contextFrom, esc } from './tools/setups/render.mjs';
 import { loadAudiences, validateAudience, renderLanding, renderWhoMenu, pageUrl } from './tools/landing/render.mjs';
 
+import { receiveBuild } from './tools/docs/receive.mjs';
+
+// Verify before any writes. Never replace the site with an incomplete preview.
+const docs = receiveBuild(process.env);
+if (docs) throw new Error('Documentation rendering unavailable');
+
 const root = path.dirname(new URL(import.meta.url).pathname);
 // Tokens first: a contrast failure in tokens.json stops the build here.
 execFileSync(process.execPath, [path.join(root, 'tools/tokens/build.mjs')], { stdio: 'inherit' });
