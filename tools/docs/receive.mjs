@@ -34,13 +34,95 @@ function parse(bytes) {
   return value;
 }
 
+const strings = list => Array.isArray(list) && list.every(text);
+const optionalText = value => value === undefined || text(value);
+const roles = list => strings(list) && list.every(role => ['admin', 'member', 'owner'].includes(role));
+const conditions = value => record(value) && Object.values(value).every(text);
+
+// Each public index must be reachable from a protected operation. Validate
+// references in both directions without recalculating permission decisions.
+function validateIam({ byOperation, byAction, byResource, byRole }, operations) {
+  const common = 'authority caller checks effects proof relationship roleDefaults scope surfaces target';
+  const summary = node => [node.scope, node.target].every(text)
+    && (node.authority === null || text(node.authority))
+    && (node.relationship === null || text(node.relationship))
+    && [node.caller, node.checks, node.effects, node.proof, node.surfaces].every(strings)
+    && roles(node.roleDefaults);
+  const protectedRows = new Map(operations.filter(row => row.access === 'protected').map(row => [row.id, row]));
+  const references = (keys, index) => strings(keys) && keys.every(key => Object.hasOwn(index, key));
+  const required = (node, key) => node.actions.includes(key) || node.entryGates.includes(key);
+  check(Object.keys(byOperation).length === protectedRows.size, 'IAM operation schema');
+  for (const [id, op] of Object.entries(byOperation)) {
+    const row = protectedRows.get(id);
+    check(row && shape(op, common + ' actions conditions entryGates resource') && summary(op)
+      && references(op.actions, byAction) && references(op.entryGates, byAction)
+      && op.actions.length === 1 + (row.additionalActions?.length ?? 0)
+      && [row.action, ...row.additionalActions ?? []].every((action, i) => action === op.actions[i])
+      && conditions(op.conditions)
+      && Object.keys(op.conditions).every(key => required(op, key))
+      && op.resource === row.documentation.resource && Object.hasOwn(byResource, op.resource),
+      'IAM operation schema');
+  }
+  for (const [key, action] of Object.entries(byAction)) {
+    check(shape(action, common + ' configuration inheritedBy operations resources') && summary(action)
+      && roles(action.inheritedBy) && text(action.configuration)
+      && references(action.operations, byOperation) && action.operations.length
+      && action.operations.every(id => required(byOperation[id], key))
+      && references(action.resources, byResource) && action.resources.length
+      && action.resources.every(resource => action.operations.some(id => byOperation[id].resource === resource))
+      && references(action.roleDefaults, byRole), 'IAM action schema');
+  }
+  for (const [key, resource] of Object.entries(byResource)) {
+    check(shape(resource, 'actions operations') && references(resource.operations, byOperation)
+      && resource.operations.length && resource.operations.every(id => byOperation[id].resource === key)
+      && references(resource.actions, byAction) && resource.actions.length
+      && resource.actions.every(id => byAction[id].resources.includes(key)), 'IAM resource schema');
+  }
+  for (const [key, role] of Object.entries(byRole)) {
+    check(shape(role, 'actions label operations') && role.label === 'Shipped default'
+      && references(role.operations, byOperation) && role.operations.every(id => byOperation[id].roleDefaults.includes(key))
+      && references(role.actions, byAction) && role.actions.length
+      && role.actions.every(id => byAction[id].roleDefaults.includes(key)), 'IAM role schema');
+  }
+}
+
+function cliFields(row) {
+  return Array.isArray(row.arguments) && row.arguments.every(a => shape(a, 'name type required')
+    && text(a.name) && text(a.type) && typeof a.required === 'boolean')
+    && Array.isArray(row.exits) && row.exits.every(e => shape(e, 'code meaning')
+      && Number.isInteger(e.code) && text(e.meaning));
+}
+
+function operationFields(row) {
+  const { documentation: d, selector, dispatch, http } = row;
+  return ['protected', 'public', 'refused'].includes(row.access)
+    && [row.variant, row.action, row.installed, row.sandbox.adapter, row.sandbox.reason, d.guide].every(optionalText)
+    && (row.additionalActions === undefined || strings(row.additionalActions))
+    && (row.additionalActionConditions === undefined || conditions(row.additionalActionConditions))
+    && (d.related === undefined || strings(d.related))
+    && (d.extension === undefined || shape(d.extension, 'id description') && text(d.extension.id) && text(d.extension.description))
+    && (d.cli === undefined || shape(d.cli, 'arguments exits') && cliFields(d.cli))
+    && (d.message === undefined || shape(d.message, 'schema', 'examples') && record(d.message.schema))
+    && (selector === undefined || shape(selector, 'in name value') && Object.values(selector).every(text))
+    && (row.channel === 'http'
+      ? dispatch === undefined && shape(http, 'responses summary description', 'security deprecated requestBody parameters optionalPath')
+        && text(http.summary) && text(http.description) && record(http.responses)
+        && (http.deprecated === undefined || typeof http.deprecated === 'boolean')
+        && (http.security === undefined || Array.isArray(http.security) && http.security.every(record))
+        && (http.parameters === undefined || Array.isArray(http.parameters) && http.parameters.every(record))
+        && (http.requestBody === undefined || record(http.requestBody))
+        && (http.optionalPath === undefined || record(http.optionalPath))
+      : http === undefined && shape(dispatch, 'input output errors', 'authority') && Object.values(dispatch).every(text));
+}
+
 function validatePayload(p) {
   const { openapi, asyncapi, iam } = p;
   check(shape(openapi, 'openapi info paths components') && openapi.openapi === '3.1.0'
     && record(openapi.paths) && shape(openapi.components, 'securitySchemes') && record(openapi.components.securitySchemes)
     && shape(asyncapi, 'asyncapi info channels operations') && asyncapi.asyncapi === '3.0.0'
     && record(asyncapi.channels) && record(asyncapi.operations)
-    && [openapi, asyncapi].every(spec => shape(spec.info, 'title version description') && spec.info.version === 'v0'), 'specification schema');
+    && [openapi, asyncapi].every(spec => shape(spec.info, 'title version description') && spec.info.version === 'v0'
+      && text(spec.info.title) && text(spec.info.description)), 'specification schema');
   check(shape(iam, 'byAction byOperation byResource byRole') && Object.values(iam).every(record), 'IAM schema');
   for (const key of components.filter(k => !['openapi', 'asyncapi', 'iam'].includes(k))) {
     check(Array.isArray(p[key]) && p[key].every(row => record(row) && text(row.id)), key + ' schema');
@@ -58,21 +140,28 @@ function validatePayload(p) {
       && ['native', 'simulated', 'example-only', 'unavailable'].includes(row.sandbox?.support)
       && shape(row.sandbox, 'support', 'adapter reason')
       && ['http', 'ws', 'cli', 'job'].includes(row.channel)
-      && (row.channel === 'http' ? record(row.http?.responses) : record(row.dispatch))
-      && (row.access !== 'protected' || iam.byOperation[row.id]?.actions?.[0] === row.action && text(row.action)),
+      && operationFields(row)
+      && (row.access === 'protected' ? text(row.action) : row.action === undefined),
       'operation schema');
   }
+  validateIam(iam, p.operations);
   check(p.guides.length && p.guides.every(g => shape(g, 'id audience body operations publication related')
-    && g.publication === 'published' && text(g.audience) && text(g.body) && Array.isArray(g.related)
+    && g.publication === 'published' && text(g.audience) && text(g.body) && strings(g.related)
     && Array.isArray(g.operations) && g.operations.every(id => ids.has(id))), 'guide schema');
-  check(p.examples.every(e => shape(e, 'id location mediaType name value') && ids.has(e.id)), 'example schema');
+  check(p.examples.every(e => shape(e, 'id location mediaType name value') && ids.has(e.id)
+    && [e.location, e.mediaType, e.name].every(text)), 'example schema');
   check(p.changes.every(c => shape(c, 'id kinds', 'migration') && ids.has(c.id)
-    && Array.isArray(c.kinds) && c.kinds.length && c.kinds.every(text)), 'change schema');
-  check(p.search.every(s => ids.has(s.id) ? shape(s, 'id operation resource summary title')
-    : shape(s, 'id body') && p.guides.some(g => g.id === s.id)), 'search schema');
-  check(p.cli.every(c => shape(c, 'id operation arguments exits usage output errors', 'installed') && ids.has(c.id))
-    && p.jobs.every(j => shape(j, 'id operation trigger context output errors', 'installed') && ids.has(j.id))
-    && p.extensions.every(e => shape(e, 'id operationId description') && ids.has(e.operationId)), 'reference schema');
+    && strings(c.kinds) && c.kinds.length && (c.migration === undefined || p.guides.some(g => g.id === c.migration))), 'change schema');
+  check(p.search.every(s => Object.values(s).every(text) && (ids.has(s.id)
+    ? shape(s, 'id operation resource summary title')
+    : shape(s, 'id body') && p.guides.some(g => g.id === s.id))), 'search schema');
+  check(p.cli.every(c => shape(c, 'id operation arguments exits usage output errors', 'installed') && ids.has(c.id)
+    && [c.operation, c.usage, c.output, c.errors].every(text) && optionalText(c.installed) && cliFields(c))
+    && p.jobs.every(j => shape(j, 'id operation trigger context output errors', 'installed') && ids.has(j.id)
+      && shape(j.context, 'authority') && [j.operation, j.trigger, j.output, j.errors, j.context.authority].every(text)
+      && optionalText(j.installed))
+    && p.extensions.every(e => shape(e, 'id operationId description') && ids.has(e.operationId)
+      && text(e.description)), 'reference schema');
 }
 
 // Trust is a separate input from the verified CI attestation, never dispatch data.

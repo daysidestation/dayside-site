@@ -58,6 +58,30 @@ test('rejects duplicate JSON keys and incompatible payloads even if repinned', (
   }
 });
 
+for (const [key, label, mutate] of [
+  ['iam', 'unlisted operation', p => { p.byOperation.zzz = Object.values(p.byOperation)[0]; }],
+  ['iam', 'unlisted action', p => { p.byAction.zzz = Object.values(p.byAction)[0]; }],
+  ['iam', 'unlisted resource', p => { p.byResource.zzz = Object.values(p.byResource)[0]; }],
+  ['iam', 'unlisted role', p => { p.byRole.zzz = p.byRole.owner; }],
+  ['iam', 'extra field', p => { p.byRole.admin.zzz = 'private'; }],
+  ['iam', 'invalid proof', p => { p.byAction['admin.enter'].proof = [{}]; }],
+  ['iam', 'unknown reference', p => { p.byResource['nfc.tags'].operations.push('private'); }],
+  ['examples', 'object media type', p => { p[0].mediaType = {}; }],
+  ['search', 'object body', p => { p[0].body = {}; }],
+  ['search', 'object title', p => { p.find(r => r.title).title = {}; }],
+  ['guides', 'object link', p => { p[0].related = [{}]; }],
+  ['operations', 'object selector', p => { p[0].selector.value = {}; }],
+]) {
+  test(`rejects repinned ${key} with ${label}`, () => {
+    const name = key + '.json';
+    const data = JSON.parse(bundle.files[name]);
+    mutate(data);
+    const bytes = Buffer.from(JSON.stringify(data));
+    assert.throws(repin({ files: { ...bundle.manifest.files, [name]: hash(bytes) } },
+      { ...bundle.files, [name]: bytes }), /schema/);
+  });
+}
+
 function archive(t, mutation = '') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
