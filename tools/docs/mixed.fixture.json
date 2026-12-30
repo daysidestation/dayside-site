@@ -1,0 +1,1010 @@
+{
+  "manifest.json": {
+    "buildUtc": "2026-12-30T00:00:00.000Z",
+    "docsSha": "d6bdd98bbb77b4e37d06c99596b30f93918d8686",
+    "files": {
+      "asyncapi.json": "2407184ed8600cb00d4210088073e039858b57a3e3f0990dcd09acf769895cb1",
+      "changes.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "cli.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "examples.json": "6517c0a7f01c76fbd34893c6f6e59fe58518fa8fd348d6ac8a7c8f2e5b6c4d4b",
+      "extensions.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "guides.json": "c855f598221db74711393fa811c11421ee3423155a46c5c19a84719d3793f351",
+      "iam.json": "cf4557f3c78cbb74a1bc8b3494a6a5107f125d2601f8609f9fd053fc242e4f8f",
+      "jobs.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "openapi.json": "4f9a49f8db53f5ebf5f59071135cadb8428397f87a1e44f202fa9d1f3fe48f9a",
+      "operations.json": "93edf898b05373af6972ea4c34c98f8457bcd67329d25c52bf8d9521a599eb67",
+      "search.json": "aa063f0f84b459990c676415d9d3a588bdbdd968a3034bd6a73824c3a7d98b6a"
+    },
+    "format": 1,
+    "softwareTag": null,
+    "sourceSha": "d6bdd98bbb77b4e37d06c99596b30f93918d8686",
+    "workerVersion": null
+  },
+  "openapi.json": {
+    "components": {
+      "securitySchemes": {
+        "session": {
+          "scheme": "bearer",
+          "type": "http"
+        }
+      }
+    },
+    "info": {
+      "description": "v0 · Beta · Subject to change. Partial coverage.",
+      "title": "Dayside Station",
+      "version": "v0"
+    },
+    "openapi": "3.1.0",
+    "paths": {
+      "/api/v1/admin/household/nfc": {
+        "post": {
+          "deprecated": false,
+          "description": "Manage tags",
+          "operationId": "nfc.household",
+          "parameters": [],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "read": {
+                    "value": {
+                      "op": "read"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "read"
+                      ],
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "op"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "examples": {
+                    "list": {
+                      "value": {
+                        "canMap": true,
+                        "canRemove": false,
+                        "status": "listed",
+                        "tags": [
+                          {
+                            "editable": true,
+                            "kind": "content",
+                            "title": "A sample song",
+                            "uid": "04cc"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "schema": {
+                    "anyOf": [
+                      {
+                        "properties": {
+                          "canMap": {
+                            "type": "boolean"
+                          },
+                          "canRemove": {
+                            "type": "boolean"
+                          },
+                          "status": {
+                            "const": "listed"
+                          },
+                          "tags": {
+                            "items": {
+                              "properties": {
+                                "editable": {
+                                  "type": "boolean"
+                                },
+                                "kind": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "uid": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "uid",
+                                "kind",
+                                "title",
+                                "editable"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "status",
+                          "tags",
+                          "canMap",
+                          "canRemove"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "properties": {
+                          "admin": {
+                            "properties": {
+                              "canMap": {
+                                "type": "boolean"
+                              },
+                              "canRemove": {
+                                "type": "boolean"
+                              },
+                              "mapping": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ]
+                              },
+                              "revision": {
+                                "type": "string"
+                              },
+                              "state": {
+                                "type": "string"
+                              },
+                              "uid": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "uid",
+                              "state",
+                              "revision",
+                              "mapping",
+                              "canMap",
+                              "canRemove"
+                            ],
+                            "type": "object"
+                          },
+                          "status": {
+                            "const": "admin"
+                          }
+                        },
+                        "required": [
+                          "status",
+                          "admin"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  }
+                }
+              },
+              "description": "The tag list, or one tag as it is after the command"
+            },
+            "400": {
+              "content": {
+                "text/plain": {
+                  "examples": {
+                    "sample": {
+                      "value": "Bad Request"
+                    }
+                  },
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Unknown op, a field the op does not take, or a value that cannot be used"
+            },
+            "401": {
+              "content": {
+                "text/plain": {
+                  "examples": {
+                    "sample": {
+                      "value": "Unauthorized"
+                    }
+                  },
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Session required"
+            },
+            "403": {
+              "content": {
+                "text/plain": {
+                  "examples": {
+                    "sample": {
+                      "value": "Forbidden"
+                    }
+                  },
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "The permission is missing, or the request names a household, person or device"
+            },
+            "503": {
+              "content": {
+                "text/plain": {
+                  "examples": {
+                    "sample": {
+                      "value": "Service Unavailable"
+                    }
+                  },
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "The tags or the access rules cannot be read now"
+            }
+          },
+          "security": [
+            {
+              "session": []
+            }
+          ],
+          "summary": "Tags",
+          "x-variants": [
+            {
+              "access": "protected",
+              "deprecated": false,
+              "id": "nfc.household~read",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "examples": {
+                      "read": {
+                        "value": {
+                          "op": "read"
+                        }
+                      }
+                    },
+                    "schema": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "op": {
+                          "enum": [
+                            "read"
+                          ],
+                          "type": "string"
+                        },
+                        "uid": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "op"
+                      ],
+                      "type": "object"
+                    }
+                  }
+                },
+                "required": true
+              },
+              "requirements": {
+                "actions": [
+                  "nfc.household.read"
+                ],
+                "authority": "admin",
+                "caller": [
+                  "account"
+                ],
+                "checks": [],
+                "conditions": {},
+                "effects": [
+                  "read"
+                ],
+                "entryGates": [
+                  "admin.enter"
+                ],
+                "proof": [
+                  "session"
+                ],
+                "relationship": null,
+                "resource": "tags",
+                "roleDefaults": [
+                  "admin",
+                  "owner"
+                ],
+                "scope": "household",
+                "surfaces": [
+                  "browser"
+                ],
+                "target": "household"
+              },
+              "responses": {
+                "200": {
+                  "content": {
+                    "application/json": {
+                      "examples": {
+                        "list": {
+                          "value": {
+                            "canMap": true,
+                            "canRemove": false,
+                            "status": "listed",
+                            "tags": [
+                              {
+                                "editable": true,
+                                "kind": "content",
+                                "title": "A sample song",
+                                "uid": "04cc"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "schema": {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "canMap": {
+                                "type": "boolean"
+                              },
+                              "canRemove": {
+                                "type": "boolean"
+                              },
+                              "status": {
+                                "const": "listed"
+                              },
+                              "tags": {
+                                "items": {
+                                  "properties": {
+                                    "editable": {
+                                      "type": "boolean"
+                                    },
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "uid": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "uid",
+                                    "kind",
+                                    "title",
+                                    "editable"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "status",
+                              "tags",
+                              "canMap",
+                              "canRemove"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "properties": {
+                              "admin": {
+                                "properties": {
+                                  "canMap": {
+                                    "type": "boolean"
+                                  },
+                                  "canRemove": {
+                                    "type": "boolean"
+                                  },
+                                  "mapping": {
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ]
+                                  },
+                                  "revision": {
+                                    "type": "string"
+                                  },
+                                  "state": {
+                                    "type": "string"
+                                  },
+                                  "uid": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "uid",
+                                  "state",
+                                  "revision",
+                                  "mapping",
+                                  "canMap",
+                                  "canRemove"
+                                ],
+                                "type": "object"
+                              },
+                              "status": {
+                                "const": "admin"
+                              }
+                            },
+                            "required": [
+                              "status",
+                              "admin"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "description": "The tag list, or one tag as it is after the command"
+                },
+                "400": {
+                  "content": {
+                    "text/plain": {
+                      "examples": {
+                        "sample": {
+                          "value": "Bad Request"
+                        }
+                      },
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "description": "Unknown op, a field the op does not take, or a value that cannot be used"
+                },
+                "401": {
+                  "content": {
+                    "text/plain": {
+                      "examples": {
+                        "sample": {
+                          "value": "Unauthorized"
+                        }
+                      },
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "description": "Session required"
+                },
+                "403": {
+                  "content": {
+                    "text/plain": {
+                      "examples": {
+                        "sample": {
+                          "value": "Forbidden"
+                        }
+                      },
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "description": "The permission is missing, or the request names a household, person or device"
+                },
+                "503": {
+                  "content": {
+                    "text/plain": {
+                      "examples": {
+                        "sample": {
+                          "value": "Service Unavailable"
+                        }
+                      },
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "description": "The tags or the access rules cannot be read now"
+                }
+              },
+              "selector": {
+                "in": "body",
+                "name": "op",
+                "value": "read"
+              },
+              "summary": "Manage tags",
+              "title": "Tags"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "asyncapi.json": {
+    "asyncapi": "3.0.0",
+    "channels": {},
+    "info": {
+      "description": "v0 · Beta · Subject to change. Partial coverage.",
+      "title": "Dayside Station",
+      "version": "v0"
+    },
+    "operations": {}
+  },
+  "operations.json": [
+    {
+      "access": "protected",
+      "action": "nfc.household.read",
+      "channel": "http",
+      "documentation": {
+        "group": "Devices",
+        "resource": "tags",
+        "summary": "Manage tags",
+        "title": "Tags"
+      },
+      "http": {
+        "description": "Manage tags",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "read": {
+                  "value": {
+                    "op": "read"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "read"
+                    ],
+                    "type": "string"
+                  },
+                  "uid": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "op"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "list": {
+                    "value": {
+                      "canMap": true,
+                      "canRemove": false,
+                      "status": "listed",
+                      "tags": [
+                        {
+                          "editable": true,
+                          "kind": "content",
+                          "title": "A sample song",
+                          "uid": "04cc"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "canMap": {
+                          "type": "boolean"
+                        },
+                        "canRemove": {
+                          "type": "boolean"
+                        },
+                        "status": {
+                          "const": "listed"
+                        },
+                        "tags": {
+                          "items": {
+                            "properties": {
+                              "editable": {
+                                "type": "boolean"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "uid": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "uid",
+                              "kind",
+                              "title",
+                              "editable"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "tags",
+                        "canMap",
+                        "canRemove"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "admin": {
+                          "properties": {
+                            "canMap": {
+                              "type": "boolean"
+                            },
+                            "canRemove": {
+                              "type": "boolean"
+                            },
+                            "mapping": {
+                              "type": [
+                                "object",
+                                "null"
+                              ]
+                            },
+                            "revision": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "type": "string"
+                            },
+                            "uid": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "uid",
+                            "state",
+                            "revision",
+                            "mapping",
+                            "canMap",
+                            "canRemove"
+                          ],
+                          "type": "object"
+                        },
+                        "status": {
+                          "const": "admin"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "admin"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "The tag list, or one tag as it is after the command"
+          },
+          "400": {
+            "content": {
+              "text/plain": {
+                "examples": {
+                  "sample": {
+                    "value": "Bad Request"
+                  }
+                },
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Unknown op, a field the op does not take, or a value that cannot be used"
+          },
+          "401": {
+            "content": {
+              "text/plain": {
+                "examples": {
+                  "sample": {
+                    "value": "Unauthorized"
+                  }
+                },
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Session required"
+          },
+          "403": {
+            "content": {
+              "text/plain": {
+                "examples": {
+                  "sample": {
+                    "value": "Forbidden"
+                  }
+                },
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The permission is missing, or the request names a household, person or device"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "examples": {
+                  "sample": {
+                    "value": "Service Unavailable"
+                  }
+                },
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The tags or the access rules cannot be read now"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Tags"
+      },
+      "id": "nfc.household~read",
+      "operation": "POST /api/v1/admin/household/nfc",
+      "operationId": "nfc.household",
+      "publication": {
+        "visibility": "published"
+      },
+      "sandbox": {
+        "adapter": "nfc",
+        "support": "simulated"
+      },
+      "selector": {
+        "in": "body",
+        "name": "op",
+        "value": "read"
+      },
+      "stability": "experimental",
+      "variant": "read"
+    }
+  ],
+  "iam.json": {
+    "byAction": {
+      "admin.enter": {
+        "authority": "admin",
+        "caller": [
+          "account"
+        ],
+        "checks": [],
+        "configuration": "In Admin, review the permission iam.admin.enter and check the caller’s access.",
+        "effects": [
+          "read"
+        ],
+        "inheritedBy": [],
+        "operations": [
+          "nfc.household~read"
+        ],
+        "proof": [
+          "session"
+        ],
+        "relationship": null,
+        "resources": [
+          "tags"
+        ],
+        "roleDefaults": [
+          "admin",
+          "owner"
+        ],
+        "scope": "household",
+        "surfaces": [
+          "browser"
+        ],
+        "target": "app"
+      },
+      "nfc.household.read": {
+        "authority": "admin",
+        "caller": [
+          "account"
+        ],
+        "checks": [],
+        "configuration": "In Admin, review the permission nfc.household.read and check the caller’s access.",
+        "effects": [
+          "read"
+        ],
+        "inheritedBy": [],
+        "operations": [
+          "nfc.household~read"
+        ],
+        "proof": [
+          "session"
+        ],
+        "relationship": null,
+        "resources": [
+          "tags"
+        ],
+        "roleDefaults": [
+          "admin",
+          "owner"
+        ],
+        "scope": "household",
+        "surfaces": [
+          "browser"
+        ],
+        "target": "household"
+      }
+    },
+    "byOperation": {
+      "nfc.household~read": {
+        "actions": [
+          "nfc.household.read"
+        ],
+        "authority": "admin",
+        "caller": [
+          "account"
+        ],
+        "checks": [],
+        "conditions": {},
+        "effects": [
+          "read"
+        ],
+        "entryGates": [
+          "admin.enter"
+        ],
+        "proof": [
+          "session"
+        ],
+        "relationship": null,
+        "resource": "tags",
+        "roleDefaults": [
+          "admin",
+          "owner"
+        ],
+        "scope": "household",
+        "surfaces": [
+          "browser"
+        ],
+        "target": "household"
+      }
+    },
+    "byResource": {
+      "tags": {
+        "actions": [
+          "admin.enter",
+          "nfc.household.read"
+        ],
+        "operations": [
+          "nfc.household~read"
+        ]
+      }
+    },
+    "byRole": {
+      "admin": {
+        "actions": [
+          "admin.enter",
+          "nfc.household.read"
+        ],
+        "label": "Shipped default",
+        "operations": [
+          "nfc.household~read"
+        ]
+      },
+      "owner": {
+        "actions": [
+          "admin.enter",
+          "nfc.household.read"
+        ],
+        "label": "Shipped default",
+        "operations": [
+          "nfc.household~read"
+        ]
+      }
+    }
+  },
+  "cli.json": [],
+  "jobs.json": [],
+  "extensions.json": [],
+  "guides.json": [
+    {
+      "audience": "self-hoster",
+      "body": "# Inspect tags\n\n[List tags](nfc.household~read)\n",
+      "id": "guide.inspect-tags",
+      "operations": [
+        "nfc.household~read"
+      ],
+      "publication": "published",
+      "related": []
+    }
+  ],
+  "examples.json": [
+    {
+      "id": "nfc.household~read",
+      "location": "200",
+      "mediaType": "application/json",
+      "name": "list",
+      "value": {
+        "canMap": true,
+        "canRemove": false,
+        "status": "listed",
+        "tags": [
+          {
+            "editable": true,
+            "kind": "content",
+            "title": "A sample song",
+            "uid": "04cc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nfc.household~read",
+      "location": "400",
+      "mediaType": "text/plain",
+      "name": "sample",
+      "value": "Bad Request"
+    },
+    {
+      "id": "nfc.household~read",
+      "location": "401",
+      "mediaType": "text/plain",
+      "name": "sample",
+      "value": "Unauthorized"
+    },
+    {
+      "id": "nfc.household~read",
+      "location": "403",
+      "mediaType": "text/plain",
+      "name": "sample",
+      "value": "Forbidden"
+    },
+    {
+      "id": "nfc.household~read",
+      "location": "503",
+      "mediaType": "text/plain",
+      "name": "sample",
+      "value": "Service Unavailable"
+    },
+    {
+      "id": "nfc.household~read",
+      "location": "request",
+      "mediaType": "application/json",
+      "name": "read",
+      "value": {
+        "op": "read"
+      }
+    }
+  ],
+  "search.json": [
+    {
+      "body": "# Inspect tags\n\n[List tags](nfc.household~read)\n",
+      "id": "guide.inspect-tags"
+    },
+    {
+      "id": "nfc.household~read",
+      "operation": "POST /api/v1/admin/household/nfc",
+      "resource": "tags",
+      "summary": "Manage tags",
+      "title": "Tags"
+    }
+  ],
+  "changes.json": []
+}

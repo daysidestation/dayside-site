@@ -80,10 +80,23 @@ test('renders command exits, triggers, event schemas, extensions and migration l
   }
 });
 
-test('a verified build includes docs in the sitemap and omits analytics from docs', async () => {
+test('verified mixed NFC build keeps read discoverable and excludes the shared hidden sibling from all files', async () => {
   const { execFileSync } = await import('node:child_process');
   const { createHash } = await import('node:crypto');
   const { cp, symlink, writeFile } = await import('node:fs/promises');
+  // Offline only. Reproduce on Station d6bdd98 with NODE_ENV=test and Node 22.
+  // Use project.test.mjs fixture() unchanged and check the public row's shared
+  // request includes examples.map.value.contentId = PRIVATE_CANARY. Set its
+  // http.responses[200].links to {hidden:{operationId:'nfc.household~map',
+  // href:'/docs/http/nfc.household~map/'}}. Call build.mjs compileSelection
+  // with those rows and the one guide from mixed.fixture.json['guides.json'].
+  // Feed its payload to bundle.mjs buildBundle with the checked-in stamp,
+  // blocked:false and empty publicChanges/privateChanges. Store manifest.json
+  // and the parsed members in one JSON object. Preserve key order and pin the
+  // returned digest separately. Never regenerate trust during the site test.
+  const mixed = JSON.parse(await readFile(new URL('./mixed.fixture.json',import.meta.url),'utf8'));
+  const identity = { ...trust, sourceSha:'d6bdd98bbb77b4e37d06c99596b30f93918d8686',
+    digest:'d5ae15ac476694b574118b5e866f5cb3f8ffdb5387f9107013fc9cbd0b814b60' };
   const root = await mkdtemp(join(tmpdir(),'docs-build-'));
   try {
     for (const f of await readdir('.')) {
@@ -97,18 +110,32 @@ test('a verified build includes docs in the sitemap and omits analytics from doc
 import sys,json,zipfile
 with zipfile.ZipFile(sys.argv[1],'w') as z:
     for k,v in json.load(sys.stdin).items(): z.writestr(k,v)
-`,archive],{input:JSON.stringify({'manifest.json':JSON.stringify(bundle.manifest),
-      ...Object.fromEntries(Object.entries(bundle.files).map(([key,b]) => [key,b.toString()]))})});
-    await writeFile(pins,JSON.stringify({...trust,archiveSha:createHash('sha256').update(await readFile(archive)).digest('hex')}));
+`,archive],{input:JSON.stringify(Object.fromEntries(Object.entries(mixed).map(([path,value]) => [path,JSON.stringify(value)])))});
+    await writeFile(pins,JSON.stringify({...identity,archiveSha:createHash('sha256').update(await readFile(archive)).digest('hex')}));
     execFileSync(process.execPath,['build.mjs'],{cwd:root,stdio:'pipe',env:{...process.env,DOCS_ARCHIVE:archive,
       DOCS_TRUST:pins,CLICKY_SITE_ID:'test-only',CLICKY_JS_PATH:'/analytics-canary.js'}});
     const dist = join(root,'dist');
     assert.match(await readFile(join(dist,'sitemap.xml'),'utf8'), /docs\/http\/nfc.household~read\//);
+    const readPath = 'docs/http/nfc.household~read/';
+    const read = await readFile(join(dist,readPath,'index.html'),'utf8');
+    assert.match(read, /nfc\.household\.read/);
+    assert.match(read, /listed/);
+    for (const file of ['docs/index.html','docs/http/nfc.household/index.html','docs/search.json','docs/guides/guide.inspect-tags/index.html']) {
+      assert.ok((await readFile(join(dist,file),'utf8')).includes('/'+readPath),file);
+    }
+    const spec = JSON.parse(await readFile(join(dist,'docs/downloads/openapi.json'),'utf8'));
+    const endpoint = spec.paths['/api/v1/admin/household/nfc'].post;
+    assert.deepEqual(endpoint['x-variants'].map(v => v.id),['nfc.household~read']);
+    const hidden = ['PRIVATE_CANARY','contentId','nfc.household~map','nfc.household%7Emap',
+      'nfc.household.map','/docs/guides/guide.assign-tag/','/docs/http/nfc.household~map/',
+      '/docs/iam/actions/nfc.household.map/','nfc.household~remove'];
     for (const f of await readdir(dist,{recursive:true,withFileTypes:true})) {
       if (!f.isFile()) continue;
       const path = join(f.parentPath,f.name);
       const data = await readFile(path);
-      assert.ok(!data.includes('PRIVATE_CANARY'),path);
+      for (const token of hidden) {
+        assert.ok(!path.includes(token) && !data.includes(token),token+' leaked into '+path);
+      }
       if (path.startsWith(join(dist,'docs')+'/')) assert.ok(!data.includes('analytics-canary'),path);
     }
   } finally {
