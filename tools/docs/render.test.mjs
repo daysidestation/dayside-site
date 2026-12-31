@@ -120,7 +120,10 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     const read = await readFile(join(dist,readPath,'index.html'),'utf8');
     assert.match(read, /nfc\.household\.read/);
     assert.match(read, /listed/);
-    for (const file of ['docs/index.html','docs/http/nfc.household/index.html','docs/search.json','docs/guides/guide.inspect-tags/index.html']) {
+    // The landing page lists groups. Each group page lists its operations.
+    const [group] = await readdir(join(dist,'docs/groups'));
+    assert.ok((await readFile(join(dist,'docs/index.html'),'utf8')).includes('/docs/groups/'+group+'/'));
+    for (const file of ['docs/groups/'+group+'/index.html','docs/http/nfc.household/index.html','docs/search.json','docs/guides/guide.inspect-tags/index.html']) {
       assert.ok((await readFile(join(dist,file),'utf8')).includes('/'+readPath),file);
     }
     const spec = JSON.parse(await readFile(join(dist,'docs/downloads/openapi.json'),'utf8'));

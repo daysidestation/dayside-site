@@ -233,6 +233,8 @@ export async function renderDocs({ manifest, ...payload }, outDir, worker) {
     },d.summary);
     item.group = d.group;
     item.resource = d.resource;
+    item.route = op.operation;
+    item.minor = /^(HEAD|OPTIONS) /.test(op.operation) || op.access === 'refused';
     lookup.set(id,item);
   }
   for (const [path,variants] of groups) {
@@ -258,12 +260,29 @@ export async function renderDocs({ manifest, ...payload }, outDir, worker) {
   add('Overview','guides','Guides','guides',index('Guides'));
   add('Overview','iam','Identity and access','iam',() => ['Permissions','Resources','Role defaults'].map(type => section(type,index(type)())).join(''));
   add('Overview','changes','Changes','changes',() => changesFor(changes) || '<p>No changes recorded for this revision.</p>');
+  // One page per group keeps every operation reachable without listing the
+  // whole API in each page's sidebar.
+  const sets = [...Map.groupBy(entries.filter(e => e.group),e => e.type+' / '+e.group)]
+    .toSorted(([a],[b]) => a < b ? -1 : a > b ? 1 : 0);
+  const routes = items => list(items,e => `<a class="row" href="${e.href}"><b>${esc(e.title)}</b><span>${code(e.route)}</span></a>`);
+  for (const [name,items] of sets) {
+    const [main,minor] = [items.filter(e => !e.minor),items.filter(e => e.minor)];
+    const page = add('Groups','group.'+slug(name),items[0].group,'groups/'+slug(name),() =>
+      list([...Map.groupBy(main,e => e.resource)],([resource,ops]) => section(resource,routes(ops)))
+      + section('HEAD, preflight and refused methods',routes(minor)),items.length+(items.length === 1 ? ' operation' : ' operations'));
+    page.channel = items[0].type;
+    for (const e of items) e.page = page;
+  }
+  const groupList = channel => {
+    const pages = entries.filter(e => e.type === 'Groups' && e.channel === channel);
+    return pages.length ? heading(channel)+`<div class="groups">${rows(pages)}</div>` : '';
+  };
   const downloads = ['openapi','asyncapi','iam','cli','jobs','extensions','changes'];
   for (const name of downloads) files.set('docs/downloads/'+name+'.json',JSON.stringify(payload[name]));
   add('Overview','downloads','Downloads','downloads',() => list(downloads,name =>
     `<p><a download href="/docs/downloads/${name}.json">${name}.json</a></p>`));
   add('Overview','reference','API reference','',() => '<p class="lead">Choose a resource or start with a step-by-step guide.</p>'
-    +section('Guides',index('Guides')()) + list([...Object.values(channels),'Extensions'],type => section(type,index(type)())));
+    +section('Guides',index('Guides')()) + list(Object.values(channels),groupList) + section('Extensions',index('Extensions')()));
   files.set('docs/search.json',JSON.stringify(searchIndex(entries,payload)));
   for (const script of ['browser','search','handoff',...(runtime ? ['playground','inspector'] : [])]) files.set('docs/'+script+'.mjs',await readFile(new URL('./'+script+'.mjs',import.meta.url)));
   for (const item of entries) {
@@ -288,9 +307,10 @@ export async function renderDocs({ manifest, ...payload }, outDir, worker) {
 
 function layout(item,entries,stamp) {
   const navLink = entry => `<a ${entry === item ? 'aria-current="page" ' : ''}href="${entry.href}">${esc(entry.title)}</a>`;
-  const navigation = list([...Map.groupBy(entries.filter(e=>e.group),e=>e.type + ' / ' + e.group)],([group,items]) =>
-    `<h3>${esc(group)}</h3>${list([...Map.groupBy(items,e=>e.resource)],([resource,ops]) =>
-      `<strong>${esc(resource)}</strong>${list(ops,navLink)}`)}`)
+  const page = item.type === 'Groups' ? item : item.page;
+  const siblings = page ? entries.filter(e => e.page === page && (!e.minor || e === item)) : [];
+  const navigation = (page ? `<h3>${esc(page.channel)} / ${esc(page.title)}</h3>${navLink(page).replace(esc(page.title)+'</a>','All in this group</a>')}`
+    + list([...Map.groupBy(siblings,e=>e.resource)],([resource,ops]) => `<strong>${esc(resource)}</strong>${list(ops,navLink)}`) : '')
     + list(['Guides','Extensions','Overview'],type => section(type,list(entries.filter(e=>e.type === type),navLink)));
   const { sourceSha,docsSha,buildUtc,softwareTag } = stamp;
   const wide = item.group;
@@ -308,7 +328,7 @@ function layout(item,entries,stamp) {
 <button hidden id="search">Search <kbd>/</kbd></button><button hidden id="menu">Menu</button></header>
 <div class="notice"><strong>v0 · Beta · Subject to change</strong> <span>Partial coverage · No compatibility guarantee</span> <a href="#revision">Build details ↓</a></div>
 <main><nav aria-label="Documentation">${navigation}</nav>
-<article id="content"><div class="crumb">${link('/docs/','Docs')} / ${esc(item.type)}${wide ? ' / '+esc(item.group)+' / '+esc(item.resource) : ''}</div>
+<article id="content"><div class="crumb">${link('/docs/','Docs')} / ${esc(item.type)}${wide ? ' / '+link(item.page.href,item.group)+' / '+esc(item.resource) : ''}</div>
 <div class="${wide ? 'operation' : 'reading'}">${wide || item.type === 'Guides' ? '' : '<h1>'+esc(item.title)+'</h1>'}${item.content()}</div>
 <footer id="revision">${esc(item.id)} · Built <time>${esc(buildUtc)}</time> UTC
 <br>Software ${esc(softwareTag ?? '')} ${code(sourceSha)}${docsSha !== sourceSha ? '<br>Documentation '+code(docsSha) : ''}

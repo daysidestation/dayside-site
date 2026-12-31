@@ -5,6 +5,8 @@ import { illustratePyramid, projectStrip } from './tools/illo/pyramid.mjs';
 import { renderResearch } from './tools/landing/research.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { gunzipSync } from 'node:zlib';
 import yaml from 'js-yaml';
 import { icon as tablerIcon } from './tools/tokens/icons.mjs';
 import { validateSetups, renderSetups, contextFrom, esc } from './tools/setups/render.mjs';
@@ -388,7 +390,12 @@ for (const f of STATIC) fs.cpSync(path.join(root, f), path.join(out, f), { recur
 // out of the sitemap and analytics. A verified preview build renders its own.
 if (!docs) {
   // Page URLs carry no trailing slash, so each index.html becomes <page>.html.
-  const source = path.join(root, 'published-docs');
+  // published-docs.json.gz is written by tools/docs/publish.mjs.
+  const { manifest, files } = JSON.parse(gunzipSync(fs.readFileSync(path.join(root, 'published-docs.json.gz'))));
+  const { renderDocs } = await import('./tools/docs/render.mjs');
+  const rendered = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
+  await renderDocs({ ...Object.fromEntries(Object.entries(files).map(([name, text]) => [name.slice(0, -5), JSON.parse(text)])), manifest }, rendered);
+  const source = path.join(rendered, 'docs');
   const unslash = text => text.replace(/(["'])(\/docs(?:\/[^"'#]*)?)\/(?=["'#])/g, '$1$2');
   for (const entry of fs.readdirSync(source, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue;
@@ -399,6 +406,7 @@ if (!docs) {
     if (/\.html$|search\.json$/.test(entry.name)) fs.writeFileSync(to, unslash(fs.readFileSync(from, 'utf8')));
     else fs.copyFileSync(from, to);
   }
+  fs.rmSync(rendered, { recursive: true, force: true });
 }
 
 const page = renderHardware(yaml.load(fs.readFileSync(path.join(root, 'kits.yml'), 'utf8')));

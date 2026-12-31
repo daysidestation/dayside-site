@@ -31,7 +31,10 @@ document.addEventListener('keydown',event => {
 let index;
 function refresh() {
   if (!index) return;
-  const items = matches(index,input.value,filter.value);
+  // Title matches first, and only as many rows as anyone will read.
+  const words = input.value.trim().toLowerCase();
+  const items = matches(index,input.value,filter.value)
+    .toSorted((a,b) => b.title.toLowerCase().includes(words) - a.title.toLowerCase().includes(words)).slice(0,60);
   results.replaceChildren();
   for (const item of items) {
     const row = document.createElement('a');

@@ -132,3 +132,6 @@ aside { grid-column:2; grid-row:1 / span 2 }
   h1 { font-size:36px }
   .jump { display:inline-block; margin-top:8px; font-size:14px }
 }
+
+.groups { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:0 22px }
+.crumb a { color:inherit }
