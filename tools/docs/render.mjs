@@ -10,12 +10,12 @@ const md = new MarkdownIt({ html: false });
 const esc = value => md.utils.escapeHtml(String(value));
 const list = (items, render) => items.map(render).join('');
 const channels = { http: 'HTTP', ws: 'WebSocket', cli: 'CLI', job: 'Jobs' };
-const heading = text => `<h2>${esc(text)}</h2>`;
 const code = text => `<code>${esc(text)}</code>`;
 const link = (path, label) => `<a href="${esc(path)}">${esc(label)}</a>`;
 const pretty = value => JSON.stringify(value, null, 2);
 const block = (value, language = 'json') => `<pre><code>${hljs.highlight(value,{language}).value}</code></pre>`;
 const section = (title, html) => html ? heading(title) + html : '';
+const heading = text => `<h2 id="${slug(text)}"><a class="anchor" href="#${slug(text)}">${esc(text)}</a></h2>`;
 const slug = title => title.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function segment(id) {
   if (!/^[a-zA-Z0-9][a-zA-Z0-9._~-]*$/.test(id)) throw new Error('Unsafe documentation identifier');
@@ -55,15 +55,15 @@ function policy(node, roles) {
 function httpContract(http) {
   const schema = s => s ? `<details><summary>Schema</summary>${block(pretty(s))}</details>` : '';
   return section('Parameters', list(http.parameters ?? [], p =>
-    `<p>${code(p.name)} · ${esc(p.in)} · ${p.required ? 'required' : 'optional'} ${esc(p.description ?? '')}</p>${schema(p.schema)}`))
+    `<p id="${slug('parameter-'+p.in+'-'+p.name)}"><a class="anchor" href="#${slug('parameter-'+p.in+'-'+p.name)}">${code(p.name)}</a> · ${esc(p.in)} · ${p.required ? 'required' : 'optional'} ${esc(p.description ?? '')}</p>${schema(p.schema)}`))
     + section('Request body', list(Object.entries(http.requestBody?.content ?? {}), ([type,{schema:s}]) =>
       `<small>${esc(type)} · ${http.requestBody.required ? 'required' : 'optional'}</small>`
       + list(Object.entries(s?.properties ?? {}), ([key,field]) =>
-        `<div class="field">${code(key)} <small>${esc(field.type ?? typeof field.const)} · ${s.required?.includes(key) ? 'required' : 'optional'}</small>
+        `<div class="field" id="${slug('body-'+key)}"><a class="anchor" href="#${slug('body-'+key)}">${code(key)}</a> <small>${esc(field.type ?? typeof field.const)} · ${s.required?.includes(key) ? 'required' : 'optional'}</small>
         ${field.const !== undefined ? ' · Set to ' + code(JSON.stringify(field.const)) : ''}
         ${field.description ? '<p>'+esc(field.description)+'</p>' : ''}</div>`) + schema(s)))
     + section('Responses', list(Object.entries(http.responses), ([status,response]) =>
-      `<details class="field"><summary>${code(status)} &nbsp;${esc(response.description)}</summary>${
+      `<details class="field" id="status-${slug(status)}"><summary>${code(status)} &nbsp;${esc(response.description)}</summary><a class="anchor permalink" href="#status-${slug(status)}">Link to this response</a>${
         list(Object.entries(response.content ?? {}), ([type,media]) => esc(type) + schema(media.schema))
       }</details>`));
 }
@@ -124,12 +124,12 @@ function samples(op, examples, manifest, runtime) {
   const versions = requests.map(sample => clients(op,sample));
   const request = requests.length ? `<div class="bar"><strong>Request</strong>${requests.length > 1 ? select('Example',requests.map(e=>e.name)) : ''}${copy('request')}</div>
     ${list(requests, (sample,i) => {
-      return `<div data-request><div class="language"><span class="example-name">${esc(sample.name)}</span><span class="media">${esc(sample.mediaType)}</span>${select('Language',Object.keys(versions[i]))}</div>
+      return `<div data-request id="${slug('request-'+sample.name)}"><div class="language"><span class="example-name">${esc(sample.name)}</span><span class="media">${esc(sample.mediaType)}</span>${select('Language',Object.keys(versions[i]))}</div>
       ${list(Object.entries(versions[i]),([name,html]) => `<div data-client><b>${esc(name)}</b>${html}</div>`)}</div>`;
     })}` : '';
   const results = responses.length ? `<div class="bar"><strong>Response</strong>${copy('response')}</div>
     <div data-tabs hidden>${list(responses,e=>`<button>${esc(e.location)}${e.name === 'sample' ? '' : ' · '+esc(e.name)}</button>`)}</div>
-    ${list(responses,e=>`<div data-result><b>${esc(e.location)} · ${esc(e.name)}</b>${
+    ${list(responses,e=>`<div data-result id="${slug('example-'+e.location+'-'+e.name)}"><b>${esc(e.location)} · ${esc(e.name)}</b>${
       e.mediaType === 'application/json' ? block(pretty(e.value)) : block(String(e.value),'plaintext')}</div>`)}` : '';
   const enabled = runtime?.requests.some(sample => sample.id === op.id);
   const controls = enabled ? `data-revision="${esc(runtime.revision)}" data-pins="${esc(JSON.stringify(runtime.pins))}"
@@ -305,13 +305,30 @@ export async function renderDocs({ manifest, ...payload }, outDir, worker) {
   return [...files.keys()];
 }
 
+// Anchors come from names, so two can match on one page, or match an ID the
+// page itself uses. Number the later ones and point their own links at them.
+const reserved = ['search','menu','content','drawer','finder','results','revision','examples'];
+function uniqueAnchors(html) {
+  const used = new Set(reserved);
+  return html.replace(/ id="([^"]*)"((?:[^>]*>)(?:<a class="anchor" href="#\1")?)/g,(all,id,rest) => {
+    if (id === 'examples') return all;
+    let name = id || 'section';
+    for (let n = 2; used.has(name); n++) name = (id || 'section')+'-'+n;
+    used.add(name);
+    return ` id="${name}"${rest.replace('href="#'+id+'"','href="#'+name+'"')}`;
+  });
+}
+
 function layout(item,entries,stamp) {
   const navLink = entry => `<a ${entry === item ? 'aria-current="page" ' : ''}href="${entry.href}">${esc(entry.title)}</a>`;
   const page = item.type === 'Groups' ? item : item.page;
   const siblings = page ? entries.filter(e => e.page === page && (!e.minor || e === item)) : [];
   const navigation = (page ? `<h3>${esc(page.channel)} / ${esc(page.title)}</h3>${navLink(page).replace(esc(page.title)+'</a>','All in this group</a>')}`
     + list([...Map.groupBy(siblings,e=>e.resource)],([resource,ops]) => `<strong>${esc(resource)}</strong>${list(ops,navLink)}`) : '')
-    + list(['Guides','Extensions','Overview'],type => section(type,list(entries.filter(e=>e.type === type),navLink)));
+    + list(['Guides','Extensions','Overview'],type => {
+      const items = entries.filter(e=>e.type === type);
+      return items.length ? `<h2>${type}</h2>${list(items,navLink)}` : '';
+    });
   const { sourceSha,docsSha,buildUtc,softwareTag } = stamp;
   const wide = item.group;
   return `<!doctype html>
@@ -329,7 +346,7 @@ function layout(item,entries,stamp) {
 <div class="notice"><strong>v0 · Beta · Subject to change</strong> <span>Partial coverage · No compatibility guarantee</span> <a href="#revision">Build details ↓</a></div>
 <main><nav aria-label="Documentation">${navigation}</nav>
 <article id="content"><div class="crumb">${link('/docs/','Docs')} / ${esc(item.type)}${wide ? ' / '+link(item.page.href,item.group)+' / '+esc(item.resource) : ''}</div>
-<div class="${wide ? 'operation' : 'reading'}">${wide || item.type === 'Guides' ? '' : '<h1>'+esc(item.title)+'</h1>'}${item.content()}</div>
+<div class="${wide ? 'operation' : 'reading'}">${wide || item.type === 'Guides' ? '' : '<h1>'+esc(item.title)+'</h1>'}${uniqueAnchors(item.content())}</div>
 <footer id="revision">${esc(item.id)} · Built <time>${esc(buildUtc)}</time> UTC
 <br>Software ${esc(softwareTag ?? '')} ${code(sourceSha)}${docsSha !== sourceSha ? '<br>Documentation '+code(docsSha) : ''}
 <br>${link('/docs/changes/','Changes')} · ${link('/docs/downloads/','Downloads')}</footer>

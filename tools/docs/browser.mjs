@@ -72,12 +72,14 @@ function choose(select,panels) {
   }
   update();
 }
-choose(one('[aria-label="Example"]'),all('[data-request]'));
+const example = one('[aria-label="Example"]');
+choose(example,all('[data-request]'));
 for (const group of all('[data-request]')) {
   choose(group.querySelector('select'),[...group.querySelectorAll('[data-client]')]);
 }
 const tabs = all('[data-tabs] button');
 const panels = all('[data-result]');
+let showResult = () => {};
 if (tabs.length) {
   const bar = one('[data-tabs]');
   bar.setAttribute('role','tablist');
@@ -93,13 +95,13 @@ if (tabs.length) {
   tabs.forEach((tab,i) => {
     const panel = panels[i];
     tab.id = 'tab-'+i;
-    panel.id = 'response-'+i;
+    panel.id ||= 'response-'+i;
     tab.setAttribute('role','tab');
     tab.setAttribute('aria-controls',panel.id);
     panel.setAttribute('role','tabpanel');
     panel.setAttribute('aria-labelledby',tab.id);
     panel.tabIndex = 0;
-    tab.onclick = () => activate(i);
+    tab.onclick = () => { activate(i); history.replaceState(null,'','#'+panel.id); };
     tab.onkeydown = event => {
       const next = { ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length,
         Home:0,End:tabs.length-1 }[event.key];
@@ -110,7 +112,22 @@ if (tabs.length) {
     };
   });
   activate(0);
+  showResult = panel => activate(panels.indexOf(panel));
 }
+// A link to a closed response or an unselected example opens it first.
+function follow() {
+  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  if (target.matches('[data-result]')) showResult(target);
+  if (target.matches('[data-request]') && example) {
+    example.selectedIndex = all('[data-request]').indexOf(target);
+    example.onchange();
+  }
+  for (let box = target.closest('details'); box; box = box.parentElement.closest('details')) box.open = true;
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange',follow);
+follow();
 for (const button of all('[data-copy]')) {
   button.hidden = false;
   button.onclick = async () => {
