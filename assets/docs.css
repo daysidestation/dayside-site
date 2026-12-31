@@ -122,6 +122,8 @@ h1 { font:400 var(--step-5)/1.08 Georgia,serif }
 aside { grid-column:2; grid-row:1 / span 2 }
 @media(min-width:1101px) {
   aside { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto }
+  /* The sticky panel is the only scroller; its code blocks grow to fit. */
+  aside pre { max-height:none; overflow:visible }
 }
 @media(max-width:800px) {
   .cols { display:flex; flex-direction:column; gap:0 }

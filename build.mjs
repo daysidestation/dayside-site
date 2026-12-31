@@ -386,7 +386,20 @@ fs.mkdirSync(out);
 for (const f of STATIC) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 // Reviewed documentation committed as static pages. Served at /docs/ but left
 // out of the sitemap and analytics. A verified preview build renders its own.
-if (!docs) fs.cpSync(path.join(root, 'published-docs'), path.join(out, 'docs'), { recursive: true });
+if (!docs) {
+  // Page URLs carry no trailing slash, so each index.html becomes <page>.html.
+  const source = path.join(root, 'published-docs');
+  const unslash = text => text.replace(/(["'])(\/docs(?:\/[^"'#]*)?)\/(?=["'#])/g, '$1$2');
+  for (const entry of fs.readdirSync(source, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const from = path.join(entry.parentPath, entry.name);
+    const file = path.join('docs', path.relative(source, from));
+    const to = path.join(out, entry.name === 'index.html' ? path.dirname(file) + '.html' : file);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    if (/\.html$|search\.json$/.test(entry.name)) fs.writeFileSync(to, unslash(fs.readFileSync(from, 'utf8')));
+    else fs.copyFileSync(from, to);
+  }
+}
 
 const page = renderHardware(yaml.load(fs.readFileSync(path.join(root, 'kits.yml'), 'utf8')));
 fs.mkdirSync(path.join(out, 'hardware'));
