@@ -81,13 +81,14 @@ export function mountPlayground(root, port, id) {
       response.textContent = pretty(outcome.body);
       response.hidden = false;
     } catch {
-      if (current === generation) status.textContent = 'Request unavailable. Reset the session and try again.';
-    } finally {
-      if (current === generation) {
-        busy(false);
-        if (document.activeElement === document.body) (repeat ? replay : run).focus();
-      }
+      if (current !== generation) return;
+      // Transport failure can clear subscriptions. Only Reset reattaches the inspector.
+      status.textContent = 'Request unavailable. Reset the session and try again.';
+      if (document.activeElement === document.body) reset.focus();
+      return;
     }
+    busy(false);
+    if (document.activeElement === document.body) (repeat ? replay : run).focus();
   }
   run.onclick = () => submit(false);
   replay.onclick = () => submit(true);

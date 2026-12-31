@@ -61,7 +61,7 @@ test('missing worker, wrong source or revision, altered bytes and static modes e
   }
 });
 
-test('demo borrows a playback port, drops late results, filters traces and detaches without closing',browserOptions,async t => {
+async function playbackDemo(t) {
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -81,7 +81,10 @@ test('demo borrows a playback port, drops late results, filters traces and detac
     const port = {
       invoke() {
         stats.calls++;
-        return new Promise(resolve => { window.complete = () => resolve({outcome:{status:200,body:'late'}}); });
+        return new Promise((resolve,reject) => {
+          window.timeout = () => { listeners.clear(); reject(Error('Worker timed out')); };
+          window.complete = () => resolve({outcome:{status:200,body:'late'}});
+        });
       },
       subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
       reset() { listeners.clear(); },
@@ -96,6 +99,34 @@ test('demo borrows a playback port, drops late results, filters traces and detac
     }));
   });
   await page.context().setOffline(true);
+  return page;
+}
+
+test('timeout blocks Run and Replay until keyboard Reset restores the inspector',browserOptions,async t => {
+  const page = await playbackDemo(t);
+  const run = page.locator('[data-run]'), replay = page.locator('[data-replay]');
+  await run.press('Enter');
+  await page.evaluate(() => window.timeout());
+  assert.match(await page.getByRole('status').innerText(),/Reset/);
+  await page.evaluate(() => {
+    document.querySelector('[data-run]').click();
+    document.querySelector('[data-replay]').click();
+  });
+  assert.equal(await page.evaluate(() => stats.calls),1);
+  assert.ok(await run.isDisabled());
+  assert.ok(await replay.isDisabled());
+  assert.ok(await page.locator('[data-reset]:focus').count());
+  await page.keyboard.press('Enter');
+  assert.ok(await run.isEnabled());
+  assert.ok(await replay.isDisabled());
+  await run.press('Enter');
+  await page.evaluate(() => { emit(); complete(); });
+  assert.equal(await page.evaluate(() => stats.calls),2);
+  assert.match(await page.locator('[data-inspector]').innerText(),/started/);
+});
+
+test('demo borrows a playback port, drops late results, filters traces and detaches without closing',browserOptions,async t => {
+  const page = await playbackDemo(t);
   await page.getByText('Run',{exact:true}).press('Enter');
   await page.getByText('Reset',{exact:true}).press('Enter');
   await page.evaluate(() => { complete(); emit(); });
