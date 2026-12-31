@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Inspect household NFC tags · Dayside Station developer docs</title>
+<link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/docs.css"><script type="module" src="/docs/browser.mjs"></script>
+</head><body>
+<a href="#content" class="skip">Skip to content</a>
+<header><a class="brand" href="/"><img width="34" height="34" alt="" src="/assets/logo.svg">Dayside Station</a>
+<a class="home" href="/docs/">Developer docs</a>
+<div class="top"><a href="/docs/">API reference</a><a href="/docs/guides/">Guides</a><a href="/docs/iam/">IAM</a></div>
+<button hidden id="search">Search <kbd>/</kbd></button><button hidden id="menu">Menu</button></header>
+<div class="notice"><strong>v0 · Beta · Subject to change</strong> <span>Partial coverage · No compatibility guarantee</span> <a href="#revision">Build details ↓</a></div>
+<main><nav aria-label="Documentation"><h3>HTTP / Household</h3><strong>nfc.tags</strong><a href="/docs/http/nfc.household~map/">Assign an NFC tag</a><a href="/docs/http/nfc.household~read/">Inspect NFC tags</a><h2>Guides</h2><a href="/docs/guides/guide.assign-tag/">Assign content to an NFC tag</a><a aria-current="page" href="/docs/guides/guide.inspect-tags/">Inspect household NFC tags</a><h2>Overview</h2><a href="/docs/guides/">Guides</a><a href="/docs/iam/">Identity and access</a><a href="/docs/changes/">Changes</a><a href="/docs/downloads/">Downloads</a><a href="/docs/">API reference</a></nav>
+<article id="content"><div class="crumb"><a href="/docs/">Docs</a> / Guides</div>
+<div class="reading"><h1 id="inspect-household-nfc-tags">Inspect household NFC tags</h1>
+<p>Use a disposable station with household NFC enabled and a single unassigned tag
+<code>04cc</code> in the sample household. Reading its assignment leaves the tag unchanged.</p>
+<h2 id="choose-a-household">Choose a household</h2>
+<ol>
+<li>Sign in on the station and select the sample household. Open Admin.</li>
+<li>In Access, have the household owner check your active membership and effective
+permissions. Use a designated admin or owner account with <code>admin.enter</code> and
+<code>nfc.household.read</code>. A custom role alone cannot supply administrator authority.</li>
+<li>Use the station account session for the <a href="/docs/http/nfc.household~read/">tag requests</a>.
+Leave household and device identifiers out of the request. Keep sign-in
+details on the station.</li>
+</ol>
+<h2 id="find-the-current-assignment">Find the current assignment</h2>
+<ol>
+<li>Send the <code>read</code> request example without a UID. Compare the <code>listed</code> result
+with response example <code>list</code>. Find the row for <code>04cc</code> titled Unassigned.</li>
+<li>Send request example <code>detail</code> with that UID. Check the UID in <code>admin</code> against
+the one you selected. In response example <code>detail</code>, the state is <code>unmapped</code>
+and the mapping is empty. Stop if the UID differs. Keep the returned <code>admin.revision</code> for this tag.</li>
+</ol>
+<h2 id="recover-access">Recover access</h2>
+<p>A <strong>401</strong> means you need to sign in again. Select the household again before
+repeating the read. For <strong>403</strong>, check the household, omit identity overrides
+and ask the owner to verify Admin entry, membership and read access. Try the
+list again with the authorized account. A denied read changes no assignments.</p>
+<h2>Operations</h2><a class="row" href="/docs/http/nfc.household~read/"><b>Inspect NFC tags</b><span>List household tags or supply a UID to see one assignment and its current revision without changing it. Requires a signed-in household administrator with the nfc.household.read grant, given to administrators and owners by default.</span></a></div>
+<footer id="revision">guide.inspect-tags · Built <time>2026-12-31T15:11:20Z</time> UTC
+<br>Software  <code>ad7799a69dab3f5ba059dcf521d7dbb7f4967756</code>
+<br><a href="/docs/changes/">Changes</a> · <a href="/docs/downloads/">Downloads</a></footer>
+</article></main>
+<dialog id="drawer" aria-label="Documentation"><button data-close>Close</button></dialog>
+<dialog id="finder" aria-label="Search documentation"><button data-close>Close</button>
+<label>Search documentation<input type="search" autofocus placeholder="Task, route, ID or permission"></label>
+<select aria-label="Filter by type"><option value="">All types</option></select><div id="results" aria-live="polite"></div></dialog>
+</body></html>

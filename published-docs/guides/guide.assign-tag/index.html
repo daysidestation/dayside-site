@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Assign content to an NFC tag · Dayside Station developer docs</title>
+<link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/docs.css"><script type="module" src="/docs/browser.mjs"></script>
+</head><body>
+<a href="#content" class="skip">Skip to content</a>
+<header><a class="brand" href="/"><img width="34" height="34" alt="" src="/assets/logo.svg">Dayside Station</a>
+<a class="home" href="/docs/">Developer docs</a>
+<div class="top"><a href="/docs/">API reference</a><a href="/docs/guides/">Guides</a><a href="/docs/iam/">IAM</a></div>
+<button hidden id="search">Search <kbd>/</kbd></button><button hidden id="menu">Menu</button></header>
+<div class="notice"><strong>v0 · Beta · Subject to change</strong> <span>Partial coverage · No compatibility guarantee</span> <a href="#revision">Build details ↓</a></div>
+<main><nav aria-label="Documentation"><h3>HTTP / Household</h3><strong>nfc.tags</strong><a href="/docs/http/nfc.household~map/">Assign an NFC tag</a><a href="/docs/http/nfc.household~read/">Inspect NFC tags</a><h2>Guides</h2><a aria-current="page" href="/docs/guides/guide.assign-tag/">Assign content to an NFC tag</a><a href="/docs/guides/guide.inspect-tags/">Inspect household NFC tags</a><h2>Overview</h2><a href="/docs/guides/">Guides</a><a href="/docs/iam/">Identity and access</a><a href="/docs/changes/">Changes</a><a href="/docs/downloads/">Downloads</a><a href="/docs/">API reference</a></nav>
+<article id="content"><div class="crumb"><a href="/docs/">Docs</a> / Guides</div>
+<div class="reading"><h1 id="assign-content-to-an-nfc-tag">Assign content to an NFC tag</h1>
+<ol>
+<li><a href="/docs/guides/guide.inspect-tags/#choose-a-household">Sign in and inspect the tag</a> on
+the disposable station. Use the synthetic content record <code>plex:111</code>
+titled Synthetic book in the same household.</li>
+<li>Ask the owner to check <code>nfc.household.map</code> alongside Admin entry and read
+permission in Access. Stop if <code>admin.canMap</code> is false.</li>
+<li>Repeat the <a href="/docs/http/nfc.household~read/">detail request</a> for <code>04cc</code>. Confirm you
+want to replace the current assignment. If it has changed, <a href="#check-a-conflict">review the revision</a>.</li>
+<li>Open the <a href="/docs/http/nfc.household~map/">assignment request</a> example <code>map</code>.
+Copy the fresh revision into <code>revision</code> and check the UID and content ID.
+Sending this request replaces the tag's assignment. Send it once.
+If the response is lost, read the tag again before deciding whether to retry.
+Stop if it already points to the intended content.</li>
+<li>Expect <strong>200</strong> and <code>admin.state</code> of <code>mapped</code>. Read the UID again and check
+that <code>admin.mapping.contentId</code> equals <code>plex:111</code>. This verifies the saved
+assignment without starting playback.</li>
+</ol>
+<p>For <strong>401</strong> or <strong>403</strong>, the denied write leaves the assignment unchanged.
+<a href="/docs/guides/guide.inspect-tags/#recover-access">Recover access</a> and verify both read and
+assignment permissions before getting a new revision.</p>
+<h2 id="check-a-conflict">Check a conflict</h2>
+<p>A <strong>409</strong> with <code>STALE_REVISION</code> and <code>refreshRequired</code> means this write did
+not replace the newer assignment. Read the same UID again. If it already
+points to the intended content, stop. Otherwise check with the other editor
+before replacing their work. Only retry after confirming the change, using
+the revision from that fresh detail response. Never reuse the stale request.
+Stop if you cannot confirm the change or retrieve a fresh revision.</p>
+<h2>Operations</h2><a class="row" href="/docs/http/nfc.household~map/"><b>Assign an NFC tag</b><span>Replace an editable tag's assignment with content, a household profile or a trigger. Use the revision from a fresh detail request and check the saved assignment in the response. Send exactly one of contentId, personId or trigger. Requires a signed-in household administrator with the nfc.household.map and nfc.household.read grants, given to administrators and owners by default.</span></a><a class="row" href="/docs/http/nfc.household~read/"><b>Inspect NFC tags</b><span>List household tags or supply a UID to see one assignment and its current revision without changing it. Requires a signed-in household administrator with the nfc.household.read grant, given to administrators and owners by default.</span></a><h2>Related guides</h2><p><a href="/docs/guides/guide.inspect-tags/">Inspect household NFC tags</a></p></div>
+<footer id="revision">guide.assign-tag · Built <time>2026-12-31T15:11:20Z</time> UTC
+<br>Software  <code>ad7799a69dab3f5ba059dcf521d7dbb7f4967756</code>
+<br><a href="/docs/changes/">Changes</a> · <a href="/docs/downloads/">Downloads</a></footer>
+</article></main>
+<dialog id="drawer" aria-label="Documentation"><button data-close>Close</button></dialog>
+<dialog id="finder" aria-label="Search documentation"><button data-close>Close</button>
+<label>Search documentation<input type="search" autofocus placeholder="Task, route, ID or permission"></label>
+<select aria-label="Filter by type"><option value="">All types</option></select><div id="results" aria-live="polite"></div></dialog>
+</body></html>

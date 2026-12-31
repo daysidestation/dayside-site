@@ -384,6 +384,9 @@ function renderHardware(data) {
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 for (const f of STATIC) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
+// Reviewed documentation committed as static pages. Served at /docs/ but left
+// out of the sitemap and analytics. A verified preview build renders its own.
+if (!docs) fs.cpSync(path.join(root, 'published-docs'), path.join(out, 'docs'), { recursive: true });
 
 const page = renderHardware(yaml.load(fs.readFileSync(path.join(root, 'kits.yml'), 'utf8')));
 fs.mkdirSync(path.join(out, 'hardware'));
